@@ -236,4 +236,114 @@
       cookieBanner.classList.remove('show');
     });
   }
+
+  /* ─── 9. Efeitos de Animação (Inspiração V4 Company) ─── */
+  // 9.1 Barra de progresso de rolagem
+  const progressBar = document.getElementById('scroll-progress');
+  if (progressBar) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  // 9.2 Scroll reveal em cascata (IntersectionObserver)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll(
+    '.section-head, .authority-card, .pain-card, .step-card, .audience-card, .timeline-item, .contact-card, .about-photo-card, .transition-banner, .final-cta'
+  );
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 4) * 65}ms`;
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((el) => io.observe(el));
+  }
+
+  // 9.3 Contadores animados nos cards de Autoridade
+  const authNums = document.querySelectorAll('#autoridade .authority-card strong');
+  if (!reduceMotion && authNums.length && 'IntersectionObserver' in window) {
+    const numIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const raw = el.textContent.trim();
+        const match = raw.match(/[\d.,]+/);
+        if (!match) return;
+        const numStr = match[0];
+        const target = parseFloat(numStr.replace(/\./g, '').replace(',', '.'));
+        const isDecimal = numStr.includes('.');
+        const isThousand = raw.includes('1.000');
+        const prefix = raw.slice(0, match.index);
+        const suffix = raw.slice(match.index + numStr.length);
+        const start = performance.now();
+        const dur = 1100;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = target * eased;
+          let formatted;
+          if (isThousand) {
+            formatted = Math.round(cur).toLocaleString('pt-BR');
+          } else if (isDecimal && target < 10) {
+            formatted = cur.toFixed(1);
+          } else {
+            formatted = String(Math.round(cur));
+          }
+          el.textContent = `${prefix}${formatted}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = raw;
+        }
+        requestAnimationFrame(tick);
+        numIO.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    authNums.forEach((el) => numIO.observe(el));
+  }
+
+  // 9.4 Destaque rotativo suave nos chips do Hero
+  const heroChips = Array.from(document.querySelectorAll('.hero-rotator .chip'));
+  if (heroChips.length > 1) {
+    let chipIdx = 0;
+    let chipTimer = !reduceMotion ? setInterval(() => {
+      heroChips[chipIdx].classList.remove('active');
+      chipIdx = (chipIdx + 1) % heroChips.length;
+      heroChips[chipIdx].classList.add('active');
+    }, 2200) : null;
+
+    heroChips.forEach((chip, i) => {
+      chip.style.cursor = 'pointer';
+      chip.addEventListener('click', () => {
+        if (chipTimer) clearInterval(chipTimer);
+        heroChips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        chipIdx = i;
+      });
+    });
+  }
+
+  // 9.5 Controles do Carrossel de Depoimentos
+  const depoTrack = document.getElementById('depoimentos-grid');
+  const depoPrev = document.getElementById('depo-prev');
+  const depoNext = document.getElementById('depo-next');
+  if (depoTrack && depoPrev && depoNext) {
+    depoPrev.addEventListener('click', () => depoTrack.scrollBy({ left: -380, behavior: 'smooth' }));
+    depoNext.addEventListener('click', () => depoTrack.scrollBy({ left: 380, behavior: 'smooth' }));
+  }
 })();

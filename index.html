@@ -42,12 +42,14 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- HEADER (Logo + Paleta SitePro Brasil | Navegação da LP andrehuhn.com.br) -->
+  <!-- HEADER -->
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="#hero" class="brand-logo" aria-label="SitePro Brasil — Página Inicial">
-        <img src="assets/logo.svg" alt="SitePro Brasil">
+      <a href="#hero" class="brand-logo" aria-label="André Huhn — Página Inicial">
+        <img src="assets/logo_preto.svg" alt="Logo">
+        <span class="brand-wordmark">ANDRÉ HUHN</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegação principal">
@@ -342,17 +344,30 @@
           <p>Mais de 1.000 projetos entregues para negócios de diferentes portes e segmentos em todo o Brasil.</p>
         </div>
 
-        <div class="segments-strip">
-          <span class="segment-pill">VS Elétrica</span>
-          <span class="segment-pill">Silva Leão Contabilidade</span>
-          <span class="segment-pill">AR Estúdio Brasília</span>
-          <span class="segment-pill">Brasil Serviços Gerais</span>
-          <span class="segment-pill">Abreu Oliveira Advocacia</span>
-          <span class="segment-pill">DLR Auditores</span>
-          <span class="segment-pill">NeoBase Lab</span>
-          <span class="segment-pill">Lavínia Imóveis</span>
-          <span class="segment-pill">Marcos Andaimes</span>
-          <span class="segment-pill">Work One Editora</span>
+        <div class="marquee-wrap" aria-label="Empresas atendidas">
+          <div class="marquee-track">
+            <span class="segment-pill">VS Elétrica</span>
+            <span class="segment-pill">Silva Leão Contabilidade</span>
+            <span class="segment-pill">AR Estúdio Brasília</span>
+            <span class="segment-pill">Brasil Serviços Gerais</span>
+            <span class="segment-pill">Abreu Oliveira Advocacia</span>
+            <span class="segment-pill">DLR Auditores</span>
+            <span class="segment-pill">NeoBase Lab</span>
+            <span class="segment-pill">Lavínia Imóveis</span>
+            <span class="segment-pill">Marcos Andaimes</span>
+            <span class="segment-pill">Work One Editora</span>
+            <!-- Duplicado para loop contínuo sem corte -->
+            <span class="segment-pill" aria-hidden="true">VS Elétrica</span>
+            <span class="segment-pill" aria-hidden="true">Silva Leão Contabilidade</span>
+            <span class="segment-pill" aria-hidden="true">AR Estúdio Brasília</span>
+            <span class="segment-pill" aria-hidden="true">Brasil Serviços Gerais</span>
+            <span class="segment-pill" aria-hidden="true">Abreu Oliveira Advocacia</span>
+            <span class="segment-pill" aria-hidden="true">DLR Auditores</span>
+            <span class="segment-pill" aria-hidden="true">NeoBase Lab</span>
+            <span class="segment-pill" aria-hidden="true">Lavínia Imóveis</span>
+            <span class="segment-pill" aria-hidden="true">Marcos Andaimes</span>
+            <span class="segment-pill" aria-hidden="true">Work One Editora</span>
+          </div>
         </div>
       </div>
     </section>
@@ -360,13 +375,19 @@
     <!-- 10. DEPOIMENTOS -->
     <section class="section-panel" id="depoimentos">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Prova Social · 5.0 ★★★★★</span>
-          <h2>Avaliações Reais de Clientes</h2>
-          <p>Empresas, profissionais e empreendedores que confiaram em nossa consultoria para fortalecer sua presença digital e acelerar seus resultados.</p>
+        <div class="depo-head-row">
+          <div class="section-head">
+            <span class="eyebrow">Prova Social · 5.0 ★★★★★</span>
+            <h2>Avaliações Reais de Clientes</h2>
+            <p>Empresas, profissionais e empreendedores que confiaram em nossa consultoria para fortalecer sua presença digital e acelerar seus resultados.</p>
+          </div>
+          <div class="carousel-controls" aria-label="Navegar depoimentos">
+            <button type="button" class="carousel-btn" id="depo-prev" aria-label="Anterior">←</button>
+            <button type="button" class="carousel-btn" id="depo-next" aria-label="Próximo">→</button>
+          </div>
         </div>
 
-        <div class="trust-grid" id="depoimentos-grid"></div>
+        <div class="depo-carousel" id="depoimentos-grid"></div>
 
         <!-- Depoimentos em Vídeo -->
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-top:24px;">
@@ -527,7 +548,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <img src="assets/logo.svg" alt="SitePro Brasil" style="height:32px; filter:brightness(0) invert(1); margin-bottom:14px;">
+          <a href="#hero" class="brand-logo" style="margin-bottom:14px;">
+            <img src="assets/logo_preto.svg" alt="Logo" style="height:34px; filter:brightness(0) invert(1);">
+            <span class="brand-wordmark">ANDRÉ HUHN</span>
+          </a>
           <p style="color:var(--mut-inv); font-size:0.88rem; margin:0;">
             Soluções digitais completas para empresas que querem crescer. Estratégia, tecnologia e resultados comprovados em mais de 1.000 projetos.
           </p>

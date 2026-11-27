@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="295 30 946 970" role="img" aria-label="Logotipo geométrico preto com letra A e curvas ascendentes">
+  <g fill="#000">
+    <!-- Símbolo A -->
+    <path d="M752 49 L859 49 L1112 552 L934 552 L817 309 L659 625 L366 807 Z"/>
+    <!-- Curva superior -->
+    <path d="M366 807 C540 659 737 566 925 552 C1042 543 1142 561 1221 597 C1070 580 934 590 806 624 C625 672 481 752 366 807 Z"/>
+    <!-- Curva inferior -->
+    <path d="M315 979 C467 823 626 711 806 649 C957 596 1101 591 1221 597 C1035 630 879 694 750 789 C666 851 606 916 561 979 Z"/>
+  </g>
+</svg>
