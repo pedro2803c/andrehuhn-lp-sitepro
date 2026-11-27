@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/premium.css">
@@ -54,264 +54,201 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- HEADER -->
-  <header class="site-header" id="header">
-    <div class="container header-inner">
-      <a href="#hero" class="brand-logo" aria-label="André Huhn — Página Inicial">
-        <img src="assets/logo_preto.svg" alt="Logo">
+  <header class="site-header v-header" id="header">
+    <div class="v-wrap v-header-inner">
+      <a href="#hero" class="brand-logo v-brand" aria-label="André Huhn — Página Inicial">
+        <img src="assets/logo_preto.svg" alt="" width="28" height="28">
         <span class="brand-wordmark">ANDRÉ HUHN</span>
       </a>
-
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#hero">Início</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#solucoes">Metodologia</a>
+      <nav class="v-nav" aria-label="Navegação principal">
+        <a href="#problema">Desafios</a>
+        <a href="#metodo">Método</a>
         <a href="#servicos">Soluções</a>
-        <a href="#portfolio">Portfólio</a>
-        <a href="#depoimentos">Depoimentos</a>
-        <a href="#contato">Contato</a>
+        <a href="#portfolio">Cases</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#faq">FAQ</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="diagnostico.html" class="btn btn-lime btn-sm">Diagnóstico Gratuito</a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+      <div class="v-header-actions">
+        <a href="#contato" class="v-link-sm">Contato</a>
+        <a href="diagnostico.html" class="v-btn v-btn-primary v-btn-sm">Diagnóstico gratuito</a>
+        <button type="button" class="v-burger" id="menu-toggle" aria-label="Abrir menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
-
-    <div id="mobile-nav" style="display:none; flex-direction:column; gap:12px; padding:16px 24px 22px; background:var(--panel); border-bottom:1px solid var(--line); font-weight:600;">
-      <a href="#hero">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#solucoes">Metodologia</a>
+    <nav id="mobile-nav" class="v-mnav" style="display:none" aria-label="Menu">
+      <a href="#problema">Desafios</a>
+      <a href="#metodo">Método</a>
       <a href="#servicos">Soluções</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#depoimentos">Depoimentos</a>
+      <a href="#portfolio">Cases</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
       <a href="#contato">Contato</a>
-    </div>
+      <a href="diagnostico.html" class="v-btn v-btn-primary">Diagnóstico gratuito →</a>
+    </nav>
   </header>
 
   <main>
-
     <!-- 1. HERO -->
-    <section class="hero" id="hero">
-      <div class="container">
-        <div class="px-hero">
-          <div class="px-hero-copy">
-            <span class="px-kicker"><span class="px-live"></span> Consultor Estratégico de Crescimento</span>
-            <h1 class="px-type" aria-label="Estratégia digital para você crescer com método.">
-              <span class="px-t" data-t="Estratégia digital para "></span><span class="px-you"><span class="px-t" data-t="você"></span><span class="px-pointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.4L8.6 20z"/></svg><span>Você</span></span></span><span class="px-t" data-t=" crescer com método."></span><span class="px-caret" aria-hidden="true"></span>
-            </h1>
-            <p class="px-lead">Estratégia, tecnologia e execução para empresas que desejam crescer de forma <strong>estruturada e previsível</strong>. Mais de 1.000 projetos entregues em todo o Brasil.</p>
-            <div class="px-ctas">
-              <a href="diagnostico.html" class="btn btn-lime px-magnetic">Solicitar Diagnóstico Gratuito <span aria-hidden="true">→</span></a>
-              <button type="button" class="btn px-ghost" data-open-modal="modal-novos-clientes">Falar com Especialista</button>
-            </div>
-            <ul class="px-proof">
-              <li><strong data-px-count="9">0</strong>+ anos de mercado</li>
-              <li><strong data-px-count="1000">0</strong>+ projetos</li>
-              <li><strong>27</strong> estados</li>
-            </ul>
+    <section class="v-hero" id="hero">
+      <div class="v-wrap v-hero-grid">
+        <div class="v-hero-copy">
+          <p class="v-kicker"><span class="px-live"></span> Consultoria de crescimento digital · desde 2016</p>
+          <h1 class="px-type v-h1" aria-label="Estratégia digital para você crescer com método.">
+            <span class="px-t" data-t="Estratégia digital para "></span><span class="px-you"><span class="px-t" data-t="você"></span><span class="px-pointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.4L8.6 20z"/></svg><span>Você</span></span></span><span class="px-t" data-t=" crescer com método."></span><span class="px-caret" aria-hidden="true"></span>
+          </h1>
+          <p class="v-lead">Site, tráfego, CRM e automação desenhados como <strong>um só sistema comercial</strong> — para pequenas e médias empresas que querem vender de forma previsível.</p>
+          <div class="v-ctas">
+            <a href="diagnostico.html" class="v-btn v-btn-primary px-magnetic">Fazer diagnóstico gratuito <span aria-hidden="true">→</span></a>
+            <button type="button" class="v-btn v-btn-ghost" data-open-modal="modal-novos-clientes">Falar com especialista</button>
           </div>
-
-          <aside class="px-sim" aria-labelledby="px-sim-title">
-            <div class="px-sim-head">
-              <div>
-                <span class="px-sim-tag">Simulador</span>
-                <h2 id="px-sim-title">Growth Score da sua empresa</h2>
-              </div>
-              <span class="px-stage" id="px-stage">Estruturando</span>
-            </div>
-            <div class="px-gauge">
-              <svg viewBox="0 0 220 130" aria-hidden="true">
-                <path d="M20 115 A90 90 0 0 1 200 115" class="px-gauge-bg"/>
-                <path d="M20 115 A90 90 0 0 1 200 115" class="px-gauge-fg" id="px-gauge-fg" pathLength="100"/>
-              </svg>
-              <div class="px-gauge-val"><strong id="px-score">0</strong><span>/100</span></div>
-            </div>
-            <div class="px-sliders">
-              <label>Presença digital <output>40</output><input type="range" min="0" max="100" value="40" data-w="0.25"></label>
-              <label>Geração de leads <output>30</output><input type="range" min="0" max="100" value="30" data-w="0.3"></label>
-              <label>Conversão comercial <output>45</output><input type="range" min="0" max="100" value="45" data-w="0.25"></label>
-              <label>Automação e dados <output>20</output><input type="range" min="0" max="100" value="20" data-w="0.2"></label>
-            </div>
-            <div class="px-sim-foot">
-              <div><span>Potencial de crescimento</span><strong id="px-pot">+0%</strong></div>
-              <a href="diagnostico.html" class="px-link">Validar com especialista →</a>
-            </div>
-          </aside>
+          <ul class="v-trust">
+            <li><b>5.0</b> <span class="v-stars" aria-label="5 estrelas">★★★★★</span> Google</li>
+            <li><b>1.000+</b> projetos</li>
+            <li><b>27</b> estados</li>
+          </ul>
         </div>
 
-        <!-- 2. AUTORIDADE -->
-        <div class="authority-grid" id="autoridade">
-          <div class="authority-card">
-            <strong>1.000+</strong>
-            <span>Projetos Entregues</span>
+        <aside class="px-sim" aria-labelledby="px-sim-title">
+          <div class="px-sim-head">
+            <div>
+              <span class="px-sim-tag">Autoavaliação · 30s</span>
+              <h2 id="px-sim-title">Growth Score da sua empresa</h2>
+            </div>
+            <span class="px-stage" id="px-stage">Estruturando</span>
           </div>
-          <div class="authority-card">
-            <strong>9+</strong>
-            <span>Anos de Mercado</span>
+          <div class="px-gauge">
+            <svg viewBox="0 0 220 130" aria-hidden="true">
+              <path d="M20 115 A90 90 0 0 1 200 115" class="px-gauge-bg"/>
+              <path d="M20 115 A90 90 0 0 1 200 115" class="px-gauge-fg" id="px-gauge-fg" pathLength="100"/>
+            </svg>
+            <div class="px-gauge-val"><strong id="px-score">0</strong><span>/100</span></div>
           </div>
-          <div class="authority-card">
-            <strong>27</strong>
-            <span>Estados Atendidos</span>
+          <div class="px-sliders">
+            <label>Presença digital <output>40</output><input type="range" min="0" max="100" value="40" data-w="0.25"></label>
+            <label>Geração de leads <output>30</output><input type="range" min="0" max="100" value="30" data-w="0.3"></label>
+            <label>Conversão comercial <output>45</output><input type="range" min="0" max="100" value="45" data-w="0.25"></label>
+            <label>Automação e dados <output>20</output><input type="range" min="0" max="100" value="20" data-w="0.2"></label>
           </div>
-          <div class="authority-card">
-            <strong>5.0 ★</strong>
-            <span>Avaliação Google</span>
+          <div class="px-sim-foot">
+            <div><span>Espaço para crescer</span><strong id="px-pot">+0%</strong></div>
+            <a href="diagnostico.html" class="px-link">Validar com especialista →</a>
           </div>
-        </div>
+        </aside>
+      </div>
+
+      <div class="v-marquee" aria-label="Empresas atendidas">
+        <div class="v-wrap"><span class="v-marquee-label">Quem já cresce com método</span></div>
+        <div class="v-marquee-mask"><div class="v-marquee-track"><div class="v-marquee-set"><span>VS Elétrica</span><span>Silva Leão Contabilidade</span><span>AR Estúdio Brasília</span><span>Brasil Serviços Gerais</span><span>Abreu Oliveira Advocacia</span><span>DLR Auditores</span><span>NeoBase Lab</span><span>Lavínia Imóveis</span><span>Marcos Andaimes</span><span>Work One Editora</span></div><div class="v-marquee-set" aria-hidden="true"><span>VS Elétrica</span><span>Silva Leão Contabilidade</span><span>AR Estúdio Brasília</span><span>Brasil Serviços Gerais</span><span>Abreu Oliveira Advocacia</span><span>DLR Auditores</span><span>NeoBase Lab</span><span>Lavínia Imóveis</span><span>Marcos Andaimes</span><span>Work One Editora</span></div></div></div>
       </div>
     </section>
 
-    <!-- 3. DORES -->
-    <section class="section-panel" id="dores">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow lav">Diagnóstico Inicial</span>
-          <h2>Sua empresa enfrenta algum desses desafios?</h2>
-          <p>Identifique rapidamente os principais obstáculos que podem estar limitando o crescimento da sua empresa.</p>
+    <!-- 2. PROBLEMA -->
+    <section class="v-sec" id="problema">
+      <div class="v-wrap v-split">
+        <div class="v-split-aside">
+          <p class="v-index">01 — Diagnóstico</p>
+          <h2 class="v-h2">Onde sua empresa está <em>perdendo vendas</em> hoje?</h2>
+          <p class="v-sub">Marque o que acontece na sua operação. O índice mostra o tamanho do gargalo.</p>
+          <div class="v-meter" aria-live="polite">
+            <div class="v-meter-top"><span class="px-sim-tag">Índice de gargalos</span><span class="px-pain-count"><b id="px-pain-n">0</b>/10</span></div>
+            <strong id="px-pain-level">Selecione os desafios</strong>
+            <div class="px-pain-bar"><i id="px-pain-fill"></i></div>
+          </div>
+          <a href="diagnostico.html" class="v-btn v-btn-dark" id="v-pain-cta">Resolver esses gargalos →</a>
         </div>
-
-        <div class="px-pain-meter" aria-live="polite">
-          <div><span class="px-sim-tag">Índice de gargalos</span><strong id="px-pain-level">Selecione os desafios da sua empresa</strong></div>
-          <div class="px-pain-bar"><i id="px-pain-fill"></i></div>
-          <span class="px-pain-count"><b id="px-pain-n">0</b>/10</span>
-        </div>
-        <div class="pain-grid px-pain-grid">
-          <div class="pain-card"><span class="pain-num">01</span><p>Não aparece no Google</p></div>
-          <div class="pain-card"><span class="pain-num">02</span><p>Recebo poucos contatos</p></div>
-          <div class="pain-card"><span class="pain-num">03</span><p>Não possui site profissional</p></div>
-          <div class="pain-card"><span class="pain-num">04</span><p>Concorrentes aparecem mais</p></div>
-          <div class="pain-card"><span class="pain-num">05</span><p>Presença digital fraca</p></div>
-          <div class="pain-card"><span class="pain-num">06</span><p>Falta estratégia digital</p></div>
-          <div class="pain-card"><span class="pain-num">07</span><p>Atendimento não automatizado</p></div>
-          <div class="pain-card"><span class="pain-num">08</span><p>Não sabe de onde vêm os leads</p></div>
-          <div class="pain-card"><span class="pain-num">09</span><p>Marketing sem resultado</p></div>
-          <div class="pain-card"><span class="pain-num">10</span><p>Falta de indicadores e métricas</p></div>
-        </div>
+        <ol class="v-pains" id="v-pains">
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">01</span><span class="v-pain-t">Não aparece no Google</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">02</span><span class="v-pain-t">Recebo poucos contatos</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">03</span><span class="v-pain-t">Não possui site profissional</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">04</span><span class="v-pain-t">Concorrentes aparecem mais</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">05</span><span class="v-pain-t">Presença digital fraca</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">06</span><span class="v-pain-t">Falta estratégia digital</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">07</span><span class="v-pain-t">Atendimento não automatizado</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">08</span><span class="v-pain-t">Não sabe de onde vêm os leads</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">09</span><span class="v-pain-t">Marketing sem resultado</span><span class="v-pain-box" aria-hidden="true"></span></li>
+          <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">10</span><span class="v-pain-t">Falta de indicadores e métricas</span><span class="v-pain-box" aria-hidden="true"></span></li>
+        </ol>
       </div>
     </section>
 
-    <!-- 4. TRANSIÇÃO -->
-    <section id="transicao">
-      <div class="transition-banner">
-        <div>
-          <h2>Se você se identificou com um ou mais destes desafios, o Diagnóstico Empresarial Inteligente foi criado para você.</h2>
-          <p>Mapeie gratuitamente os gargalos e as oportunidades reais de crescimento da sua empresa em menos de 3 minutos.</p>
-        </div>
-        <a href="diagnostico.html" class="btn btn-dark">Solicitar Diagnóstico Gratuito →</a>
+    <!-- 3. NÚMEROS -->
+    <section class="v-numbers" id="autoridade" aria-label="Números">
+      <div class="v-wrap v-num-grid">
+        <div class="v-num v-num-xl"><strong><span data-px-count="1000">0</span><sup>+</sup></strong><span>projetos entregues para empresas de serviços, saúde, contabilidade, varejo e indústria.</span></div>
+        <div class="v-num"><strong><span data-px-count="9">0</span><sup>+</sup></strong><span>anos construindo operações digitais</span></div>
+        <div class="v-num"><strong><span data-px-count="27">0</span></strong><span>estados atendidos</span></div>
+        <div class="v-num"><strong>5.0</strong><span>nota média no Google</span></div>
       </div>
     </section>
 
-    <!-- 5. METODOLOGIA -->
-    <section class="section-dark" id="solucoes">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow dark">Metodologia</span>
-          <h2>Como Trabalhamos</h2>
-          <p>Cada empresa possui desafios, objetivos e níveis de maturidade diferentes. Seguimos uma metodologia estruturada para identificar oportunidades, definir prioridades e implementar as soluções mais adequadas.</p>
+    <!-- 4. MÉTODO -->
+    <section class="v-sec v-dark" id="metodo">
+      <div class="v-wrap">
+        <div class="v-head-row">
+          <div>
+            <p class="v-index">02 — Método</p>
+            <h2 class="v-h2">Quatro etapas. <em>Nenhuma receita pronta.</em></h2>
+          </div>
+          <p class="v-sub">Cada empresa tem um nível de maturidade diferente. Primeiro entendemos o seu, depois priorizamos o que gera receita mais rápido.</p>
         </div>
-
         <div class="px-track" aria-hidden="true"><i id="px-track-fill"></i></div>
-        <div class="steps-grid px-steps">
-          <article class="step-card">
-            <span class="step-num">01</span>
-            <h3>Diagnóstico e Descoberta</h3>
-            <p>Iniciamos com um diagnóstico para compreender o cenário atual, identificar oportunidades, gargalos e definir as prioridades do negócio.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num">02</span>
-            <h3>Planejamento Estratégico</h3>
-            <p>Definimos as prioridades, os canais, as ações e as soluções mais adequadas para alcançar os objetivos e resultados esperados pela empresa.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num">03</span>
-            <h3>Implementação</h3>
-            <p>Executamos as soluções definidas no planejamento, respeitando as necessidades, orçamento e momento atual de cada negócio.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num">04</span>
-            <h3>Monitoramento e Evolução</h3>
-            <p>Acompanhamos indicadores, analisamos resultados e realizamos melhorias contínuas para garantir crescimento sustentável e evolução constante.</p>
-          </article>
-        </div>
+        <ol class="v-steps px-steps">
+          <li class="step-card"><span class="step-num">01</span><h3>Diagnóstico</h3><p>Mapeamos presença digital, canais de aquisição e processo comercial para encontrar os gargalos reais.</p><small>Semana 1</small></li>
+          <li class="step-card"><span class="step-num">02</span><h3>Plano</h3><p>Definimos prioridades, canais e metas com base no potencial de retorno de cada ação.</p><small>Semana 2</small></li>
+          <li class="step-card"><span class="step-num">03</span><h3>Implementação</h3><p>Executamos site, campanhas, CRM e automações respeitando orçamento e momento do negócio.</p><small>Semanas 3–6</small></li>
+          <li class="step-card"><span class="step-num">04</span><h3>Evolução</h3><p>Acompanhamos indicadores e otimizamos todo mês para manter o crescimento consistente.</p><small>Contínuo</small></li>
+        </ol>
       </div>
     </section>
 
-    <!-- 6. SOLUÇÕES (18 CARDS COM FILTROS) -->
-    <section class="section-panel" id="servicos">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Soluções</span>
-          <h2>Pilares Estratégicos de Crescimento</h2>
-          <p>Aceleramos seu negócio através de pilares focados em conversão, dados, processos e automações inteligentes.</p>
+    <!-- 5. SOLUÇÕES -->
+    <section class="v-sec" id="servicos">
+      <div class="v-wrap">
+        <div class="v-head-row">
+          <div>
+            <p class="v-index">03 — Soluções</p>
+            <h2 class="v-h2">Um ecossistema, <em>não serviços soltos.</em></h2>
+          </div>
+          <p class="v-sub">Escolha uma frente ou combine várias. Tudo conversa entre si: o site alimenta o CRM, o CRM orienta o tráfego.</p>
         </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filtrar soluções">
-          <button type="button" class="filter-btn active" data-solution-filter="all">Todos</button>
+        <div class="filter-bar v-tabs" role="tablist" aria-label="Filtrar soluções">
+          <button type="button" class="filter-btn active" data-solution-filter="all">Todas</button>
           <button type="button" class="filter-btn" data-solution-filter="diagnostico">Diagnóstico</button>
-          <button type="button" class="filter-btn" data-solution-filter="presenca">Presença Digital</button>
-          <button type="button" class="filter-btn" data-solution-filter="crescimento">Crescimento Digital</button>
+          <button type="button" class="filter-btn" data-solution-filter="presenca">Presença digital</button>
+          <button type="button" class="filter-btn" data-solution-filter="crescimento">Crescimento</button>
           <button type="button" class="filter-btn" data-solution-filter="seo">SEO e Google</button>
           <button type="button" class="filter-btn" data-solution-filter="automacao">Automação e IA</button>
-          <button type="button" class="filter-btn" data-solution-filter="inteligencia">Inteligência Comercial</button>
-          <button type="button" class="filter-btn" data-solution-filter="completas">Soluções Completas</button>
+          <button type="button" class="filter-btn" data-solution-filter="inteligencia">Inteligência comercial</button>
+          <button type="button" class="filter-btn" data-solution-filter="completas">Completas</button>
         </div>
-
-        <div class="solutions-grid" id="solutions-grid"></div>
+        <div class="solutions-grid v-solutions" id="solutions-grid"></div>
       </div>
     </section>
 
-    <!-- 7. QUEM ATENDEMOS -->
-    <section class="section" id="quem-atendemos">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Público-Alvo</span>
-          <h2>Soluções para o Seu Perfil de Negócio</h2>
-          <p>Aceleramos resultados para empresas que buscam expansão digital estruturada, inteligência de dados e processos comerciais eficientes.</p>
-        </div>
-
-        <div class="audience-grid">
-          <article class="audience-card">
-            <div>
-              <h3>Pequenas e Médias Empresas</h3>
-              <p>Desenho de infraestrutura digital robusta, automações comerciais integradas de marketing e vendas, além de análise de dados com dashboards inteligentes.</p>
-            </div>
-            <span class="audience-focus">Foco: Escala e Eficiência</span>
-          </article>
-          <article class="audience-card">
-            <div>
-              <h3>Profissionais Liberais</h3>
-              <p>Posicionamento digital premium para médicos, advogados, contadores e engenheiros. Criação de autoridade, captação constante e sites de conversão.</p>
-            </div>
-            <span class="audience-focus">Foco: Autoridade e Atração</span>
-          </article>
-          <article class="audience-card">
-            <div>
-              <h3>Prestadores de Serviços</h3>
-              <p>Funis de vendas estruturados e integrados aos principais canais de anúncios. Captação ativa para alimentar o comercial diariamente com leads.</p>
-            </div>
-            <span class="audience-focus">Foco: Geração de Leads</span>
-          </article>
-          <article class="audience-card">
-            <div>
-              <h3>Negócios Locais</h3>
-              <p>Otimização de presença no Google Maps, atração local qualificada e posicionamento para liderar as buscas na sua região geográfica.</p>
-            </div>
-            <span class="audience-focus">Foco: Visibilidade Regional</span>
-          </article>
+    <!-- 6. PARA QUEM -->
+    <section class="v-sec v-paper" id="quem-atendemos">
+      <div class="v-wrap">
+        <p class="v-index">04 — Para quem</p>
+        <h2 class="v-h2 v-h2-wide">Feito para quem precisa que o digital <em>traga cliente</em>, não só curtida.</h2>
+        <div class="v-aud">
+          <details class="v-aud-row" open><summary><span class="v-aud-n">A</span><h3>Pequenas e médias empresas</h3><span class="v-aud-tag">Escala e eficiência</span><i aria-hidden="true"></i></summary><p>Infraestrutura digital, automações integradas entre marketing e vendas e dashboards para decidir com dados.</p></details>
+          <details class="v-aud-row"><summary><span class="v-aud-n">B</span><h3>Profissionais liberais</h3><span class="v-aud-tag">Autoridade e atração</span><i aria-hidden="true"></i></summary><p>Posicionamento premium para médicos, advogados, contadores e engenheiros, com captação constante e sites de conversão.</p></details>
+          <details class="v-aud-row"><summary><span class="v-aud-n">C</span><h3>Prestadores de serviços</h3><span class="v-aud-tag">Geração de leads</span><i aria-hidden="true"></i></summary><p>Funis de vendas integrados aos principais canais de anúncios, alimentando o comercial com leads todos os dias.</p></details>
+          <details class="v-aud-row"><summary><span class="v-aud-n">D</span><h3>Negócios locais</h3><span class="v-aud-tag">Visibilidade regional</span><i aria-hidden="true"></i></summary><p>Google Maps, atração local qualificada e posicionamento para liderar as buscas na sua região.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- 8. PORTFÓLIO -->
-    <section class="section-panel" id="portfolio">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow lav">Cases de Sucesso</span>
-          <h2>Empresas que Confiam em Nossa Consultoria</h2>
-          <p>Cada projeto representa um desafio, uma estratégia e uma solução personalizada. Conheça algumas empresas que confiaram em nossa consultoria para fortalecer sua presença digital.</p>
+    <!-- 7. CASES -->
+    <section class="v-sec" id="portfolio">
+      <div class="v-wrap">
+        <div class="v-head-row">
+          <div>
+            <p class="v-index">05 — Cases</p>
+            <h2 class="v-h2">Projetos que <em>já estão no ar.</em></h2>
+          </div>
+          <p class="v-sub">Cada projeto parte de um diagnóstico e é desenhado para o objetivo comercial do cliente.</p>
         </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filtrar portfólio">
+        <div class="filter-bar v-tabs" role="tablist" aria-label="Filtrar portfólio">
           <button type="button" class="filter-btn active" data-model-filter="all">Todos</button>
           <button type="button" class="filter-btn" data-model-filter="servicos">Serviços</button>
           <button type="button" class="filter-btn" data-model-filter="contabilidade">Contabilidade</button>
@@ -319,96 +256,89 @@
           <button type="button" class="filter-btn" data-model-filter="profissional">Profissional</button>
           <button type="button" class="filter-btn" data-model-filter="outros">Outros</button>
         </div>
-
         <div class="portfolio-grid" id="portfolio-grid"></div>
-        <div style="text-align:center; margin-top:28px;">
-          <button type="button" class="btn btn-dark" id="btn-more-portfolio">Ver mais projetos</button>
-        </div>
+        <div class="v-center"><button type="button" class="v-btn v-btn-line" id="btn-more-portfolio">Ver mais projetos</button></div>
       </div>
     </section>
 
-    <!-- 9. CLIENTES -->
-    <section class="section" id="clientes">
-      <div class="container">
-        <div class="section-head center">
-          <span class="eyebrow">Confiança</span>
-          <h2>Empresas que Confiam em Nosso Trabalho</h2>
-          <p>Mais de 1.000 projetos entregues para negócios de diferentes portes e segmentos em todo o Brasil.</p>
-        </div>
-
-        <div class="marquee-wrap" aria-label="Empresas atendidas">
-          <div class="marquee-track">
-            <span class="segment-pill">VS Elétrica</span>
-            <span class="segment-pill">Silva Leão Contabilidade</span>
-            <span class="segment-pill">AR Estúdio Brasília</span>
-            <span class="segment-pill">Brasil Serviços Gerais</span>
-            <span class="segment-pill">Abreu Oliveira Advocacia</span>
-            <span class="segment-pill">DLR Auditores</span>
-            <span class="segment-pill">NeoBase Lab</span>
-            <span class="segment-pill">Lavínia Imóveis</span>
-            <span class="segment-pill">Marcos Andaimes</span>
-            <span class="segment-pill">Work One Editora</span>
-            <!-- Duplicado para loop contínuo sem corte -->
-            <span class="segment-pill" aria-hidden="true">VS Elétrica</span>
-            <span class="segment-pill" aria-hidden="true">Silva Leão Contabilidade</span>
-            <span class="segment-pill" aria-hidden="true">AR Estúdio Brasília</span>
-            <span class="segment-pill" aria-hidden="true">Brasil Serviços Gerais</span>
-            <span class="segment-pill" aria-hidden="true">Abreu Oliveira Advocacia</span>
-            <span class="segment-pill" aria-hidden="true">DLR Auditores</span>
-            <span class="segment-pill" aria-hidden="true">NeoBase Lab</span>
-            <span class="segment-pill" aria-hidden="true">Lavínia Imóveis</span>
-            <span class="segment-pill" aria-hidden="true">Marcos Andaimes</span>
-            <span class="segment-pill" aria-hidden="true">Work One Editora</span>
+    <!-- 8. DEPOIMENTOS -->
+    <section class="v-sec v-paper" id="depoimentos">
+      <div class="v-wrap">
+        <div class="v-head-row">
+          <div>
+            <p class="v-index">06 — Clientes</p>
+            <h2 class="v-h2">Nota <em>5.0</em> de quem já contratou.</h2>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. DEPOIMENTOS -->
-    <section class="section-panel" id="depoimentos">
-      <div class="container">
-        <div class="depo-head-row">
-          <div class="section-head">
-            <span class="eyebrow">Prova Social · 5.0 ★★★★★</span>
-            <h2>Avaliações Reais de Clientes</h2>
-            <p>Empresas, profissionais e empreendedores que confiaram em nossa consultoria para fortalecer sua presença digital e acelerar seus resultados.</p>
-          </div>
-          <div class="carousel-controls" aria-label="Navegar depoimentos">
+          <div class="carousel-controls v-arrows" aria-label="Navegar depoimentos">
             <button type="button" class="carousel-btn" id="depo-prev" aria-label="Anterior">←</button>
             <button type="button" class="carousel-btn" id="depo-next" aria-label="Próximo">→</button>
           </div>
         </div>
-
         <div class="depo-carousel" id="depoimentos-grid"></div>
+        <div class="v-videos">
+          <figure><div class="v-video"><iframe src="https://www.youtube.com/embed/HWajiuvWeXw" title="Depoimento Cinthia Melo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Cinthia Melo · cliente</figcaption></figure>
+          <figure><div class="v-video"><iframe src="https://www.youtube.com/embed/TOCJ3Y4Sl4Q" title="Depoimento Valéria Lavínia" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Valéria Lavínia · cliente</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
-        <!-- Depoimentos em Vídeo -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-top:24px;">
-          <article class="trust-card" style="display:flex; flex-direction:column; gap:12px;">
-            <strong style="font-family:var(--font-heading);">Depoimento em Vídeo · Cinthia Melo</strong>
-            <div style="position:relative; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#05132B;">
-              <iframe src="https://www.youtube.com/embed/HWajiuvWeXw" title="Depoimento Cinthia Melo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+    <!-- 9. SIMULADOR DE RECEITA -->
+    <section class="v-sec" id="simulador">
+      <div class="v-wrap">
+        <div class="px-roi">
+          <div class="px-roi-copy">
+            <p class="v-index">07 — Simulador</p>
+            <h2 class="v-h2">Quanto sua empresa <em>deixa na mesa</em> por mês?</h2>
+            <p class="v-sub">Coloque os números do seu negócio e veja o efeito de uma operação comercial estruturada.</p>
+            <div class="px-fields">
+              <label>Leads por mês <input type="number" min="0" value="80" id="roi-leads" inputmode="numeric"></label>
+              <label>Conversão (%) <input type="number" min="0" max="100" step="0.5" value="8" id="roi-conv" inputmode="decimal"></label>
+              <label>Ticket médio (R$) <input type="number" min="0" value="2500" id="roi-ticket" inputmode="numeric"></label>
             </div>
-          </article>
-          <article class="trust-card" style="display:flex; flex-direction:column; gap:12px;">
-            <strong style="font-family:var(--font-heading);">Depoimento em Vídeo · Valéria Lavínia</strong>
-            <div style="position:relative; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#05132B;">
-              <iframe src="https://www.youtube.com/embed/TOCJ3Y4Sl4Q" title="Depoimento Valéria Lavínia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
-            </div>
-          </article>
+          </div>
+          <div class="px-roi-out">
+            <div class="px-roi-row"><span>Hoje</span><strong id="roi-now">R$ 0</strong></div>
+            <div class="px-roi-row"><span>Com operação estruturada</span><strong id="roi-new">R$ 0</strong></div>
+            <div class="px-roi-bars"><i id="roi-bar-now"></i><i id="roi-bar-new"></i></div>
+            <div class="px-roi-gap"><span>Receita adicional estimada / mês</span><strong id="roi-gap">R$ 0</strong></div>
+            <a href="diagnostico.html" class="v-btn v-btn-primary px-magnetic">Quero esse resultado →</a>
+            <small>Simulação ilustrativa: +40% de leads e conversão 1,5x maior. Resultados variam por mercado.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SOBRE -->
+    <section class="v-sec v-dark" id="sobre">
+      <div class="v-wrap v-about">
+        <figure class="v-portrait">
+          <img src="assets/andre-huhn.jpg" alt="André Huhn, consultor estratégico de crescimento" loading="lazy">
+          <figcaption><strong>André Huhn</strong><span>Fundador · consultor estratégico</span></figcaption>
+        </figure>
+        <div>
+          <p class="v-index">08 — Quem conduz</p>
+          <h2 class="v-h2">Consultoria de verdade, <em>não pacote de agência.</em></h2>
+          <p class="v-sub">Há mais de 9 anos conectamos tecnologia, processo comercial e marketing de performance para pequenas e médias empresas. Entendemos os gargalos da sua operação antes de propor qualquer solução.</p>
+          <ol class="v-timeline">
+            <li><b>2016</b><span>Início da trajetória e primeiros projetos de presença digital.</span></li>
+            <li><b>2019</b><span>Expansão nacional e consolidação como consultoria.</span></li>
+            <li><b>2022</b><span>Ecossistema completo: tráfego, CRM, IA e BI.</span></li>
+            <li><b>2026</b><span>1.000+ projetos e lançamento do Diagnóstico Empresarial Inteligente.</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- 11. FAQ -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head center">
-          <span class="eyebrow">FAQ</span>
-          <h2>Perguntas Frequentes</h2>
-          <p>Tire suas dúvidas sobre nossos serviços, processos e como podemos ajudar sua empresa a crescer.</p>
+    <section class="v-sec" id="faq">
+      <div class="v-wrap v-split">
+        <div class="v-split-aside">
+          <p class="v-index">09 — Dúvidas</p>
+          <h2 class="v-h2">Perguntas <em>frequentes.</em></h2>
+          <p class="v-sub">Não encontrou o que procurava? Fale direto com a equipe.</p>
+          <button type="button" class="v-btn v-btn-line" data-open-modal="modal-novos-clientes">Enviar uma pergunta</button>
         </div>
-
-        <div class="faq-list">
+        <div class="faq-list v-faq">
           <div class="faq-item open">
             <button type="button" class="faq-q">Quanto custa criar um site institucional profissional? <span class="faq-icon">+</span></button>
             <div class="faq-a">O investimento varia conforme a complexidade do projeto, número de páginas e funcionalidades desejadas. Oferecemos um Diagnóstico Empresarial Inteligente gratuito para entender suas necessidades e apresentar a melhor solução com o investimento adequado para seu negócio. Nossos projetos são personalizados — não trabalhamos com templates genéricos.</div>
@@ -432,137 +362,44 @@
           <div class="faq-item">
             <button type="button" class="faq-q">O que é SEO e por que minha empresa precisa? <span class="faq-icon">+</span></button>
             <div class="faq-a">SEO (Search Engine Optimization) é o conjunto de estratégias para posicionar seu site nas primeiras posições do Google. Mais de 90% das experiências online começam em buscadores — sem SEO, seus clientes encontram seus concorrentes primeiro.</div>
-          </div>
+          
         </div>
       </div>
     </section>
 
-    <!-- 12. SOBRE -->
-    <section class="section-dark" id="sobre">
-      <div class="container">
-        <div class="about-grid">
-          <figure class="about-photo-card">
-            <img src="assets/andre-huhn.jpg" alt="André Huhn — Consultor Estratégico de Crescimento">
-            <figcaption class="about-photo-caption">
-              <strong>André Huhn</strong>
-              <span>Consultor Estratégico • 9+ Anos de Mercado</span>
-            </figcaption>
-          </figure>
-
-          <div>
-            <span class="eyebrow dark">A Consultoria</span>
-            <h2 style="font-size:clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom:16px;">Especialista em Acelerar o Seu Crescimento</h2>
-            <p style="color:var(--mut-inv); margin:0 0 16px;">
-              Atuamos como um parceiro estratégico especializado em conectar tecnologia, processos comerciais e marketing de alta performance para pequenas e médias empresas. Com mais de 9 anos de atuação no mercado, desenvolvemos soluções sob medida que transformam canais digitais em máquinas de geração de oportunidades e lucro.
-            </p>
-            <p style="color:var(--mut-inv); margin:0 0 20px;">
-              Nossa abordagem é estritamente consultiva. Não acreditamos em receitas prontas. Entendemos profundamente os gargalos da sua operação para desenhar uma jornada de atração, automação e tomada de decisões inteligente, cobrindo clientes em todo o território nacional.
-            </p>
-            <span class="eyebrow dark" style="margin-bottom:0;">Estratégia • Automação • Tecnologia • Inteligência de Dados</span>
+    <!-- 12. CONVERSÃO FINAL + CONTATO -->
+    <section class="v-final" id="contato">
+      <div class="v-wrap v-final-grid">
+        <div>
+          <p class="v-index">10 — Próximo passo</p>
+          <h2 class="v-display">Comece pelo <em>diagnóstico.</em></h2>
+          <p class="v-sub">Em 3 minutos você mapeia os gargalos da sua empresa. Em até 48h recebe uma análise personalizada. Sem custo e sem compromisso.</p>
+          <div class="v-ctas">
+            <a href="diagnostico.html" class="v-btn v-btn-primary px-magnetic">Fazer diagnóstico gratuito →</a>
           </div>
+          <ul class="v-trust"><li>100% gratuito</li><li>Personalizado</li><li>Retorno em até 48h</li></ul>
         </div>
-
-        <div class="timeline">
-          <div class="timeline-item">
-            <strong>2016 — Início da Trajetória</strong>
-            <p>Início das atividades desenvolvendo presença digital e portfólio robusto.</p>
-          </div>
-          <div class="timeline-item">
-            <strong>2019 — Expansão e Atuação Nacional</strong>
-            <p>Primeiros projetos estratégicos fora de SP. Consolidação da marca como consultoria.</p>
-          </div>
-          <div class="timeline-item">
-            <strong>2022 — Ecossistema de Tecnologia</strong>
-            <p>Ampliação das soluções integrando tráfego pago, CRM comercial, IA e BI.</p>
-          </div>
-          <div class="timeline-item">
-            <strong>2026 — Inteligência Comercial</strong>
-            <p>Marca de 1.000+ projetos e lançamento do Diagnóstico Empresarial Inteligente.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12b. SIMULADOR DE RECEITA -->
-    <section class="section px-roi-sec" id="simulador">
-      <div class="container">
-        <div class="px-roi">
-          <div class="px-roi-copy">
-            <span class="px-kicker">Simulador de receita</span>
-            <h2>Quanto sua empresa deixa de faturar por mês?</h2>
-            <p>Ajuste os números do seu negócio e veja o impacto de uma operação digital estruturada. Estimativa baseada em ganhos médios de conversão e volume de leads em projetos entregues.</p>
-            <div class="px-fields">
-              <label>Leads por mês <input type="number" min="0" value="80" id="roi-leads" inputmode="numeric"></label>
-              <label>Taxa de conversão (%) <input type="number" min="0" max="100" step="0.5" value="8" id="roi-conv" inputmode="decimal"></label>
-              <label>Ticket médio (R$) <input type="number" min="0" value="2500" id="roi-ticket" inputmode="numeric"></label>
-            </div>
-          </div>
-          <div class="px-roi-out">
-            <div class="px-roi-row"><span>Faturamento atual</span><strong id="roi-now">R$ 0</strong></div>
-            <div class="px-roi-row"><span>Com operação estruturada</span><strong id="roi-new">R$ 0</strong></div>
-            <div class="px-roi-bars"><i id="roi-bar-now"></i><i id="roi-bar-new"></i></div>
-            <div class="px-roi-gap"><span>Receita adicional estimada / mês</span><strong id="roi-gap">R$ 0</strong></div>
-            <a href="diagnostico.html" class="btn btn-lime px-magnetic">Quero destravar esse resultado →</a>
-            <small>Simulação ilustrativa: +40% de leads e +1,5x de conversão. Resultados reais variam por mercado.</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. CTA FINAL -->
-    <section id="diagnostico-cta">
-      <div class="final-cta">
-        <span class="eyebrow dark">Diagnóstico Gratuito</span>
-        <h2>Sua Empresa Está Perdendo Clientes e Oportunidades Todos os Dias?</h2>
-        <p>Cada minuto sem posicionamento estratégico é uma venda que vai para a concorrência. Descubra gratuitamente os gargalos reais que travam o seu crescimento e receba uma análise personalizada.</p>
-        <a href="diagnostico.html" class="btn btn-lime">Solicitar Diagnóstico Gratuito →</a>
-        <div class="final-cta-pills">
-          <span>✓ 100% Gratuito</span>
-          <span>✓ Personalizado</span>
-          <span>✓ Retorno em até 48h</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14. CONTATO -->
-    <section class="section" id="contato">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Contato</span>
-          <h2>Vamos Conversar Sobre o Crescimento da Sua Empresa</h2>
-          <p>Escolha o canal adequado e fale diretamente com nossa equipe. Organizamos cada atendimento para garantir mais agilidade, precisão e qualidade nas respostas.</p>
-        </div>
-
-        <div class="contact-grid">
-          <article class="contact-card primary">
-            <div>
-              <span class="eyebrow dark">Novos Clientes</span>
-              <h3>WhatsApp Comercial · (11) 93041-1722</h3>
-              <p style="margin-top:10px;">Está buscando um novo site, automação, tráfego pago ou uma solução estratégica para crescer? Preencha o formulário e nossa equipe receberá todas as informações necessárias para um atendimento mais rápido e consultivo.</p>
-            </div>
-            <div>
-              <button type="button" class="btn btn-lime" data-open-modal="modal-novos-clientes">Solicitar Atendimento →</button>
-            </div>
+        <div class="v-channels" id="diagnostico-cta">
+          <article>
+            <span>Novos clientes · WhatsApp</span>
+            <strong>(11) 93041-1722</strong>
+            <p>Site, tráfego, automação ou consultoria. Conte o que precisa e retornamos rápido.</p>
+            <button type="button" class="v-btn v-btn-light v-btn-sm" data-open-modal="modal-novos-clientes">Solicitar atendimento →</button>
           </article>
-
-          <article class="contact-card">
-            <div>
-              <span class="eyebrow">Clientes Ativos</span>
-              <h3>WhatsApp Clientes · (11) 91405-9536</h3>
-              <p style="margin-top:10px;">Canal exclusivo para clientes que já possuem serviços contratados. Solicitações comerciais devem ser realizadas pelo WhatsApp Comercial.</p>
-            </div>
-            <div>
-              <button type="button" class="btn btn-dark" data-open-modal="modal-clientes-ativos">Abrir Atendimento</button>
-            </div>
+          <article>
+            <span>Clientes ativos · WhatsApp</span>
+            <strong>(11) 91405-9536</strong>
+            <p>Canal exclusivo para quem já tem serviços contratados.</p>
+            <button type="button" class="v-btn v-btn-ghost v-btn-sm" data-open-modal="modal-clientes-ativos">Abrir atendimento</button>
           </article>
         </div>
       </div>
     </section>
-
   </main>
 
+
   <!-- FOOTER -->
-  <footer class="site-footer" id="footer">
+  <footer class="site-footer v-footer" id="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
