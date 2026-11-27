@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/premium.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,72 +85,47 @@
     <!-- 1. HERO -->
     <section class="hero" id="hero">
       <div class="container">
-        <div class="hero-shell">
-          <div>
-            <span class="eyebrow"><span class="dot"></span> Consultor Estratégico de Crescimento</span>
-            <h1>Soluções Digitais para Empresas que Querem <span class="hl">Crescer</span></h1>
-            <p class="hero-sub">
-              Impulsionamos empresas que desejam crescer de forma <strong>estruturada e previsível</strong>. Estratégia, tecnologia e resultados comprovados em mais de 1.000 projetos.
-            </p>
-
-            <div class="hero-rotator" aria-label="Sua empresa precisa de">
-              <span class="chip active">✅ Site Profissional</span>
-              <span class="chip">✅ Landing Pages</span>
-              <span class="chip">✅ Lojas Virtuais</span>
-              <span class="chip">✅ Catálogos Digitais</span>
-              <span class="chip">✅ SEO Estratégico</span>
-              <span class="chip">✅ Atrair Clientes</span>
-              <span class="chip">✅ Google Empresa</span>
-              <span class="chip">✅ Tráfego Pago</span>
-              <span class="chip">✅ CRM</span>
-              <span class="chip">✅ Automação e IA</span>
-              <span class="chip">✅ Branding</span>
-              <span class="chip">✅ Sistemas e Apps</span>
-              <span class="chip">✅ Registro de Marca</span>
+        <div class="px-hero">
+          <div class="px-hero-copy">
+            <span class="px-kicker"><span class="px-live"></span> Consultor Estratégico de Crescimento</span>
+            <h1>Soluções digitais para empresas que querem <em>crescer</em> com método.</h1>
+            <p class="px-lead">Estratégia, tecnologia e execução para empresas que desejam crescer de forma <strong>estruturada e previsível</strong>. Mais de 1.000 projetos entregues em todo o Brasil.</p>
+            <div class="px-ctas">
+              <a href="diagnostico.html" class="btn btn-lime px-magnetic">Solicitar Diagnóstico Gratuito <span aria-hidden="true">→</span></a>
+              <button type="button" class="btn px-ghost" data-open-modal="modal-novos-clientes">Falar com Especialista</button>
             </div>
-
-            <div class="hero-ctas">
-              <a href="diagnostico.html" class="btn btn-lime">Solicitar Diagnóstico Gratuito →</a>
-              <button type="button" class="btn btn-outline" data-open-modal="modal-novos-clientes">Falar com Especialista</button>
-            </div>
-
-            <div class="hero-badges">
-              <span>✓ 9+ Anos no Mercado</span>
-              <span>✓ 1.000+ Projetos</span>
-              <span>✓ Todo o Brasil</span>
-            </div>
+            <ul class="px-proof">
+              <li><strong data-px-count="9">0</strong>+ anos de mercado</li>
+              <li><strong data-px-count="1000">0</strong>+ projetos</li>
+              <li><strong>27</strong> estados</li>
+            </ul>
           </div>
 
-          <aside class="hero-card" aria-label="Performance de Crescimento">
-            <div class="price-box">
-              <span class="price-tag">Performance de Crescimento</span>
-              <div class="price-main">
-                <strong>+324%</strong>
-                <span>ROI Médio</span>
+          <aside class="px-sim" aria-labelledby="px-sim-title">
+            <div class="px-sim-head">
+              <div>
+                <span class="px-sim-tag">Simulador</span>
+                <h2 id="px-sim-title">Growth Score da sua empresa</h2>
               </div>
-              <p class="price-note">Presença Digital Líder · Automação de Vendas Ativa</p>
+              <span class="px-stage" id="px-stage">Estruturando</span>
             </div>
-
-            <div class="hero-metrics">
-              <div class="metric-mini">
-                <strong>+187%</strong>
-                <span>Vendas</span>
-              </div>
-              <div class="metric-mini">
-                <strong>+42% /mês</strong>
-                <span>Geração de Leads</span>
-              </div>
-              <div class="metric-mini">
-                <strong>2.4x Maior</strong>
-                <span>Conversão Comercial</span>
-              </div>
-              <div class="metric-mini">
-                <strong>Ativa</strong>
-                <span>Automação de Vendas</span>
-              </div>
+            <div class="px-gauge">
+              <svg viewBox="0 0 220 130" aria-hidden="true">
+                <path d="M20 115 A90 90 0 0 1 200 115" class="px-gauge-bg"/>
+                <path d="M20 115 A90 90 0 0 1 200 115" class="px-gauge-fg" id="px-gauge-fg" pathLength="100"/>
+              </svg>
+              <div class="px-gauge-val"><strong id="px-score">0</strong><span>/100</span></div>
             </div>
-
-            <a href="diagnostico.html" class="btn btn-lime">Fazer Diagnóstico Gratuito</a>
+            <div class="px-sliders">
+              <label>Presença digital <output>40</output><input type="range" min="0" max="100" value="40" data-w="0.25"></label>
+              <label>Geração de leads <output>30</output><input type="range" min="0" max="100" value="30" data-w="0.3"></label>
+              <label>Conversão comercial <output>45</output><input type="range" min="0" max="100" value="45" data-w="0.25"></label>
+              <label>Automação e dados <output>20</output><input type="range" min="0" max="100" value="20" data-w="0.2"></label>
+            </div>
+            <div class="px-sim-foot">
+              <div><span>Potencial de crescimento</span><strong id="px-pot">+0%</strong></div>
+              <a href="diagnostico.html" class="px-link">Validar com especialista →</a>
+            </div>
           </aside>
         </div>
 
@@ -184,7 +160,12 @@
           <p>Identifique rapidamente os principais obstáculos que podem estar limitando o crescimento da sua empresa.</p>
         </div>
 
-        <div class="pain-grid">
+        <div class="px-pain-meter" aria-live="polite">
+          <div><span class="px-sim-tag">Índice de gargalos</span><strong id="px-pain-level">Selecione os desafios da sua empresa</strong></div>
+          <div class="px-pain-bar"><i id="px-pain-fill"></i></div>
+          <span class="px-pain-count"><b id="px-pain-n">0</b>/10</span>
+        </div>
+        <div class="pain-grid px-pain-grid">
           <div class="pain-card"><span class="pain-num">01</span><p>Não aparece no Google</p></div>
           <div class="pain-card"><span class="pain-num">02</span><p>Recebo poucos contatos</p></div>
           <div class="pain-card"><span class="pain-num">03</span><p>Não possui site profissional</p></div>
@@ -219,7 +200,8 @@
           <p>Cada empresa possui desafios, objetivos e níveis de maturidade diferentes. Seguimos uma metodologia estruturada para identificar oportunidades, definir prioridades e implementar as soluções mais adequadas.</p>
         </div>
 
-        <div class="steps-grid">
+        <div class="px-track" aria-hidden="true"><i id="px-track-fill"></i></div>
+        <div class="steps-grid px-steps">
           <article class="step-card">
             <span class="step-num">01</span>
             <h3>Diagnóstico e Descoberta</h3>
@@ -486,6 +468,32 @@
           <div class="timeline-item">
             <strong>2026 — Inteligência Comercial</strong>
             <p>Marca de 1.000+ projetos e lançamento do Diagnóstico Empresarial Inteligente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12b. SIMULADOR DE RECEITA -->
+    <section class="section px-roi-sec" id="simulador">
+      <div class="container">
+        <div class="px-roi">
+          <div class="px-roi-copy">
+            <span class="px-kicker">Simulador de receita</span>
+            <h2>Quanto sua empresa deixa de faturar por mês?</h2>
+            <p>Ajuste os números do seu negócio e veja o impacto de uma operação digital estruturada. Estimativa baseada em ganhos médios de conversão e volume de leads em projetos entregues.</p>
+            <div class="px-fields">
+              <label>Leads por mês <input type="number" min="0" value="80" id="roi-leads" inputmode="numeric"></label>
+              <label>Taxa de conversão (%) <input type="number" min="0" max="100" step="0.5" value="8" id="roi-conv" inputmode="decimal"></label>
+              <label>Ticket médio (R$) <input type="number" min="0" value="2500" id="roi-ticket" inputmode="numeric"></label>
+            </div>
+          </div>
+          <div class="px-roi-out">
+            <div class="px-roi-row"><span>Faturamento atual</span><strong id="roi-now">R$ 0</strong></div>
+            <div class="px-roi-row"><span>Com operação estruturada</span><strong id="roi-new">R$ 0</strong></div>
+            <div class="px-roi-bars"><i id="roi-bar-now"></i><i id="roi-bar-new"></i></div>
+            <div class="px-roi-gap"><span>Receita adicional estimada / mês</span><strong id="roi-gap">R$ 0</strong></div>
+            <a href="diagnostico.html" class="btn btn-lime px-magnetic">Quero destravar esse resultado →</a>
+            <small>Simulação ilustrativa: +40% de leads e +1,5x de conversão. Resultados reais variam por mercado.</small>
           </div>
         </div>
       </div>
@@ -766,6 +774,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/premium.js" defer></script>
   <script src="js/app.js"></script>
 </body>
 </html>
