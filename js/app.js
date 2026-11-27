@@ -18,7 +18,7 @@
       : data.solutions.filter((s) => s.category === filter);
 
     solutionsGrid.innerHTML = list.map((s) => `
-      <article class="solution-card ${s.featured ? 'featured' : ''}">
+      <article class="solution-card ${s.featured ? 'featured' : ''}" data-sol="${s.id}">
         <div>
           <span class="solution-tag">${s.tag}</span>
           <h3>${s.title}</h3>

@@ -429,3 +429,69 @@ html { scroll-padding-top: 84px; }
   .px-gauge-fg, .px-roi-bars i, .px-pain-bar i, .v-steps .step-card, .px-pointer { transition: none; }
   .v-steps .step-card { opacity: 1; }
 }
+
+/* ─── SOLUÇÕES: ícones animados ─── */
+.v-solutions .solution-card { position: relative; overflow: hidden; isolation: isolate; }
+.v-solutions .solution-card::after { content: ""; position: absolute; z-index: -1; width: 280px; height: 280px; right: -130px; top: -130px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 119, 204, .16), transparent 65%); opacity: 0; transform: scale(.6); transition: opacity .5s, transform .7s var(--v-ease); pointer-events: none; }
+.v-solutions .solution-card:hover::after { opacity: 1; transform: scale(1); }
+.v-sol-n { position: absolute; top: 30px; right: 30px; font: 400 1.1rem var(--v-serif); font-style: italic; color: var(--v-mut); opacity: .6; }
+.solution-card.featured .v-sol-n { color: var(--v-mut-inv); }
+.v-ic { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 18px; color: var(--v-blue); background: linear-gradient(145deg, rgba(0, 119, 204, .1), rgba(51, 197, 255, .04)); border: 1px solid rgba(0, 119, 204, .16); margin-bottom: 8px; transition: transform .5s var(--v-ease), background .4s, color .4s, box-shadow .4s; }
+.v-ic svg { width: 40px !important; height: 40px !important; max-width: none; overflow: visible; stroke-width: 1.7; }
+.v-ic::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--v-cyan); opacity: 0; transform: scale(.9); transition: .5s var(--v-ease); }
+.solution-card:hover .v-ic { transform: translateY(-4px) rotate(-3deg); background: var(--v-blue); color: #fff; box-shadow: 0 14px 30px rgba(0, 119, 204, .35); }
+.solution-card:hover .v-ic::before { opacity: .5; transform: scale(1.18); }
+.solution-card.featured .v-ic { color: var(--v-cyan); background: rgba(51, 197, 255, .1); border-color: rgba(51, 197, 255, .3); }
+.solution-card.featured:hover .v-ic { background: var(--v-cyan); color: var(--v-ink); }
+
+/* Traço desenhado ao entrar na tela */
+.v-ic:not(.drawn) svg :is(path, circle, rect) { stroke-dasharray: var(--len, 80); stroke-dashoffset: var(--len, 80); }
+.v-ic.drawn svg :is(path, circle, rect) { stroke-dasharray: var(--len, 80); animation: v-draw 1.3s var(--d, 0ms) var(--v-ease) both; }
+@keyframes v-draw { from { stroke-dashoffset: var(--len, 80); } to { stroke-dashoffset: 0; } }
+.v-ic .a, .v-ic .a path, .v-ic .a circle { transform-box: fill-box; transform-origin: center; }
+
+/* Movimento contínuo sutil, mais rápido no hover */
+.v-ic-spin .a { animation: v-spin 8s linear infinite; }
+.v-ic-spin-slow .a { animation: v-spin 16s linear infinite; }
+.v-ic-spin-needle .a { transform-origin: 0% 100%; animation: v-needle 3.2s ease-in-out infinite; }
+.v-ic-bounce .a { animation: v-bounce 2.6s var(--v-ease) infinite; }
+.v-ic-pulse .a { animation: v-pulse 2.4s ease-in-out infinite; }
+.v-ic-grow .a path { transform-origin: bottom; animation: v-grow 2.8s var(--v-ease) infinite; }
+.v-ic-grow .a path:nth-child(2) { animation-delay: .15s; }
+.v-ic-grow .a path:nth-child(3) { animation-delay: .3s; }
+.v-ic-grow .a path:nth-child(4) { animation-delay: .45s; }
+.v-ic-lines .a path { transform-origin: left; animation: v-type 3s var(--v-ease) infinite; }
+.v-ic-lines .a path:nth-child(2) { animation-delay: .2s; }
+.v-ic-lines .a path:nth-child(3) { animation-delay: .4s; }
+.v-ic-shake .a { transform-origin: 30% 50%; animation: v-shake 3s ease-in-out infinite; }
+.v-ic-orbit .a { animation: v-orbit 4s ease-in-out infinite; }
+.v-ic-drop .a circle { animation: v-drop 2.4s ease-in infinite; }
+.v-ic-drop .a circle:nth-child(2) { animation-delay: .4s; }
+.v-ic-drop .a circle:nth-child(3) { animation-delay: .8s; }
+.v-ic-stack .a { animation: v-lift 2.6s var(--v-ease) infinite; }
+.v-ic-write .a { animation: v-write 2.8s ease-in-out infinite; }
+.v-ic-print .a { animation: v-print 2.8s var(--v-ease) infinite; }
+.solution-card:hover .v-ic .a, .solution-card:hover .v-ic .a path, .solution-card:hover .v-ic .a circle { animation-duration: 1.2s; }
+.solution-card:hover .v-ic-spin .a { animation-duration: 2s; }
+.solution-card:hover .v-ic-spin-slow .a { animation-duration: 4s; }
+
+@keyframes v-spin { to { transform: rotate(360deg); } }
+@keyframes v-needle { 0%, 100% { transform: rotate(-70deg); } 55% { transform: rotate(10deg); } 70% { transform: rotate(0deg); } }
+@keyframes v-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+@keyframes v-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes v-grow { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(.55); } }
+@keyframes v-type { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+@keyframes v-shake { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-8deg); } 85% { transform: rotate(6deg); } 92% { transform: rotate(-3deg); } }
+@keyframes v-orbit { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-3px, 1px); } 66% { transform: translate(1px, -2px); } }
+@keyframes v-drop { 0% { transform: translateY(-2px); opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(9px); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+@keyframes v-lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes v-write { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-2px, 1px) rotate(-4deg); } 50% { transform: translate(1px, 0) rotate(2deg); } 75% { transform: translate(2px, 1px) rotate(-2deg); } }
+@keyframes v-print { 0%, 20% { transform: translateY(-4px); opacity: .2; } 60%, 100% { transform: translateY(0); opacity: 1; } }
+
+@media (max-width: 640px) {
+  .v-ic { width: 56px; height: 56px; }
+  .v-ic svg { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-ic .a, .v-ic .a path, .v-ic .a circle, .v-ic svg :is(path, circle, rect) { animation: none !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}

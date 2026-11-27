@@ -211,3 +211,56 @@
   };
   (async () => { await intro(); await headline(); })();
 })();
+
+/* Ícones animados das soluções */
+(() => {
+  const grid = document.getElementById('solutions-grid');
+  if (!grid) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Cada ícone: desenho em traço (24x24). O grupo class="a" recebe a animação própria do ícone.
+  const I = {
+    'diagnostico-inteligente': ['spin-needle', '<path d="M3 16a9 9 0 0 1 18 0"/><path d="M6.5 16a5.5 5.5 0 0 1 11 0" opacity=".4"/><g class="a"><path d="M12 16l4-5"/></g><circle cx="12" cy="16" r="1.4"/>'],
+    'sites-institucionais': ['lines', '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 8h18"/><circle cx="5.6" cy="6" r=".5"/><circle cx="7.6" cy="6" r=".5"/><g class="a"><path d="M6 12h8"/><path d="M6 15h12"/><path d="M6 17.5h6"/></g>'],
+    'landing-pages': ['pulse', '<rect x="4" y="3" width="16" height="18" rx="1.5"/><g class="a"><circle cx="12" cy="11" r="4"/><circle cx="12" cy="11" r="1.4"/></g><path d="M8 17.5h8"/>'],
+    'loja-virtual': ['bounce', '<g class="a"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0" opacity=".6"/>'],
+    'google-ads': ['grow', '<path d="M3 20h18"/><g class="a"><path d="M6 20v-5"/><path d="M10.5 20v-8"/><path d="M15 20v-11"/><path d="M19.5 20V6"/></g>'],
+    'meta-ads': ['shake', '<g class="a"><path d="M4 10v4h3l7 4V6l-7 4z"/></g><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M19.5 7a7 7 0 0 1 0 10" opacity=".5"/>'],
+    'gestao-redes-sociais': ['pulse', '<path d="M4 5h12v8H9l-3 3v-3H4z"/><g class="a"><path d="M10 7.6c-.7-.8-2.1-.5-2.1.7 0 1 2.1 2.4 2.1 2.4s2.1-1.4 2.1-2.4c0-1.2-1.4-1.5-2.1-.7z"/></g><path d="M14.5 13.5h5v5l-2-1.6h-3z" opacity=".6"/>'],
+    'seo-estrategico': ['orbit', '<path d="M3 20h18" opacity=".4"/><path d="M4 17l4-4 3 2 5-6" opacity=".55"/><g class="a"><circle cx="15.5" cy="9.5" r="4"/><path d="M18.4 12.4L21 15"/></g>'],
+    'google-meu-negocio': ['bounce', '<g class="a"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></g>'],
+    'automacao-e-ia': ['spin', '<g class="a"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></g>'],
+    'crm-comercial': ['drop', '<path d="M3 7h18l-7 8v5l-4 2v-7z"/><g class="a"><circle cx="9" cy="3" r=".9"/><circle cx="12.5" cy="3" r=".9"/><circle cx="16" cy="3" r=".9"/></g>'],
+    'business-intelligence': ['spin-slow', '<rect x="3" y="3" width="18" height="18" rx="1.5" opacity=".45"/><g class="a"><path d="M12 7a5 5 0 1 0 5 5h-5z"/></g>'],
+    'sistemas-empresariais': ['stack', '<g class="a"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/></g><path d="M3 12l9 4.5 9-4.5" opacity=".7"/><path d="M3 16.5L12 21l9-4.5" opacity=".45"/>'],
+    'copywriting': ['write', '<g class="a"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></g><path d="M12 20h8" opacity=".5"/>'],
+    'branding': ['spin-slow', '<g class="a"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></g>'],
+    'producao-de-videos': ['pulse', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><g class="a"><path d="M10 9l5 3-5 3z"/></g>'],
+    'impressao-digital': ['print', '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="7" rx="1.5"/><g class="a"><path d="M7 14h10v7H7z"/></g>'],
+    'protecao-registro-marca': ['pulse', '<path d="M12 3l8 3v5.5c0 4.6-3.4 8.4-8 9.5-4.6-1.1-8-4.9-8-9.5V6z"/><g class="a"><path d="M10 15.5v-7h2.4a2 2 0 0 1 0 4H10M12.4 12.5l2 3"/></g>'],
+  };
+  const svg = (id) => {
+    const d = I[id];
+    return d ? `<span class="v-ic v-ic-${d[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d[1]}</svg></span>` : '';
+  };
+  let io;
+  if (!reduce && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); }
+    }), { threshold: 0.4 });
+  }
+  const decorate = () => {
+    grid.querySelectorAll('.solution-card:not([data-ic])').forEach((card, i) => {
+      card.dataset.ic = '1';
+      card.insertAdjacentHTML('afterbegin', `${svg(card.dataset.sol)}<span class="v-sol-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`);
+      const ic = card.querySelector('.v-ic');
+      if (!ic) return;
+      ic.querySelectorAll('path, circle, rect').forEach((p) => {
+        try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1); } catch (e) { /* sem medida */ }
+      });
+      ic.style.setProperty('--d', `${(i % 3) * 120}ms`);
+      if (io) io.observe(ic); else ic.classList.add('drawn');
+    });
+  };
+  decorate();
+  new MutationObserver(decorate).observe(grid, { childList: true });
+})();
