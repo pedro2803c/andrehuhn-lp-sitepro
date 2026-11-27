@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>André Huhn — Soluções Digitais para Empresas que Querem Crescer</title>
+  <meta name="description" content="Mais de 1.000 projetos entregues em 9+ anos. Criação de sites, SEO, Google Ads, automação, CRM e consultoria digital para PMEs. Diagnóstico empresarial gratuito.">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="André Huhn — Soluções Digitais para Empresas que Querem Crescer">
+  <meta property="og:description" content="Consultoria digital estratégica. Mais de 1.000 projetos entregues. Sites, SEO, Google Ads, automação e inteligência comercial.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "André Huhn — Soluções Digitais",
+    "url": "https://andrehuhn.com.br/",
+    "telephone": "+55-11-93041-1722",
+    "email": "sac@andrehuhn.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Paulista, 1636 - Sala 1105 - Conjunto 5",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "01310-200",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "10:00",
+      "closes": "19:00"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER (Logo + Paleta SitePro Brasil | Navegação da LP andrehuhn.com.br) -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="SitePro Brasil — Página Inicial">
+        <img src="assets/logo.svg" alt="SitePro Brasil">
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#hero">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#solucoes">Metodologia</a>
+        <a href="#servicos">Soluções</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="diagnostico.html" class="btn btn-lime btn-sm">Diagnóstico Gratuito</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" style="display:none; flex-direction:column; gap:12px; padding:16px 24px 22px; background:var(--panel); border-bottom:1px solid var(--line); font-weight:600;">
+      <a href="#hero">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#solucoes">Metodologia</a>
+      <a href="#servicos">Soluções</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-shell">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> Consultor Estratégico de Crescimento</span>
+            <h1>Soluções Digitais para Empresas que Querem <span class="hl">Crescer</span></h1>
+            <p class="hero-sub">
+              Impulsionamos empresas que desejam crescer de forma <strong>estruturada e previsível</strong>. Estratégia, tecnologia e resultados comprovados em mais de 1.000 projetos.
+            </p>
+
+            <div class="hero-rotator" aria-label="Sua empresa precisa de">
+              <span class="chip active">✅ Site Profissional</span>
+              <span class="chip">✅ Landing Pages</span>
+              <span class="chip">✅ Lojas Virtuais</span>
+              <span class="chip">✅ Catálogos Digitais</span>
+              <span class="chip">✅ SEO Estratégico</span>
+              <span class="chip">✅ Atrair Clientes</span>
+              <span class="chip">✅ Google Empresa</span>
+              <span class="chip">✅ Tráfego Pago</span>
+              <span class="chip">✅ CRM</span>
+              <span class="chip">✅ Automação e IA</span>
+              <span class="chip">✅ Branding</span>
+              <span class="chip">✅ Sistemas e Apps</span>
+              <span class="chip">✅ Registro de Marca</span>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="diagnostico.html" class="btn btn-lime">Solicitar Diagnóstico Gratuito →</a>
+              <button type="button" class="btn btn-outline" data-open-modal="modal-novos-clientes">Falar com Especialista</button>
+            </div>
+
+            <div class="hero-badges">
+              <span>✓ 9+ Anos no Mercado</span>
+              <span>✓ 1.000+ Projetos</span>
+              <span>✓ Todo o Brasil</span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Performance de Crescimento">
+            <div class="price-box">
+              <span class="price-tag">Performance de Crescimento</span>
+              <div class="price-main">
+                <strong>+324%</strong>
+                <span>ROI Médio</span>
+              </div>
+              <p class="price-note">Presença Digital Líder · Automação de Vendas Ativa</p>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-mini">
+                <strong>+187%</strong>
+                <span>Vendas</span>
+              </div>
+              <div class="metric-mini">
+                <strong>+42% /mês</strong>
+                <span>Geração de Leads</span>
+              </div>
+              <div class="metric-mini">
+                <strong>2.4x Maior</strong>
+                <span>Conversão Comercial</span>
+              </div>
+              <div class="metric-mini">
+                <strong>Ativa</strong>
+                <span>Automação de Vendas</span>
+              </div>
+            </div>
+
+            <a href="diagnostico.html" class="btn btn-lime">Fazer Diagnóstico Gratuito</a>
+          </aside>
+        </div>
+
+        <!-- 2. AUTORIDADE -->
+        <div class="authority-grid" id="autoridade">
+          <div class="authority-card">
+            <strong>1.000+</strong>
+            <span>Projetos Entregues</span>
+          </div>
+          <div class="authority-card">
+            <strong>9+</strong>
+            <span>Anos de Mercado</span>
+          </div>
+          <div class="authority-card">
+            <strong>27</strong>
+            <span>Estados Atendidos</span>
+          </div>
+          <div class="authority-card">
+            <strong>5.0 ★</strong>
+            <span>Avaliação Google</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DORES -->
+    <section class="section-panel" id="dores">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow lav">Diagnóstico Inicial</span>
+          <h2>Sua empresa enfrenta algum desses desafios?</h2>
+          <p>Identifique rapidamente os principais obstáculos que podem estar limitando o crescimento da sua empresa.</p>
+        </div>
+
+        <div class="pain-grid">
+          <div class="pain-card"><span class="pain-num">01</span><p>Não aparece no Google</p></div>
+          <div class="pain-card"><span class="pain-num">02</span><p>Recebo poucos contatos</p></div>
+          <div class="pain-card"><span class="pain-num">03</span><p>Não possui site profissional</p></div>
+          <div class="pain-card"><span class="pain-num">04</span><p>Concorrentes aparecem mais</p></div>
+          <div class="pain-card"><span class="pain-num">05</span><p>Presença digital fraca</p></div>
+          <div class="pain-card"><span class="pain-num">06</span><p>Falta estratégia digital</p></div>
+          <div class="pain-card"><span class="pain-num">07</span><p>Atendimento não automatizado</p></div>
+          <div class="pain-card"><span class="pain-num">08</span><p>Não sabe de onde vêm os leads</p></div>
+          <div class="pain-card"><span class="pain-num">09</span><p>Marketing sem resultado</p></div>
+          <div class="pain-card"><span class="pain-num">10</span><p>Falta de indicadores e métricas</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRANSIÇÃO -->
+    <section id="transicao">
+      <div class="transition-banner">
+        <div>
+          <h2>Se você se identificou com um ou mais destes desafios, o Diagnóstico Empresarial Inteligente foi criado para você.</h2>
+          <p>Mapeie gratuitamente os gargalos e as oportunidades reais de crescimento da sua empresa em menos de 3 minutos.</p>
+        </div>
+        <a href="diagnostico.html" class="btn btn-dark">Solicitar Diagnóstico Gratuito →</a>
+      </div>
+    </section>
+
+    <!-- 5. METODOLOGIA -->
+    <section class="section-dark" id="solucoes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow dark">Metodologia</span>
+          <h2>Como Trabalhamos</h2>
+          <p>Cada empresa possui desafios, objetivos e níveis de maturidade diferentes. Seguimos uma metodologia estruturada para identificar oportunidades, definir prioridades e implementar as soluções mais adequadas.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Diagnóstico e Descoberta</h3>
+            <p>Iniciamos com um diagnóstico para compreender o cenário atual, identificar oportunidades, gargalos e definir as prioridades do negócio.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Planejamento Estratégico</h3>
+            <p>Definimos as prioridades, os canais, as ações e as soluções mais adequadas para alcançar os objetivos e resultados esperados pela empresa.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Implementação</h3>
+            <p>Executamos as soluções definidas no planejamento, respeitando as necessidades, orçamento e momento atual de cada negócio.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Monitoramento e Evolução</h3>
+            <p>Acompanhamos indicadores, analisamos resultados e realizamos melhorias contínuas para garantir crescimento sustentável e evolução constante.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOLUÇÕES (18 CARDS COM FILTROS) -->
+    <section class="section-panel" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Soluções</span>
+          <h2>Pilares Estratégicos de Crescimento</h2>
+          <p>Aceleramos seu negócio através de pilares focados em conversão, dados, processos e automações inteligentes.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar soluções">
+          <button type="button" class="filter-btn active" data-solution-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-solution-filter="diagnostico">Diagnóstico</button>
+          <button type="button" class="filter-btn" data-solution-filter="presenca">Presença Digital</button>
+          <button type="button" class="filter-btn" data-solution-filter="crescimento">Crescimento Digital</button>
+          <button type="button" class="filter-btn" data-solution-filter="seo">SEO e Google</button>
+          <button type="button" class="filter-btn" data-solution-filter="automacao">Automação e IA</button>
+          <button type="button" class="filter-btn" data-solution-filter="inteligencia">Inteligência Comercial</button>
+          <button type="button" class="filter-btn" data-solution-filter="completas">Soluções Completas</button>
+        </div>
+
+        <div class="solutions-grid" id="solutions-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. QUEM ATENDEMOS -->
+    <section class="section" id="quem-atendemos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Público-Alvo</span>
+          <h2>Soluções para o Seu Perfil de Negócio</h2>
+          <p>Aceleramos resultados para empresas que buscam expansão digital estruturada, inteligência de dados e processos comerciais eficientes.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <div>
+              <h3>Pequenas e Médias Empresas</h3>
+              <p>Desenho de infraestrutura digital robusta, automações comerciais integradas de marketing e vendas, além de análise de dados com dashboards inteligentes.</p>
+            </div>
+            <span class="audience-focus">Foco: Escala e Eficiência</span>
+          </article>
+          <article class="audience-card">
+            <div>
+              <h3>Profissionais Liberais</h3>
+              <p>Posicionamento digital premium para médicos, advogados, contadores e engenheiros. Criação de autoridade, captação constante e sites de conversão.</p>
+            </div>
+            <span class="audience-focus">Foco: Autoridade e Atração</span>
+          </article>
+          <article class="audience-card">
+            <div>
+              <h3>Prestadores de Serviços</h3>
+              <p>Funis de vendas estruturados e integrados aos principais canais de anúncios. Captação ativa para alimentar o comercial diariamente com leads.</p>
+            </div>
+            <span class="audience-focus">Foco: Geração de Leads</span>
+          </article>
+          <article class="audience-card">
+            <div>
+              <h3>Negócios Locais</h3>
+              <p>Otimização de presença no Google Maps, atração local qualificada e posicionamento para liderar as buscas na sua região geográfica.</p>
+            </div>
+            <span class="audience-focus">Foco: Visibilidade Regional</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PORTFÓLIO -->
+    <section class="section-panel" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow lav">Cases de Sucesso</span>
+          <h2>Empresas que Confiam em Nossa Consultoria</h2>
+          <p>Cada projeto representa um desafio, uma estratégia e uma solução personalizada. Conheça algumas empresas que confiaram em nossa consultoria para fortalecer sua presença digital.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar portfólio">
+          <button type="button" class="filter-btn active" data-model-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-model-filter="servicos">Serviços</button>
+          <button type="button" class="filter-btn" data-model-filter="contabilidade">Contabilidade</button>
+          <button type="button" class="filter-btn" data-model-filter="saude">Saúde</button>
+          <button type="button" class="filter-btn" data-model-filter="profissional">Profissional</button>
+          <button type="button" class="filter-btn" data-model-filter="outros">Outros</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+        <div style="text-align:center; margin-top:28px;">
+          <button type="button" class="btn btn-dark" id="btn-more-portfolio">Ver mais projetos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CLIENTES -->
+    <section class="section" id="clientes">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Confiança</span>
+          <h2>Empresas que Confiam em Nosso Trabalho</h2>
+          <p>Mais de 1.000 projetos entregues para negócios de diferentes portes e segmentos em todo o Brasil.</p>
+        </div>
+
+        <div class="segments-strip">
+          <span class="segment-pill">VS Elétrica</span>
+          <span class="segment-pill">Silva Leão Contabilidade</span>
+          <span class="segment-pill">AR Estúdio Brasília</span>
+          <span class="segment-pill">Brasil Serviços Gerais</span>
+          <span class="segment-pill">Abreu Oliveira Advocacia</span>
+          <span class="segment-pill">DLR Auditores</span>
+          <span class="segment-pill">NeoBase Lab</span>
+          <span class="segment-pill">Lavínia Imóveis</span>
+          <span class="segment-pill">Marcos Andaimes</span>
+          <span class="segment-pill">Work One Editora</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DEPOIMENTOS -->
+    <section class="section-panel" id="depoimentos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Prova Social · 5.0 ★★★★★</span>
+          <h2>Avaliações Reais de Clientes</h2>
+          <p>Empresas, profissionais e empreendedores que confiaram em nossa consultoria para fortalecer sua presença digital e acelerar seus resultados.</p>
+        </div>
+
+        <div class="trust-grid" id="depoimentos-grid"></div>
+
+        <!-- Depoimentos em Vídeo -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-top:24px;">
+          <article class="trust-card" style="display:flex; flex-direction:column; gap:12px;">
+            <strong style="font-family:var(--font-heading);">Depoimento em Vídeo · Cinthia Melo</strong>
+            <div style="position:relative; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#05132B;">
+              <iframe src="https://www.youtube.com/embed/HWajiuvWeXw" title="Depoimento Cinthia Melo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+            </div>
+          </article>
+          <article class="trust-card" style="display:flex; flex-direction:column; gap:12px;">
+            <strong style="font-family:var(--font-heading);">Depoimento em Vídeo · Valéria Lavínia</strong>
+            <div style="position:relative; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#05132B;">
+              <iframe src="https://www.youtube.com/embed/TOCJ3Y4Sl4Q" title="Depoimento Valéria Lavínia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">FAQ</span>
+          <h2>Perguntas Frequentes</h2>
+          <p>Tire suas dúvidas sobre nossos serviços, processos e como podemos ajudar sua empresa a crescer.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">Quanto custa criar um site institucional profissional? <span class="faq-icon">+</span></button>
+            <div class="faq-a">O investimento varia conforme a complexidade do projeto, número de páginas e funcionalidades desejadas. Oferecemos um Diagnóstico Empresarial Inteligente gratuito para entender suas necessidades e apresentar a melhor solução com o investimento adequado para seu negócio. Nossos projetos são personalizados — não trabalhamos com templates genéricos.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Quanto tempo leva para desenvolver um site? <span class="faq-icon">+</span></button>
+            <div class="faq-a">O prazo médio é de 15 a 30 dias úteis, dependendo da complexidade. Sites mais simples podem ficar prontos em 10 dias, enquanto projetos mais robustos como lojas virtuais ou sistemas personalizados podem levar até 45 dias. Cada projeto segue um cronograma acordado com o cliente.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">O site é responsivo e funciona em celulares? <span class="faq-icon">+</span></button>
+            <div class="faq-a">Sim, absolutamente. Todos os nossos projetos são desenvolvidos com a metodologia mobile-first, garantindo experiência impecável em smartphones, tablets e desktops. Mais de 70% do tráfego web no Brasil vem de dispositivos móveis.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Vocês cuidam da hospedagem e manutenção? <span class="faq-icon">+</span></button>
+            <div class="faq-a">Sim. Oferecemos pacotes completos que incluem hospedagem de alta performance, certificado SSL gratuito, e-mails profissionais, backups automáticos e suporte técnico para que você foque no seu negócio.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Posso atualizar o conteúdo do site depois? <span class="faq-icon">+</span></button>
+            <div class="faq-a">Sim. Dependendo da plataforma utilizada, você terá acesso a um painel administrativo intuitivo para fazer alterações de texto, imagens e conteúdo. Além disso, nossa equipe está sempre disponível para suporte e atualizações mais complexas.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">O que é SEO e por que minha empresa precisa? <span class="faq-icon">+</span></button>
+            <div class="faq-a">SEO (Search Engine Optimization) é o conjunto de estratégias para posicionar seu site nas primeiras posições do Google. Mais de 90% das experiências online começam em buscadores — sem SEO, seus clientes encontram seus concorrentes primeiro.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. SOBRE -->
+    <section class="section-dark" id="sobre">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="eyebrow dark">A Consultoria</span>
+            <h2 style="font-size:clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom:16px;">Especialista em Acelerar o Seu Crescimento</h2>
+            <p style="color:var(--mut-inv); margin:0 0 16px;">
+              Atuamos como um parceiro estratégico especializado em conectar tecnologia, processos comerciais e marketing de alta performance para pequenas e médias empresas. Com mais de 9 anos de atuação no mercado, desenvolvemos soluções sob medida que transformam canais digitais em máquinas de geração de oportunidades e lucro.
+            </p>
+            <p style="color:var(--mut-inv); margin:0 0 16px;">
+              Nossa abordagem é estritamente consultiva. Não acreditamos em receitas prontas. Entendemos profundamente os gargalos da sua operação para desenhar uma jornada de atração, automação e tomada de decisões inteligente, cobrindo clientes em todo o território nacional.
+            </p>
+            <span class="eyebrow dark" style="margin-bottom:0;">Estratégia • Automação • Tecnologia • Inteligência de Dados</span>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>2016 — Início da Trajetória</strong>
+              <p>Início das atividades desenvolvendo presença digital e portfólio robusto.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>2019 — Expansão e Atuação Nacional</strong>
+              <p>Primeiros projetos estratégicos fora de SP. Consolidação da marca como consultoria.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>2022 — Ecossistema de Tecnologia</strong>
+              <p>Ampliação das soluções integrando tráfego pago, CRM comercial, IA e BI.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>2026 — Inteligência Comercial</strong>
+              <p>Marca de 1.000+ projetos e lançamento do Diagnóstico Empresarial Inteligente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. CTA FINAL -->
+    <section id="diagnostico-cta">
+      <div class="final-cta">
+        <span class="eyebrow dark">Diagnóstico Gratuito</span>
+        <h2>Sua Empresa Está Perdendo Clientes e Oportunidades Todos os Dias?</h2>
+        <p>Cada minuto sem posicionamento estratégico é uma venda que vai para a concorrência. Descubra gratuitamente os gargalos reais que travam o seu crescimento e receba uma análise personalizada.</p>
+        <a href="diagnostico.html" class="btn btn-lime">Solicitar Diagnóstico Gratuito →</a>
+        <div class="final-cta-pills">
+          <span>✓ 100% Gratuito</span>
+          <span>✓ Personalizado</span>
+          <span>✓ Retorno em até 48h</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. CONTATO -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contato</span>
+          <h2>Vamos Conversar Sobre o Crescimento da Sua Empresa</h2>
+          <p>Escolha o canal adequado e fale diretamente com nossa equipe. Organizamos cada atendimento para garantir mais agilidade, precisão e qualidade nas respostas.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card primary">
+            <div>
+              <span class="eyebrow dark">Novos Clientes</span>
+              <h3>WhatsApp Comercial · (11) 93041-1722</h3>
+              <p style="margin-top:10px;">Está buscando um novo site, automação, tráfego pago ou uma solução estratégica para crescer? Preencha o formulário e nossa equipe receberá todas as informações necessárias para um atendimento mais rápido e consultivo.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-lime" data-open-modal="modal-novos-clientes">Solicitar Atendimento →</button>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div>
+              <span class="eyebrow">Clientes Ativos</span>
+              <h3>WhatsApp Clientes · (11) 91405-9536</h3>
+              <p style="margin-top:10px;">Canal exclusivo para clientes que já possuem serviços contratados. Solicitações comerciais devem ser realizadas pelo WhatsApp Comercial.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-dark" data-open-modal="modal-clientes-ativos">Abrir Atendimento</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="assets/logo.svg" alt="SitePro Brasil" style="height:32px; filter:brightness(0) invert(1); margin-bottom:14px;">
+          <p style="color:var(--mut-inv); font-size:0.88rem; margin:0;">
+            Soluções digitais completas para empresas que querem crescer. Estratégia, tecnologia e resultados comprovados em mais de 1.000 projetos.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#solucoes">Metodologia</a></li>
+            <li><a href="#servicos">Soluções</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#servicos">Sites Institucionais</a></li>
+            <li><a href="#servicos">SEO Estratégico</a></li>
+            <li><a href="#servicos">Google Ads</a></li>
+            <li><a href="#servicos">Meta Ads</a></li>
+            <li><a href="#servicos">Automação e IA</a></li>
+            <li><a href="#servicos">CRM Comercial</a></li>
+            <li><a href="#servicos">Business Intelligence</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li>(11) 93041-1722</li>
+            <li>sac@andrehuhn.com.br</li>
+            <li>Av. Paulista, 1636 — Sala 1105, Conj. 5</li>
+            <li>Bela Vista — São Paulo/SP — CEP 01310-200</li>
+            <li><a href="diagnostico.html" style="color:var(--lime); font-weight:700;">Diagnóstico Gratuito →</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Soluções Digitais. Todos os direitos reservados.</span>
+        <div class="footer-legal-links">
+          <a href="politica-de-privacidade/">Política de Privacidade</a>
+          <a href="termos-de-uso/">Termos de Uso</a>
+          <a href="politica-de-cookies/">Política de Cookies</a>
+          <a href="lgpd/">LGPD</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SOLUÇÃO -->
+  <div class="modal-backdrop" id="modal-solucao" role="dialog" aria-modal="true" aria-labelledby="sol-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <span class="eyebrow lav" id="sol-modal-tag">Solução</span>
+      <h3 id="sol-modal-title" style="font-size:1.5rem; margin-bottom:10px;">Detalhes</h3>
+      <p id="sol-modal-summary" style="color:var(--mut); margin:0 0 14px;"></p>
+      <ul id="sol-modal-list" style="list-style:none; padding:0; margin:0 0 20px; display:grid; gap:6px; font-size:0.9rem; font-weight:600;"></ul>
+
+      <form class="form-grid" id="form-solucao">
+        <input type="hidden" name="solucao" id="sol-input-selected">
+        <div class="form-row-2">
+          <div class="field"><label for="sol-nome">Nome Completo *</label><input id="sol-nome" name="nome" required></div>
+          <div class="field"><label for="sol-cargo">Cargo / Função *</label><input id="sol-cargo" name="cargo" required></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label for="sol-empresa">Nome da Empresa *</label><input id="sol-empresa" name="empresa" required></div>
+          <div class="field"><label for="sol-whats">WhatsApp *</label><input id="sol-whats" name="whatsapp" required placeholder="(11) 99999-9999"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label for="sol-email">E-mail Corporativo *</label><input id="sol-email" name="email" type="email" required></div>
+          <div class="field">
+            <label for="sol-prazo">Quando pretende iniciar? *</label>
+            <select id="sol-prazo" name="prazo" required>
+              <option value="">Selecione</option>
+              <option>Imediatamente</option>
+              <option>Nos próximos 30 dias</option>
+              <option>Nos próximos 90 dias</option>
+              <option>Apenas pesquisando opções</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-lime">Solicitar Proposta Consultiva</button>
+        <div class="form-feedback" id="sol-form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVOS CLIENTES -->
+  <div class="modal-backdrop" id="modal-novos-clientes" role="dialog" aria-modal="true" aria-labelledby="novos-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <span class="eyebrow">Novos Clientes</span>
+      <h3 id="novos-title" style="font-size:1.55rem; margin-bottom:8px;">Solicitar Atendimento Consultivo</h3>
+      <p style="color:var(--mut); margin:0; font-size:0.93rem;">Preencha os dados abaixo para um atendimento rápido e estratégico pelo WhatsApp Comercial (11) 93041-1722.</p>
+
+      <form class="form-grid" id="form-novos-clientes">
+        <div class="form-row-2">
+          <div class="field"><label for="nc-nome">Seu Nome *</label><input id="nc-nome" name="nome" required></div>
+          <div class="field"><label for="nc-whats">Seu WhatsApp *</label><input id="nc-whats" name="whatsapp" required placeholder="(11) 99999-9999"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label for="nc-email">Seu E-mail *</label><input id="nc-email" name="email" type="email" required></div>
+          <div class="field"><label for="nc-empresa">Nome da Empresa *</label><input id="nc-empresa" name="empresa" required></div>
+        </div>
+        <div class="field">
+          <label for="nc-sol">Principal solução de interesse *</label>
+          <select id="nc-sol" name="solucao" required>
+            <option value="">Selecione</option>
+            <option>Diagnóstico Empresarial</option>
+            <option>Criação de Site</option>
+            <option>Landing Page</option>
+            <option>Loja Virtual</option>
+            <option>Google Ads / Meta Ads</option>
+            <option>SEO Estratégico</option>
+            <option>Automação e IA</option>
+            <option>CRM Comercial / BI</option>
+            <option>Consultoria Estratégica</option>
+          </select>
+        </div>
+        <div class="field"><label for="nc-desc">Descreva rapidamente sua necessidade</label><textarea id="nc-desc" name="descricao" rows="3"></textarea></div>
+        <button type="submit" class="btn btn-lime">Solicitar Atendimento</button>
+        <div class="form-feedback" id="novos-form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CLIENTES ATIVOS -->
+  <div class="modal-backdrop" id="modal-clientes-ativos" role="dialog" aria-modal="true" aria-labelledby="ativos-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <span class="eyebrow lav">Clientes Ativos</span>
+      <h3 id="ativos-title" style="font-size:1.5rem; margin-bottom:8px;">Abrir Atendimento Exclusivo</h3>
+      <p style="color:var(--mut); margin:0; font-size:0.93rem;">Canal dedicado a clientes com serviços ativos · WhatsApp Clientes (11) 91405-9536.</p>
+
+      <form class="form-grid" id="form-clientes-ativos">
+        <div class="form-row-2">
+          <div class="field"><label for="ca-nome">Seu Nome *</label><input id="ca-nome" name="nome" required></div>
+          <div class="field"><label for="ca-whats">Seu WhatsApp *</label><input id="ca-whats" name="whatsapp" required></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ca-assunto">Assunto *</label>
+            <select id="ca-assunto" name="assunto" required>
+              <option value="">Selecione</option>
+              <option>Suporte Técnico</option>
+              <option>Atualização de Site</option>
+              <option>Campanhas / Tráfego</option>
+              <option>Financeiro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ca-sol">Solução Contratada *</label>
+            <select id="ca-sol" name="solucao" required>
+              <option value="">Selecione</option>
+              <option>Site Institucional / LP</option>
+              <option>Loja Virtual</option>
+              <option>SEO / Google Ads / Meta Ads</option>
+              <option>Automação / CRM / BI</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="ca-desc">Descrição da Solicitação *</label><textarea id="ca-desc" name="descricao" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-dark">Enviar Solicitação</button>
+        <div class="form-feedback" id="ativos-form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAIS LEGAIS -->
+  <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <h3 style="margin-bottom:12px;">Política de Privacidade</h3>
+      <p style="color:var(--mut); font-size:0.92rem;">Tratamos os dados informados nos formulários exclusivamente para diagnóstico, atendimento comercial e suporte, conforme as bases legais da LGPD (Lei nº 13.709/2018).</p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modal-terms" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <h3 style="margin-bottom:12px;">Termos de Uso</h3>
+      <p style="color:var(--mut); font-size:0.92rem;">Condições gerais de uso do site, materiais institucionais, diagnósticos e solicitações comerciais.</p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modal-cookies" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <h3 style="margin-bottom:12px;">Política de Cookies</h3>
+      <p style="color:var(--mut); font-size:0.92rem;">Utilizamos cookies essenciais e analíticos para melhorar a experiência de navegação e mensurar campanhas, respeitando sua gestão de consentimento.</p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modal-lgpd" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <h3 style="margin-bottom:12px;">Lei Geral de Proteção de Dados (LGPD)</h3>
+      <p style="color:var(--mut); font-size:0.92rem;">Você pode solicitar acesso, correção ou exclusão dos seus dados pessoais a qualquer momento através do e-mail sac@andrehuhn.com.br.</p>
+    </div>
+  </div>
+
+  <!-- BANNER DE COOKIES -->
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Aviso de cookies">
+    <p>Utilizamos cookies para melhorar sua experiência e analisar o tráfego conforme nossa Política de Privacidade e LGPD.</p>
+    <div style="display:flex; gap:8px; flex-shrink:0;">
+      <button type="button" class="btn btn-outline-inv btn-sm" data-open-modal="modal-cookies">Preferências</button>
+      <button type="button" class="btn btn-lime btn-sm" id="cookie-accept">Aceitar</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

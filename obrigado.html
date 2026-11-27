@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico Concluído</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Voltar ao site">
+        <img src="assets/logo.svg" alt="SitePro Brasil">
+      </a>
+      <a href="index.html" class="btn btn-outline btn-sm">← Voltar ao site</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="wizard-wrap" style="text-align:center;">
+      <span class="eyebrow"><span class="dot"></span> Mapeamento de Maturidade Digital</span>
+      <h1 style="font-size:clamp(1.7rem, 3.2vw, 2.5rem); margin-bottom:10px;">Diagnóstico Concluído!</h1>
+      <p id="res-sub" style="color:var(--mut); max-width:560px; margin:0 auto;">Obrigado! Suas respostas foram enviadas e a análise estratégica da sua empresa já começou.</p>
+
+      <div class="score-badge">
+        <span>Pontuação:</span>
+        <span id="res-score">--/40</span>
+        <span id="res-level" style="background:var(--lime); color:var(--ink); padding:4px 12px; border-radius:999px; font-size:0.85rem;">Calculando</span>
+      </div>
+
+      <div style="background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:22px; text-align:left; margin:18px 0 28px;">
+        <h2 style="font-size:1.15rem; margin-bottom:8px;">Análise de Cenário</h2>
+        <p id="res-text" style="margin:0; color:var(--mut); font-size:0.95rem;"></p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; text-align:left; margin-bottom:28px;">
+        <div class="pain-card"><span class="pain-num">01</span><p><strong>Análise e Consolidação:</strong> Revisão detalhada das suas respostas para mapear os principais gargalos de crescimento.</p></div>
+        <div class="pain-card"><span class="pain-num">02</span><p><strong>Reunião de 15 Minutos (Sem Custo):</strong> Contato via WhatsApp para apresentar soluções digitais e automações adequadas.</p></div>
+        <div class="pain-card"><span class="pain-num">03</span><p><strong>Construção da Proposta Comercial:</strong> Alinhamento de escopo com foco em inteligência comercial, estratégia e resultados previsíveis.</p></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <a href="https://wa.me/5511930411722" target="_blank" rel="noopener noreferrer" class="btn btn-lime">Falar Agora pelo WhatsApp →</a>
+        <a href="index.html#servicos" class="btn btn-outline">Nossas Soluções</a>
+        <a href="index.html#portfolio" class="btn btn-outline">Portfólio de Projetos</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const raw = sessionStorage.getItem('sitepro_diagnostico_result');
+      const data = raw ? JSON.parse(raw) : { empresa: 'Sua empresa', score: 22 };
+      const s = Number(data.score) || 0;
+      let level = 'Frio (0-10)';
+      let text = `${data.empresa} está em estágio inicial de presença digital. Estruturar site profissional, SEO local e canais de captação vai desbloquear geração previsível de oportunidades.`;
+      if (s > 10 && s <= 20) {
+        level = 'Morno (11-20)';
+        text = `${data.empresa} já possui base inicial, mas ainda há gargalos relevantes em conversão, tráfego qualificado e organização comercial.`;
+      } else if (s > 20 && s <= 30) {
+        level = 'Quente (21-30)';
+        text = `${data.empresa} tem boa estrutura digital e está pronta para escalar resultados integrando tráfego pago, CRM comercial, automação e inteligência de dados.`;
+      } else if (s > 30) {
+        level = 'Premium (31-40)';
+        text = `${data.empresa} apresenta alta maturidade digital. O próximo salto está em otimização avançada de conversão, automações com IA e dashboards de BI.`;
+      }
+      document.getElementById('res-sub').textContent = `Obrigado! Suas respostas para ${data.empresa} foram enviadas e a análise estratégica já começou.`;
+      document.getElementById('res-score').textContent = `${s}/40`;
+      document.getElementById('res-level').textContent = level;
+      document.getElementById('res-text').textContent = text;
+    })();
+  </script>
+</body>
+</html>

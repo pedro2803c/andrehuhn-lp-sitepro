@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico Empresarial Inteligente</title>
+  <meta name="description" content="Avalie a maturidade digital da sua empresa gratuitamente. Leva menos de 3 minutos e gera uma análise de gargalos e oportunidades digitais de crescimento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Voltar ao site">
+        <img src="assets/logo.svg" alt="SitePro Brasil">
+      </a>
+      <a href="index.html" class="btn btn-outline btn-sm">← Voltar ao site</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="wizard-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span class="eyebrow" style="margin:0;"><span class="dot"></span> Diagnóstico Empresarial Inteligente</span>
+        <span style="font-size:0.86rem; font-weight:700; color:var(--mut);">Etapa <strong id="step-num" style="color:var(--ink);">1</strong> de 7 · <span id="step-pct">14%</span></span>
+      </div>
+
+      <h1 style="font-size:clamp(1.5rem, 2.8vw, 2.1rem); margin-top:14px;">Mapeie a maturidade digital da sua empresa</h1>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:14%;"></div></div>
+
+      <form id="diagnostico-form" novalidate>
+
+        <!-- ETAPA 1 -->
+        <div class="wizard-step active">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Sobre a sua Empresa</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Conte-nos o básico sobre seu negócio para iniciar a análise.</p>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <div class="field"><label for="d-empresa">Nome da Empresa *</label><input id="d-empresa" name="empresa" required></div>
+              <div class="field"><label for="d-cidade">Cidade / UF *</label><input id="d-cidade" name="cidade" required></div>
+            </div>
+            <div class="field">
+              <label for="d-seg">Segmento de Atuação *</label>
+              <select id="d-seg" name="segmento" required>
+                <option value="">Selecione seu segmento...</option>
+                <option>Advocacia / Jurídico</option>
+                <option>Contabilidade / Fiscal</option>
+                <option>Saúde / Clínicas / Bem-estar</option>
+                <option>Construção / Engenharia / Arquitetura</option>
+                <option>Tecnologia / Software / Startup</option>
+                <option>Educação / Treinamentos / Cursos</option>
+                <option>Comércio / Lojas / E-commerce</option>
+                <option>Prestação de Serviços em Geral</option>
+                <option>Indústria / Fabricação</option>
+                <option>Imobiliária / Incorporadora</option>
+                <option>Beleza, Estética e Estúdio</option>
+                <option>Alimentação / Restaurantes / Bares</option>
+                <option>Logística, Transporte e Fretes</option>
+                <option>Segurança Eletrônica e Alarmes</option>
+                <option>Outro segmento</option>
+              </select>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="d-tempo">Tempo de Mercado *</label>
+                <select id="d-tempo" name="tempo_mercado" required>
+                  <option value="">Selecione...</option>
+                  <option>Menos de 1 ano</option>
+                  <option>1 a 3 anos</option>
+                  <option>3 a 5 anos</option>
+                  <option>5 a 10 anos</option>
+                  <option>Mais de 10 anos</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="d-func">Número de Funcionários *</label>
+                <select id="d-func" name="funcionarios" required>
+                  <option value="">Selecione...</option>
+                  <option>Só eu (Unipessoal)</option>
+                  <option>De 2 a 5 funcionários</option>
+                  <option>De 6 a 15 funcionários</option>
+                  <option>De 16 a 50 funcionários</option>
+                  <option>Mais de 50 funcionários</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ETAPA 2 -->
+        <div class="wizard-step">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Presença Digital Atual</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Como está o posicionamento online da sua marca hoje?</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Sua empresa possui um site na internet? *</label>
+              <div class="option-grid">
+                <label class="option-card"><input type="radio" name="tem_site" value="ativo" required> Sim, ativo</label>
+                <label class="option-card"><input type="radio" name="tem_site" value="desatualizado"> Está desatualizado</label>
+                <label class="option-card"><input type="radio" name="tem_site" value="nao"> Não possuo</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Sua empresa possui perfil otimizado no Google Meu Negócio? *</label>
+              <div class="option-grid">
+                <label class="option-card"><input type="radio" name="tem_gmn" value="ativo" required> Sim, ativo</label>
+                <label class="option-card"><input type="radio" name="tem_gmn" value="nao"> Não possuo</label>
+                <label class="option-card"><input type="radio" name="tem_gmn" value="nao_sei"> Não sei o que é</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Vocês investem em anúncios pagos na internet atualmente? *</label>
+              <div class="option-grid">
+                <label class="option-card"><input type="radio" name="anuncios" value="ambos" required> Sim, em ambos (Google + Meta)</label>
+                <label class="option-card"><input type="radio" name="anuncios" value="um"> Sim, Google Ads ou Meta Ads</label>
+                <label class="option-card"><input type="radio" name="anuncios" value="nao"> Não investimos</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ETAPA 3 -->
+        <div class="wizard-step">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Maturidade Digital</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Como funciona a gestão de dados e processos internos?</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Sua empresa utiliza CRM comercial para gerenciar leads? *</label>
+              <div class="option-grid">
+                <label class="option-card"><input type="radio" name="email_profissional" value="sim" required> Sim, usamos</label>
+                <label class="option-card"><input type="radio" name="email_profissional" value="nao"> Não usamos / O que é CRM?</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Possui processos automatizados na operação comercial? *</label>
+              <div class="option-grid">
+                <label class="option-card"><input type="radio" name="redes_sociais" value="ativo" required> Sim, a maioria</label>
+                <label class="option-card"><input type="radio" name="redes_sociais" value="pouco"> Parcialmente</label>
+                <label class="option-card"><input type="radio" name="redes_sociais" value="nao"> Não, tudo manual</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ETAPA 4 -->
+        <div class="wizard-step">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Geração de Clientes e Comercial</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Como sua empresa gera e converte novos clientes atualmente?</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Sua empresa possui um processo comercial e de vendas padronizado? *</label>
+              <div class="option-grid">
+                <label class="option-card"><input type="radio" name="processo_comercial" value="padronizado" required> Sim, padronizado</label>
+                <label class="option-card"><input type="radio" name="processo_comercial" value="parcial"> Parcialmente</label>
+                <label class="option-card"><input type="radio" name="processo_comercial" value="informal"> Não, informal</label>
+              </div>
+            </div>
+            <div class="field"><label for="d-gargalo">Qual é o seu maior gargalo ou desafio comercial hoje? (Opcional)</label><textarea id="d-gargalo" name="gargalo" rows="3"></textarea></div>
+          </div>
+        </div>
+
+        <!-- ETAPA 5 -->
+        <div class="wizard-step">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Soluções de Interesse</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Quais das seguintes soluções você acredita que sua empresa precisa hoje?</p>
+          <div class="option-grid">
+            <label class="option-card"><input type="checkbox" name="prioridades" value="site"> Site Institucional / Landing Page</label>
+            <label class="option-card"><input type="checkbox" name="prioridades" value="seo"> SEO Estratégico / Google Maps</label>
+            <label class="option-card"><input type="checkbox" name="prioridades" value="ads"> Google Ads / Meta Ads</label>
+            <label class="option-card"><input type="checkbox" name="prioridades" value="ia"> Automação, IA, CRM e BI</label>
+          </div>
+        </div>
+
+        <!-- ETAPA 6 -->
+        <div class="wizard-step">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Maturidade Comercial e Investimento</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Em quanto tempo sua empresa pretende iniciar o investimento em novas soluções?</p>
+          <div class="option-grid">
+            <label class="option-card"><input type="radio" name="prazo" value="imediato" required> Imediatamente</label>
+            <label class="option-card"><input type="radio" name="prazo" value="trinta"> Nos próximos 30 dias</label>
+            <label class="option-card"><input type="radio" name="prazo" value="noventa"> Nos próximos 90 dias</label>
+            <label class="option-card"><input type="radio" name="prazo" value="pesquisando"> Apenas pesquisando</label>
+          </div>
+        </div>
+
+        <!-- ETAPA 7 -->
+        <div class="wizard-step">
+          <h2 style="font-size:1.35rem; margin-bottom:6px;">Dados de Contato</h2>
+          <p style="color:var(--mut); margin:0 0 18px; font-size:0.93rem;">Preencha seus dados para gerar a pontuação e análise estratégica.</p>
+          <div class="form-grid">
+            <div class="field"><label for="d-nome">Seu Nome Completo *</label><input id="d-nome" name="nome" required></div>
+            <div class="form-row-2">
+              <div class="field"><label for="d-whats">WhatsApp (com DDD) *</label><input id="d-whats" name="whatsapp" required placeholder="(11) 99999-9999"></div>
+              <div class="field"><label for="d-email">E-mail Corporativo *</label><input id="d-email" name="email" type="email" required></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" id="btn-prev">← Voltar</button>
+          <button type="button" class="btn btn-dark" id="btn-next">Continuar →</button>
+          <button type="submit" class="btn btn-lime" id="btn-submit" style="display:none;">Concluir Diagnóstico →</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/diagnostico.js"></script>
+</body>
+</html>

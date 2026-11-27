@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /enviar-diagnostico.php
+Disallow: /enviar-solucao.php
+
+Sitemap: https://andrehuhn.com.br/sitemap.xml

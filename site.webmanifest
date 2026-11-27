@@ -1,0 +1,9 @@
+{
+  "name": "Soluções Digitais — Consultoria Estratégica",
+  "short_name": "Soluções Digitais",
+  "description": "Soluções digitais completas para empresas que querem crescer.",
+  "theme_color": "#05132B",
+  "background_color": "#E4E4E0",
+  "display": "standalone",
+  "start_url": "/index.html"
+}
