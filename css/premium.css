@@ -359,8 +359,8 @@ html { scroll-padding-top: 84px; }
 .px-intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow: hidden; background: var(--v-ink); transition: clip-path .9s cubic-bezier(.76, 0, .24, 1); clip-path: inset(0 0 0 0); }
 .px-intro.out { clip-path: inset(0 0 100% 0); }
 .px-no-intro .px-intro { display: none; }
-.px-intro-core { display: grid; justify-items: center; gap: 22px; }
-.px-intro-core img { width: 84px; filter: brightness(0) invert(1); opacity: 0; transform: scale(.8); animation: px-logo .8s .15s var(--v-ease) forwards; }
+.px-intro-core { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; transform: translateY(-12vh); }
+.px-intro-core img { display: block; width: clamp(120px, 22vw, 180px); height: auto; margin: 0 auto; filter: brightness(0) invert(1); opacity: 0; transform: scale(.8); animation: px-logo .8s .15s var(--v-ease) forwards; }
 @keyframes px-logo { to { opacity: 1; transform: none; } }
 .px-intro-core .px-caret { display: none; }
 .px-intro-name { font: 700 .9rem var(--v-display); letter-spacing: .5em; color: #fff; min-height: 1.2em; padding-left: .5em; }
