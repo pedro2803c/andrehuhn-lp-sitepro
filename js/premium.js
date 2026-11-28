@@ -508,6 +508,8 @@
   hint.className = 'sp-hint';
   hint.innerHTML = '<b>Monte o seu plano:</b> toque no <span>＋</span> das soluções que fazem sentido e no cartão para ver os detalhes.';
   grid.before(hint);
+  const fbar = document.querySelector('#servicos .filter-bar');
+  if (fbar) hint.before(fbar);
 
   const update = () => {
     const ids = [...picked];
