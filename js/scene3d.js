@@ -184,7 +184,26 @@ function init() {
     top.rotation.x = -Math.PI / 2;
     top.position.y = H / 2 + 0.006;
     slabs[i].g.add(top);
-    disposables.push(ttex, tmat);
+    slabs[i].top = top;
+    // Cópia do ícone que "salta" da camada quando ela está em destaque
+    const bc = document.createElement('canvas');
+    bc.width = bc.height = 256;
+    const bx = bc.getContext('2d');
+    bx.beginPath(); bx.arc(128, 128, 118, 0, Math.PI * 2);
+    bx.fillStyle = '#' + defs[i].color.toString(16).padStart(6, '0'); bx.fill();
+    bx.lineWidth = 8; bx.strokeStyle = '#33C5FF'; bx.stroke();
+    bx.fillStyle = color;
+    bx.translate(56, 56); bx.scale(144 / 24, 144 / 24);
+    bx.fill(new Path2D(ICONS[icon]));
+    const btex = new THREE.CanvasTexture(bc);
+    btex.colorSpace = THREE.SRGBColorSpace;
+    disposables.push(btex);
+    const pmat = new THREE.SpriteMaterial({ map: btex, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+    const pop = new THREE.Sprite(pmat);
+    pop.renderOrder = 10;
+    root.add(pop);
+    slabs[i].pop = pop;
+    disposables.push(ttex, tmat, pmat);
     return mat;
   });
   // Esconde a faixa decorativa antiga: o ícone ocupa o lugar dela
@@ -241,6 +260,19 @@ function init() {
     const fitZ = Math.max(halfV / tanV, halfH / tanH) + 1.2;
     camera.position.set(mobile ? 0 : 0.4, 1.2, Math.max(S.camZ, fitZ));
     camera.lookAt(mobile ? 0 : 0.4, 0, 0);
+    // Ícone da camada em destaque: sobe, cresce, gira e pulsa
+    slabs.forEach((s, i) => {
+      if (!s.pop) return;
+      const l = Math.max(0, 1 - Math.abs(S.hl - i));
+      const e = l * l * (3 - 2 * l); // suaviza
+      const pulse = 1 + Math.sin(t * 4) * 0.06 * e;
+      s.pop.visible = e > 0.01;
+      s.pop.material.opacity = e;
+      s.pop.material.rotation = (1 - e) * Math.PI * 0.6;
+      s.pop.position.set(0, 1.5 * gap + H / 2 + 0.35 + e * 0.75, 0);
+      s.pop.scale.setScalar((0.4 + e * 0.9) * pulse);
+      s.top.material.opacity = 1 - e * 0.85;
+    });
     sparkMat.opacity = S.rods * S.glow;
     sparks.forEach((s) => {
       const u = (((t * 0.45 * s.userData.dir + s.userData.off) % 1) + 1) % 1;
