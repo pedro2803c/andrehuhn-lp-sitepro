@@ -209,6 +209,25 @@
     }, { once: true });
   });
 
+  const hxPipe = document.getElementById('hx-pipe');
+  if (hxPipe && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pills = [...hxPipe.querySelectorAll('.hx-pill')];
+    const lists = pills.map((p) => (p.dataset.alts || '').split('|').filter(Boolean));
+    const idxs = pills.map(() => 0);
+    let step = 0;
+    setInterval(() => {
+      step = (step + 1) % pills.length;
+      pills.forEach((p, i) => p.classList.toggle('is-on', i === step));
+      const list = lists[step];
+      const sp = pills[step].querySelector('span');
+      if (sp && list.length > 1) {
+        idxs[step] = (idxs[step] + 1) % list.length;
+        sp.classList.add('hx-swap');
+        setTimeout(() => { sp.textContent = list[idxs[step]]; sp.classList.remove('hx-swap'); }, 180);
+      }
+    }, 2200);
+  }
+
   document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) closeModal(backdrop);

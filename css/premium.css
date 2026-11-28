@@ -971,3 +971,8 @@ button.wa-float { border: 0; padding: 0; cursor: pointer; }
   .v-trust.hx-proof-glass { padding: 14px 12px; }
   .hx-proof-glass li { padding: 0 10px; }
 }
+
+.hx-pill.is-on { border-color: var(--v-cyan); background: rgba(51, 197, 255, .14); color: #fff; box-shadow: 0 0 18px -6px rgba(51, 197, 255, .55); }
+.hx-pill.is-on i { background: var(--v-cyan); color: #05132B; }
+.hx-pill span { display: inline-block; transition: opacity .18s, transform .18s; }
+.hx-pill span.hx-swap { opacity: 0; transform: translateY(-4px); }
