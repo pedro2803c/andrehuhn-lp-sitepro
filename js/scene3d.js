@@ -17,6 +17,7 @@ const stage = document.getElementById('s3-stage');
 const steps = [...document.querySelectorAll('#s3-steps .s3-step')];
 const layerItems = [...document.querySelectorAll('.s3-layers li')];
 const bar = document.getElementById('s3-bar');
+const dots = [...document.querySelectorAll('.s3-dots b')];
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = matchMedia('(max-width: 960px)').matches;
@@ -350,6 +351,7 @@ function init() {
     if (i !== current) {
       current = i;
       steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      dots.forEach((d, k) => { d.classList.toggle('done', k < i); d.classList.toggle('now', k === i); });
     }
     const hl = S.hl;
     layerItems.forEach((li) => li.classList.toggle('is-on', Math.abs(hl - Number(li.dataset.l)) < 0.5));
