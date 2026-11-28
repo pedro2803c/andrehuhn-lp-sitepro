@@ -247,14 +247,16 @@
         if (instant) fit();
         const a = $('.filter-btn.active', bar) || btns[0];
         btns.forEach((b) => b.setAttribute('aria-selected', b === a));
+        const w = a.offsetWidth, left = a.offsetLeft;
+        const barSL = bar.scrollLeft, barCW = bar.clientWidth;
         if (instant) thumb.style.transition = 'none';
-        thumb.style.width = a.offsetWidth + 'px';
-        thumb.style.transform = `translateX(${a.offsetLeft}px)`;
-        if (instant) { void thumb.offsetWidth; thumb.style.transition = ''; }
+        thumb.style.width = w + 'px';
+        thumb.style.transform = `translateX(${left}px)`;
+        if (instant) requestAnimationFrame(() => { thumb.style.transition = ''; });
         // mantém o ativo visível quando a barra rola na horizontal
-        const l = a.offsetLeft - 16, r = a.offsetLeft + a.offsetWidth + 16;
-        if (l < bar.scrollLeft) bar.scrollTo({ left: l, behavior: reduce ? 'auto' : 'smooth' });
-        else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: r - bar.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+        const l = left - 16, r = left + w + 16;
+        if (l < barSL) bar.scrollTo({ left: l, behavior: reduce ? 'auto' : 'smooth' });
+        else if (r > barSL + barCW) bar.scrollTo({ left: r - barCW, behavior: reduce ? 'auto' : 'smooth' });
       };
       const edges = () => {
         bar.classList.toggle('fade-l', bar.scrollLeft > 4);
@@ -306,7 +308,8 @@
       const top = Math.max(...p.s);
       bars.forEach((b, i) => { $('b', b).textContent = p.s[i]; $('u', b).style.width = p.s[i] + '%'; b.classList.toggle('top', p.s[i] === top); });
       gets.innerHTML = p.g.map((g) => `<li>${g}</li>`).join('');
-      au.classList.remove('swap'); void au.offsetWidth; au.classList.add('swap');
+      au.classList.remove('swap');
+      requestAnimationFrame(() => au.classList.add('swap'));
       au.style.setProperty('--dur', DUR + 'ms');
       au.classList.toggle('auto', auto);
       clearTimeout(timer);
