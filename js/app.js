@@ -69,8 +69,8 @@
         <div class="pf-shot">
           <div class="pf-chips"><span class="pf-chip pf-n">${p.id || String(idx + 1).padStart(2, '0')}</span><span class="pf-chip pf-cat">${p.catLabel}</span></div>
           <span class="pf-chip pf-dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4zM2 17h20v2H2z"/></svg>Desktop + mobile</span>
-          <div class="pf-desk" aria-hidden="true"><div class="pf-bar"><i></i><i></i><i></i><span>${host(p.url)}</span></div><div class="pf-vp pf-vp-d"><iframe data-src="${p.url}" tabindex="-1" title="${p.name} no computador" loading="lazy"></iframe></div></div>
-          <div class="pf-phone" aria-hidden="true"><div class="pf-vp pf-vp-m"><iframe data-src="${p.url}" tabindex="-1" title="${p.name} no celular" loading="lazy"></iframe></div></div>
+          <div class="pf-desk" aria-hidden="true"><div class="pf-bar"><i></i><i></i><i></i><span>${host(p.url)}</span></div><div class="pf-vp pf-vp-d" data-iframe-src="${p.url}" data-iframe-title="${p.name} no computador"></div></div>
+          <div class="pf-phone" aria-hidden="true"><div class="pf-vp pf-vp-m" data-iframe-src="${p.url}" data-iframe-title="${p.name} no celular"></div></div>
         </div>
         <div class="pf-body">
           <div class="pf-head"><span class="pf-logo" aria-hidden="true">${ini(p.name)}</span><div><h3>${p.name}</h3><small>${host(p.url)}</small></div></div>
