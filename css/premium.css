@@ -775,3 +775,6 @@ html { scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: reduce) {
   .v-hero .v-btn-primary::after { animation: none; }
 }
+
+/* Cases: número com contraste AA sobre o azul-marinho */
+.model-num { color: #33C5FF !important; background: #05132B !important; }
