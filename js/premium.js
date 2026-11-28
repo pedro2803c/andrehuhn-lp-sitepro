@@ -435,3 +435,12 @@
   }
   new MutationObserver(decorate).observe(grid, { childList: true });
 })();
+
+/* Ilustrações dos números (10+, 26, 5.0): animam ao entrar na tela */
+(() => {
+  const els = document.querySelectorAll('.v-num .ni');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('on')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.4 });
+  els.forEach((e) => io.observe(e));
+})();
