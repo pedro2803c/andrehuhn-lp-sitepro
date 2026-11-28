@@ -217,6 +217,74 @@
   }
 
   /* 9. Acordeão "Para quem": um aberto por vez */
+  /* Filtros: barra segmentada com indicador deslizante, contagem e grade animada */
+  (() => {
+    const D = window.SITEPRO_DATA || {};
+    const count = (bar, btn) => {
+      const s = btn.dataset.solutionFilter, m = btn.dataset.modelFilter;
+      if (s !== undefined) return s === 'all' ? (D.solutions || []).length : (D.solutions || []).filter((x) => x.category === s).length;
+      if (m !== undefined) return m === 'all' ? (D.portfolio || []).length : (D.portfolio || []).filter((x) => x.cat === m).length;
+      return 0;
+    };
+    $$('.v-tabs').forEach((bar) => {
+      const btns = $$('.filter-btn', bar);
+      if (!btns.length) return;
+      bar.classList.add('v-seg');
+      btns.forEach((b) => {
+        const n = count(bar, b);
+        if (n) b.insertAdjacentHTML('beforeend', `<span class="v-seg-n" aria-hidden="true">${n}</span>`);
+        b.setAttribute('role', 'tab');
+      });
+      const thumb = document.createElement('span');
+      thumb.className = 'v-seg-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      bar.prepend(thumb);
+      const fit = () => {
+        const cs = getComputedStyle(bar), gap = parseFloat(cs.columnGap) || 0;
+        const natural = btns.reduce((t, b) => t + b.getBoundingClientRect().width, 0) + gap * (btns.length - 1)
+          + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2;
+        const ps = getComputedStyle(bar.parentElement);
+        const room = bar.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+        bar.style.width = Math.min(Math.ceil(natural), Math.floor(room)) + 'px';
+      };
+      const place = (instant) => {
+        if (instant) fit();
+        const a = $('.filter-btn.active', bar) || btns[0];
+        btns.forEach((b) => b.setAttribute('aria-selected', b === a));
+        if (instant) thumb.style.transition = 'none';
+        thumb.style.width = a.offsetWidth + 'px';
+        thumb.style.transform = `translateX(${a.offsetLeft}px)`;
+        if (instant) { void thumb.offsetWidth; thumb.style.transition = ''; }
+        // mantém o ativo visível quando a barra rola na horizontal
+        const l = a.offsetLeft - 16, r = a.offsetLeft + a.offsetWidth + 16;
+        if (l < bar.scrollLeft) bar.scrollTo({ left: l, behavior: reduce ? 'auto' : 'smooth' });
+        else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: r - bar.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      };
+      const edges = () => {
+        bar.classList.toggle('fade-l', bar.scrollLeft > 4);
+        bar.classList.toggle('fade-r', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+      };
+      btns.forEach((b) => b.addEventListener('click', () => requestAnimationFrame(() => place(false))));
+      bar.addEventListener('scroll', edges, { passive: true });
+      addEventListener('resize', () => { place(true); edges(); }, { passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { place(true); edges(); });
+      place(true); edges();
+    });
+
+    // Cards entram em cascata a cada troca de filtro
+    ['solutions-grid', 'portfolio-grid'].forEach((id) => {
+      const g = document.getElementById(id);
+      if (!g || reduce) return;
+      new MutationObserver(() => {
+        [...g.children].forEach((c, i) => {
+          if (c.classList.contains('v-enter')) return;
+          c.style.setProperty('--i', Math.min(i, 8));
+          c.classList.add('v-enter');
+        });
+      }).observe(g, { childList: true });
+    });
+  })();
+
   /* Para quem: abas editoriais com troca automática e foco do plano */
   const au = $('#au');
   if (au) {

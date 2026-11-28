@@ -702,3 +702,27 @@ html { scroll-padding-top: 84px; }
   .s3.s3-static .s3-grid { grid-template-rows: auto; }
   .s3.s3-static .s3-stage { height: 320px; }
 }
+
+/* ===== Filtros: barra segmentada ===== */
+.v-tabs.v-seg { position: relative; display: flex; flex-wrap: nowrap; gap: 2px; width: max-content; max-width: 100%; box-sizing: border-box; padding: 4px; margin: 0 0 44px; border: 1px solid var(--v-line); border-radius: 999px; background: var(--v-paper); overflow-x: auto; scroll-snap-type: x proximity; }
+.v-seg .filter-btn { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 10px 11px; border-radius: 999px; font: 500 .87rem var(--v-sans); color: var(--v-mut); scroll-snap-align: start; transition: color .3s; }
+.v-seg .filter-btn::after { display: none; }
+.v-seg .filter-btn:hover { color: var(--v-ink); }
+.v-seg .filter-btn.active { color: #fff; font-weight: 600; }
+.v-seg .filter-btn:focus-visible { outline: 2px solid var(--v-blue); outline-offset: -2px; }
+.v-seg-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; display: inline-grid; place-items: center; font: 600 .7rem var(--v-display); font-variant-numeric: tabular-nums; background: rgba(5, 19, 43, .07); color: var(--v-mut); transition: background .3s, color .3s; }
+.v-seg .filter-btn.active .v-seg-n { background: rgba(255, 255, 255, .16); color: var(--v-cyan); }
+.v-seg-thumb { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 999px; background: var(--v-ink); box-shadow: 0 8px 20px -8px rgba(5, 19, 43, .55); transition: transform .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1); }
+.v-seg.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.v-seg.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%); mask-image: linear-gradient(90deg, transparent, #000 15%); }
+.v-seg.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.v-enter { animation: v-enter .6s var(--v-ease) both; animation-delay: calc(var(--i, 0) * 55ms); }
+@keyframes v-enter { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+@media (max-width: 760px) {
+  .v-tabs.v-seg { margin-bottom: 28px; }
+  .v-seg .filter-btn { padding: 9px 13px; font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-seg-thumb { transition: none; }
+  .v-enter { animation: none; }
+}
