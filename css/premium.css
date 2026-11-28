@@ -777,4 +777,4 @@ html { scroll-padding-top: 84px; }
 }
 
 /* Cases: número com contraste AA sobre o azul-marinho */
-.model-num { color: #33C5FF !important; background: #05132B !important; }
+#portfolio-grid .model-num { color: #FFFFFF !important; background: #0077CC !important; }
