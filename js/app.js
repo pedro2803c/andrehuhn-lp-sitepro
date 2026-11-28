@@ -501,3 +501,25 @@
     depoNext.addEventListener('click', () => depoTrack.scrollBy({ left: 380, behavior: 'smooth' }));
   }
 })();
+
+/* Receber proposta (plano montado) abre o formulario antes do WhatsApp */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('.sp-send');
+  const modal = document.getElementById('modal-solucao');
+  if (!a || !modal) return;
+  e.preventDefault();
+  const titles = [...document.querySelectorAll('.sp-chips [data-rm]')].map((b) => b.firstChild.textContent.trim());
+  const set = (id, v, html) => { const el = document.getElementById(id); if (el) el[html ? 'innerHTML' : 'textContent'] = v; };
+  set('sol-modal-tag', 'Seu plano');
+  set('sol-modal-title', 'Receber proposta');
+  set('sol-modal-summary', titles.length + (titles.length === 1 ? ' solução selecionada' : ' soluções selecionadas') + '. Preencha seus dados para receber a proposta.');
+  set('sol-modal-list', titles.map((t) => '<li>✓ ' + t.replace(/</g, '&lt;') + '</li>').join(''), true);
+  const hid = document.getElementById('sol-input-selected');
+  if (hid) hid.value = 'Plano: ' + titles.join(', ');
+  const fb = document.getElementById('sol-form-feedback');
+  if (fb) fb.classList.remove('show');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const f = modal.querySelector('input:not([type="hidden"])');
+  if (f) setTimeout(() => f.focus(), 40);
+}, true);
