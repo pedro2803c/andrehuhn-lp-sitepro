@@ -569,6 +569,18 @@
     'automacao-e-ia': [88, 50, 'Automação e IA', 'Responde na hora e faz o follow-up sem depender de ninguém.'],
     'business-intelligence': [88, 82, 'BI', 'Mostra o que dá resultado e orienta onde investir mais.'],
   };
+  // Ícones Material (Google), cada um com a sua animação
+  const ICN = {
+    'google-ads': ['flip', 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z'],
+    'meta-ads': ['shake', 'M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z'],
+    'seo-estrategico': ['scan', 'M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'],
+    'gestao-redes-sociais': ['bounce', 'M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z'],
+    'sites-institucionais': ['spin', 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z'],
+    'landing-pages': ['slide', 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z'],
+    'crm-comercial': ['pulse', 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z'],
+    'automacao-e-ia': ['flash', 'M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'],
+    'business-intelligence': ['grow', 'M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z'],
+  };
   const E = [];
   ['google-ads', 'meta-ads', 'seo-estrategico', 'gestao-redes-sociais'].forEach((a) => { E.push([a, 'sites-institucionais'], [a, 'landing-pages']); });
   E.push(['sites-institucionais', 'crm-comercial'], ['landing-pages', 'crm-comercial'], ['crm-comercial', 'automacao-e-ia'], ['crm-comercial', 'business-intelligence'], ['automacao-e-ia', 'business-intelligence']);
@@ -594,7 +606,7 @@
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         ${E.map((e) => `<path class="eco-e" data-a="${e[0]}" data-b="${e[1]}" d="${path(e)}"/>`).join('')}
       </svg>
-      ${Object.entries(N).map(([id, [x, y, name]]) => `<button type="button" class="eco-n" data-id="${id}" style="left:${x}%;top:${y}%" aria-pressed="false"><i aria-hidden="true"></i>${name}</button>`).join('')}
+      ${Object.entries(N).map(([id, [x, y, name]]) => `<button type="button" class="eco-n" data-id="${id}" style="left:${x}%;top:${y}%" aria-pressed="false"><span class="eco-ic eco-a-${ICN[id][0]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ICN[id][1]}"/></svg></span>${name}</button>`).join('')}
     </div>
     <div class="eco-info" aria-live="polite"><b>Passe o mouse ou toque numa solução</b><span>para ver como ela se conecta ao resto. Clique para adicionar ao seu plano.</span></div>`;
   const hint = grid.parentElement.querySelector('.sp-hint');
