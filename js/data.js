@@ -261,6 +261,38 @@ window.SITEPRO_DATA = {
       },
       {
           "id": "05",
+          "name": "Lavínia Imóveis",
+          "url": "https://laviniaimoveis.com.br/",
+          "cat": "servicos",
+          "catLabel": "Imobiliária",
+          "desc": "Portal imobiliário moderno com vitrine de imóveis, busca intuitiva e atendimento direto para compradores e investidores."
+      },
+      {
+          "id": "06",
+          "name": "Donel Imóveis",
+          "url": "https://donelimoveis.com.br/",
+          "cat": "servicos",
+          "catLabel": "Imóveis de Alto Padrão",
+          "desc": "Site exclusivo para venda e locação de imóveis de luxo em Alphaville e região, destacando mansões, fazendas e atendimento consultivo."
+      },
+      {
+          "id": "07",
+          "name": "Alpha Investimentos Imobiliários",
+          "url": "https://alphaleiloesimoveis.com.br/",
+          "cat": "servicos",
+          "catLabel": "Leilões e Investimentos",
+          "desc": "Plataforma focada em oportunidades e investimentos imobiliários via leilão, estruturada para captar investidores qualificados."
+      },
+      {
+          "id": "08",
+          "name": "Val Pereira · Dedetizadora e Desentupidora",
+          "url": "https://valddtdst.com.br/",
+          "cat": "servicos",
+          "catLabel": "Desentupidora 24h",
+          "desc": "Site de atendimento 24 horas em São Paulo para dedetização e desentupimento, pensado para gerar chamados e orçamentos imediatos."
+      },
+      {
+          "id": "09",
           "name": "Camargo Designer",
           "url": "https://camargodesignerpro.com.br/",
           "cat": "profissional",
@@ -268,7 +300,7 @@ window.SITEPRO_DATA = {
           "desc": "Portfólio de estúdio criativo com apresentação moderna de trabalhos, serviços e identidade visual."
       },
       {
-          "id": "06",
+          "id": "10",
           "name": "Martins & Rocha · Advocacia",
           "url": "https://lp-advogado-ivory.vercel.app/",
           "cat": "profissional",
@@ -276,7 +308,7 @@ window.SITEPRO_DATA = {
           "desc": "Site institucional de escritório de advocacia com posicionamento de autoridade, áreas de atuação e captação qualificada."
       },
       {
-          "id": "07",
+          "id": "11",
           "name": "Contabilidade Mais",
           "url": "https://lp-contabilidade-mais.vercel.app/",
           "cat": "profissional",
@@ -284,7 +316,7 @@ window.SITEPRO_DATA = {
           "desc": "Landing page consultiva para escritório contábil, estruturada para atrair empresas e gerar pedidos de proposta."
       },
       {
-          "id": "08",
+          "id": "12",
           "name": "Crust Pizza Co.",
           "url": "https://crust-pizza-lp.vercel.app/",
           "cat": "servicos",
@@ -292,7 +324,7 @@ window.SITEPRO_DATA = {
           "desc": "Vitrine gastronômica de pizzaria artesanal com cardápio visual, atmosfera marcante e chamada direta para pedidos."
       },
       {
-          "id": "09",
+          "id": "13",
           "name": "Dentora",
           "url": "https://dentora-landing-page-nu.vercel.app/",
           "cat": "profissional",
@@ -300,7 +332,7 @@ window.SITEPRO_DATA = {
           "desc": "Página de clínica odontológica com foco em confiança, especialidades, estrutura moderna e agendamento de avaliações."
       },
       {
-          "id": "10",
+          "id": "14",
           "name": "NutriSavvy",
           "url": "https://lp-nutricionista-one.vercel.app/",
           "cat": "profissional",
@@ -308,7 +340,7 @@ window.SITEPRO_DATA = {
           "desc": "Landing page para nutricionista com proposta de acompanhamento personalizado, benefícios claros e agendamento rápido."
       },
       {
-          "id": "11",
+          "id": "15",
           "name": "Sabor & Arte",
           "url": "https://sabor-e-arte-lp.vercel.app/",
           "cat": "servicos",
@@ -316,7 +348,7 @@ window.SITEPRO_DATA = {
           "desc": "Site para restaurante com destaque para pratos, experiência da casa, localização e reservas."
       },
       {
-          "id": "12",
+          "id": "16",
           "name": "Sonder House",
           "url": "https://sonder-house-five.vercel.app/",
           "cat": "servicos",
@@ -324,7 +356,7 @@ window.SITEPRO_DATA = {
           "desc": "Apresentação de alto padrão para empreendimento e mercado imobiliário, com foco em visita e captação de interessados."
       },
       {
-          "id": "13",
+          "id": "17",
           "name": "Steepl Engenharia",
           "url": "https://steepl-engenharia-lp.vercel.app/",
           "cat": "servicos",
@@ -332,7 +364,7 @@ window.SITEPRO_DATA = {
           "desc": "Site corporativo para engenharia industrial, destacando capacidade técnica, projetos executados e contato comercial B2B."
       },
       {
-          "id": "14",
+          "id": "18",
           "name": "Sushi Today",
           "url": "https://sushi-today-landing.vercel.app/",
           "cat": "servicos",
@@ -340,7 +372,7 @@ window.SITEPRO_DATA = {
           "desc": "Landing page de culinária japonesa com foco visual nos combinados, delivery ágil e conversão pelo celular."
       },
       {
-          "id": "15",
+          "id": "19",
           "name": "Vellura · Psicologia e Bem-estar",
           "url": "https://vellura-landing.vercel.app/",
           "cat": "profissional",
