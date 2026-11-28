@@ -614,8 +614,9 @@
       ${Object.entries(N).map(([id, [x, y, name]]) => `<button type="button" class="eco-n" data-id="${id}" style="left:${x}%;top:${y}%" aria-pressed="false"><span class="eco-ic eco-a-${ICN[id][0]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ICN[id][1]}"/></svg></span>${name}</button>`).join('')}
     </div>
     <div class="eco-info" aria-live="polite"><b>Passe o mouse ou toque numa solução</b><span>para ver como ela se conecta ao resto. Clique para adicionar ao seu plano.</span></div>`;
+  const tabs = grid.parentElement.querySelector('.filter-bar');
   const hint = grid.parentElement.querySelector('.sp-hint');
-  (hint || grid).before(box);
+  (tabs || hint || grid).before(box);
   const edges = [...box.querySelectorAll('.eco-e')];
   const nodes = [...box.querySelectorAll('.eco-n')];
   const layout = () => {
