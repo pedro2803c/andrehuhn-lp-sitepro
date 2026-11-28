@@ -444,3 +444,40 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.4 });
   els.forEach((e) => io.observe(e));
 })();
+
+/* Método: placar de XP, checkpoints e confete ao completar as 4 fases */
+(() => {
+  const cards = [...document.querySelectorAll('.px-steps .mq')];
+  const xp = document.getElementById('mq-xp');
+  if (!cards.length || !xp) return;
+  const cps = [...document.querySelectorAll('.mq-cp')];
+  const sec = cards[0].closest('section');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = 0, target = 0, raf = 0, party = false;
+  const tick = () => {
+    shown += Math.sign(target - shown) * Math.max(1, Math.round(Math.abs(target - shown) / 8));
+    xp.textContent = shown;
+    if (shown !== target) raf = requestAnimationFrame(tick); else raf = 0;
+  };
+  const confetti = () => {
+    const box = document.createElement('div');
+    box.className = 'mq-confetti';
+    const cols = ['#33C5FF', '#2BD17E', '#FFB020', '#FFFFFF', '#0077CC', '#FF5468'];
+    for (let i = 0; i < 70; i++) {
+      const p = document.createElement('i');
+      p.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${(Math.random() * 200 - 100).toFixed(0)}px;--r:${(Math.random() * 720).toFixed(0)}deg;animation-delay:${(Math.random() * 0.5).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s`;
+      box.appendChild(p);
+    }
+    sec.appendChild(box);
+    setTimeout(() => box.remove(), 4000);
+  };
+  const update = () => {
+    const on = cards.filter((c) => c.classList.contains('is-on')).length;
+    cps.forEach((c, i) => c.classList.toggle('hit', i < on));
+    sec.classList.toggle('mq-done', on === cards.length);
+    if (on * 100 !== target) { target = on * 100; if (reduce) xp.textContent = target; else if (!raf) raf = requestAnimationFrame(tick); }
+    if (on === cards.length && !party) { party = true; if (!reduce) confetti(); }
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+})();
