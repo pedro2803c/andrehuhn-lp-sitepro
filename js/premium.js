@@ -513,7 +513,7 @@
     bar.classList.toggle('full', nf === keys.length);
     bar.querySelector('.sp-chips').innerHTML = ids.map((id) => `<button type="button" data-rm="${id}">${byId[id].title}<i aria-hidden="true">×</i></button>`).join('');
     const msg = `Olá! Montei meu plano no site e quero uma proposta:\n${ids.map((id) => '• ' + byId[id].title).join('\n')}`;
-    bar.querySelector('.sp-send').href = 'https://wa.me/5511930411722?text=' + encodeURIComponent(msg);
+    bar.querySelector('.sp-send').href = 'https://wa.me/5511943935206?text=' + encodeURIComponent(msg);
     grid.querySelectorAll('.solution-card').forEach((c) => {
       const on = picked.has(c.dataset.sol);
       c.classList.toggle('sp-in', on);

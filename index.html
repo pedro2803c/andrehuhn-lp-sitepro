@@ -33,7 +33,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/bundle.min.css?v=20261129j">
+  <link rel="stylesheet" href="css/bundle.min.css?v=20261129k">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,7 +58,6 @@
         "contactPoint": [
           {
             "@type": "ContactPoint",
-            "telephone": "+55-11-93041-1722",
             "contactType": "sales",
             "email": "sac@andrehuhn.com.br",
             "areaServed": "BR",
@@ -66,7 +65,6 @@
           },
           {
             "@type": "ContactPoint",
-            "telephone": "+55-11-91405-9536",
             "contactType": "customer support",
             "areaServed": "BR",
             "availableLanguage": ["Portuguese"]
@@ -79,7 +77,6 @@
         "name": "André Huhn — Soluções Digitais",
         "url": "https://andrehuhn-lp-sitepro.vercel.app/",
         "image": "https://andrehuhn-lp-sitepro.vercel.app/assets/og-image.jpg",
-        "telephone": "+55-11-93041-1722",
         "email": "sac@andrehuhn.com.br",
         "parentOrganization": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#organization" },
         "areaServed": { "@type": "Country", "name": "Brasil" },
@@ -628,7 +625,7 @@
 
     <!-- 12. CONVERSÃO FINAL + CONTATO -->
     <section class="v-final" id="contato">
-      <div class="v-wrap v-final-grid">
+      <div class="v-wrap v-final-grid" id="diagnostico-cta">
         <div>
           <p class="v-index">09 — Próximo passo</p>
           <h2 class="v-display">Comece pelo <em>diagnóstico</em></h2>
@@ -637,20 +634,6 @@
             <a href="diagnostico.html" class="v-btn v-btn-primary px-magnetic">Fazer diagnóstico gratuito →</a>
           </div>
           <ul class="v-trust"><li>100% gratuito</li><li>Personalizado</li><li>Retorno em até 48h</li></ul>
-        </div>
-        <div class="v-channels" id="diagnostico-cta">
-          <article>
-            <span>Novos clientes · WhatsApp</span>
-            <strong>(11) 93041-1722</strong>
-            <p>Site, tráfego, automação ou consultoria. Conte o que precisa e retornamos rápido.</p>
-            <button type="button" class="v-btn v-btn-light v-btn-sm" data-open-modal="modal-novos-clientes">Solicitar atendimento →</button>
-          </article>
-          <article>
-            <span>Clientes ativos · WhatsApp</span>
-            <strong>(11) 91405-9536</strong>
-            <p>Canal exclusivo para quem já tem serviços contratados.</p>
-            <button type="button" class="v-btn v-btn-ghost v-btn-sm" data-open-modal="modal-clientes-ativos">Abrir atendimento</button>
-          </article>
         </div>
       </div>
     </section>
@@ -700,7 +683,6 @@
         <div class="footer-col">
           <h3>Contato</h3>
           <ul>
-            <li>(11) 93041-1722</li>
             <li>sac@andrehuhn.com.br</li>
             <li>Av. Paulista, 1636 — Sala 1105, Conj. 5</li>
             <li>Bela Vista — São Paulo/SP — CEP 01310-200</li>
@@ -765,7 +747,7 @@
       <button type="button" class="modal-close" aria-label="Fechar">×</button>
       <span class="eyebrow">Novos Clientes</span>
       <h3 id="novos-title" style="font-size:1.55rem; margin-bottom:8px;">Solicitar Atendimento Consultivo</h3>
-      <p style="color:var(--mut); margin:0; font-size:0.93rem;">Preencha os dados abaixo para um atendimento rápido e estratégico pelo WhatsApp Comercial (11) 93041-1722.</p>
+      <p style="color:var(--mut); margin:0; font-size:0.93rem;">Preencha os dados abaixo para um atendimento rápido e estratégico pelo WhatsApp Comercial.</p>
 
       <form class="form-grid" id="form-novos-clientes">
         <div class="form-row-2">
@@ -804,7 +786,7 @@
       <button type="button" class="modal-close" aria-label="Fechar">×</button>
       <span class="eyebrow lav">Clientes Ativos</span>
       <h3 id="ativos-title" style="font-size:1.5rem; margin-bottom:8px;">Abrir Atendimento Exclusivo</h3>
-      <p style="color:var(--mut); margin:0; font-size:0.93rem;">Canal dedicado a clientes com serviços ativos · WhatsApp Clientes (11) 91405-9536.</p>
+      <p style="color:var(--mut); margin:0; font-size:0.93rem;">Canal dedicado a clientes com serviços ativos · Atendimento via WhatsApp.</p>
 
       <form class="form-grid" id="form-clientes-ativos">
         <div class="form-row-2">
@@ -880,9 +862,9 @@
   </div>
 
   <script defer src="js/data.js?v=20261129"></script>
-  <script src="js/premium.js?v=20261129e" defer></script>
+  <script src="js/premium.js?v=20261129f" defer></script>
   <script src="js/motion.js?v=20261127" defer></script>
-  <script defer src="js/app.js?v=20261129"></script>
+  <script defer src="js/app.js?v=20261129b"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
