@@ -501,7 +501,7 @@
   grid.after(bar);
   const hint = document.createElement('p');
   hint.className = 'sp-hint';
-  hint.innerHTML = '<b>Monte o seu plano:</b> toque em <span>＋ Adicionar</span> nas soluções que fazem sentido para você e veja quais frentes do negócio ficam cobertas.';
+  hint.innerHTML = '<b>Monte o seu plano:</b> toque no <span>＋</span> das soluções que fazem sentido e no cartão para ver os detalhes.';
   grid.before(hint);
 
   const update = () => {
