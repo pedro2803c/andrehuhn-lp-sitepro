@@ -313,23 +313,21 @@
         <p class="v-sub au-sub">Escolha o seu perfil e veja onde o plano concentra força.</p>
         <div class="au" id="au">
           <div class="au-pick" role="tablist" aria-label="Escolha seu perfil">
-            <button class="au-card" role="tab" aria-selected="true" aria-controls="au-panel" data-k="0"><span class="au-ico"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"/></svg></span><span class="au-l">A</span><strong>Pequenas e médias empresas</strong><small>Escala e eficiência</small></button>
-            <button class="au-card" role="tab" aria-selected="false" aria-controls="au-panel" data-k="1"><span class="au-ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18M11 13v2h2v-2"/></svg></span><span class="au-l">B</span><strong>Profissionais liberais</strong><small>Autoridade e atração</small></button>
-            <button class="au-card" role="tab" aria-selected="false" aria-controls="au-panel" data-k="2"><span class="au-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="au-l">C</span><strong>Prestadores de serviços</strong><small>Geração de leads</small></button>
-            <button class="au-card" role="tab" aria-selected="false" aria-controls="au-panel" data-k="3"><span class="au-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="au-l">D</span><strong>Negócios locais</strong><small>Visibilidade regional</small></button>
+            <button class="au-tab" role="tab" aria-selected="true" aria-controls="au-panel" data-k="0"><i class="au-prog"></i><span class="au-n">01</span><strong>Pequenas e médias empresas</strong><small>Escala e eficiência</small></button>
+            <button class="au-tab" role="tab" aria-selected="false" aria-controls="au-panel" data-k="1"><i class="au-prog"></i><span class="au-n">02</span><strong>Profissionais liberais</strong><small>Autoridade e atração</small></button>
+            <button class="au-tab" role="tab" aria-selected="false" aria-controls="au-panel" data-k="2"><i class="au-prog"></i><span class="au-n">03</span><strong>Prestadores de serviços</strong><small>Geração de leads</small></button>
+            <button class="au-tab" role="tab" aria-selected="false" aria-controls="au-panel" data-k="3"><i class="au-prog"></i><span class="au-n">04</span><strong>Negócios locais</strong><small>Visibilidade regional</small></button>
           </div>
           <div class="au-panel" id="au-panel" role="tabpanel" aria-live="polite">
-            <div class="au-hero">
-              <div class="au-orb" aria-hidden="true"><span class="au-orb-ico" id="au-orb"></span><i></i><i></i><i></i></div>
-              <div>
-                <span class="px-sim-tag" id="au-tag">Perfil A</span>
-                <h3 id="au-title">Pequenas e médias empresas</h3>
-                <p id="au-desc"></p>
-              </div>
+            <div class="au-main">
+              <h3 id="au-title">Pequenas e médias empresas</h3>
+              <p id="au-desc"></p>
+              <a href="diagnostico.html" class="au-cta" id="au-cta">Montar meu plano <span aria-hidden="true">→</span></a>
             </div>
-            <div class="au-stats" id="au-stats" aria-label="Foco do plano"></div>
-            <ul class="au-gets" id="au-gets"></ul>
-            <a href="diagnostico.html" class="v-btn v-btn-dark au-cta" id="au-cta">Montar meu plano →</a>
+            <div class="au-side">
+              <div class="au-stats" id="au-stats" aria-label="Foco do plano"></div>
+              <ol class="au-gets" id="au-gets"></ol>
+            </div>
           </div>
         </div>
       </div>

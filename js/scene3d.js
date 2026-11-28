@@ -146,7 +146,12 @@ function init() {
     shadow.position.y = -1.9 * S.scale - 0.3;
     shadow.scale.setScalar(S.scale * (1 + S.explode * 0.2));
     shadowMat.opacity = 0.9 - S.explode * 0.4;
-    camera.position.set(mobile ? 0 : 0.4, 1.2, S.camZ);
+    // Enquadramento: afasta a câmera o quanto for preciso para o objeto inteiro caber
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tanH = tanV * camera.aspect;
+    const halfV = (span / 2) * S.scale + 0.75;
+    const halfH = Math.max(W * 0.75, 1.9 * (0.9 + S.glow * 0.15) * 1.25 * (S.glow > 0.02 ? 1 : 0)) * S.scale + 0.25;
+    const fitZ = Math.max(halfV / tanV, halfH / tanH) + 1.2;
+    camera.position.set(mobile ? 0 : 0.4, 1.2, Math.max(S.camZ, fitZ));
     camera.lookAt(mobile ? 0 : 0.4, 0, 0);
   };
 

@@ -217,38 +217,51 @@
   }
 
   /* 9. Acordeão "Para quem": um aberto por vez */
-  /* Para quem: seleção de perfil com atributos e entregas */
+  /* Para quem: abas editoriais com troca automática e foco do plano */
   const au = $('#au');
   if (au) {
     const names = ['Visibilidade', 'Leads', 'Autoridade', 'Automação'];
     const P = [
-      { d: 'Infraestrutura digital, automações integradas entre marketing e vendas e dashboards para decidir com dados.', s: [70, 80, 60, 95], g: ['Automação entre marketing e vendas', 'Dashboards de indicadores', 'Infraestrutura digital escalável'], c: 'Montar plano para minha empresa →' },
-      { d: 'Posicionamento premium para médicos, advogados, contadores e engenheiros, com captação constante e sites de conversão.', s: [75, 70, 95, 55], g: ['Site de autoridade que converte', 'Posicionamento premium no Google', 'Captação constante de clientes'], c: 'Montar plano para meu escritório →' },
-      { d: 'Funis de vendas integrados aos principais canais de anúncios, alimentando o comercial com leads todos os dias.', s: [65, 95, 60, 80], g: ['Funil de vendas com anúncios', 'Leads diários para o comercial', 'Atendimento automatizado no WhatsApp'], c: 'Montar plano para meus serviços →' },
-      { d: 'Google Maps, atração local qualificada e posicionamento para liderar as buscas na sua região.', s: [95, 75, 65, 50], g: ['Google Meu Negócio otimizado', 'Topo das buscas na sua região', 'Mais avaliações e reputação local'], c: 'Montar plano para meu negócio →' },
+      { d: 'Infraestrutura digital, automações integradas entre marketing e vendas e dashboards para decidir com dados.', s: [70, 80, 60, 95], g: ['Automação entre marketing e vendas', 'Dashboards de indicadores', 'Infraestrutura digital escalável'], c: 'Montar plano para minha empresa' },
+      { d: 'Posicionamento premium para médicos, advogados, contadores e engenheiros, com captação constante e sites de conversão.', s: [75, 70, 95, 55], g: ['Site de autoridade que converte', 'Posicionamento premium no Google', 'Captação constante de clientes'], c: 'Montar plano para meu escritório' },
+      { d: 'Funis de vendas integrados aos principais canais de anúncios, alimentando o comercial com leads todos os dias.', s: [65, 95, 60, 80], g: ['Funil de vendas com anúncios', 'Leads diários para o comercial', 'Atendimento automatizado no WhatsApp'], c: 'Montar plano para meus serviços' },
+      { d: 'Google Maps, atração local qualificada e posicionamento para liderar as buscas na sua região.', s: [95, 75, 65, 50], g: ['Google Meu Negócio otimizado', 'Topo das buscas na sua região', 'Mais avaliações e reputação local'], c: 'Montar plano para meu negócio' },
     ];
-    const cards = $$('.au-card', au), orb = $('#au-orb'), stats = $('#au-stats'), gets = $('#au-gets');
-    stats.innerHTML = names.map((n) => `<div class="au-stat"><span>${n}</span><b><i></i></b><em>0</em></div>`).join('');
+    const tabs = $$('.au-tab', au), stats = $('#au-stats'), gets = $('#au-gets');
+    stats.innerHTML = names.map((n) => `<div class="au-stat"><b>0</b><span>${n}</span><i><u></u></i></div>`).join('');
     const bars = $$('.au-stat', stats);
+    const DUR = 6000;
+    let cur = 0, auto = !reduce, timer;
     const show = (k) => {
-      const p = P[k], c = cards[k];
-      cards.forEach((x, i) => { x.setAttribute('aria-selected', i === k); x.tabIndex = i === k ? 0 : -1; });
-      $('#au-tag').textContent = `Perfil ${'ABCD'[k]}`;
-      $('#au-title').textContent = $('strong', c).textContent;
+      cur = k;
+      const p = P[k];
+      tabs.forEach((x, i) => { x.setAttribute('aria-selected', i === k); x.tabIndex = i === k ? 0 : -1; });
+      $('#au-title').textContent = $('strong', tabs[k]).textContent;
       $('#au-desc').textContent = p.d;
-      orb.innerHTML = $('.au-ico', c).innerHTML;
-      $('#au-cta').textContent = p.c;
-      bars.forEach((b, i) => { $('i', b).style.width = p.s[i] + '%'; $('em', b).textContent = p.s[i]; b.classList.toggle('top', p.s[i] === Math.max(...p.s)); });
-      gets.innerHTML = p.g.map((g, i) => `<li style="animation-delay:${i * 90}ms">${g}</li>`).join('');
+      $('#au-cta').firstChild.textContent = p.c + ' ';
+      const top = Math.max(...p.s);
+      bars.forEach((b, i) => { $('b', b).textContent = p.s[i]; $('u', b).style.width = p.s[i] + '%'; b.classList.toggle('top', p.s[i] === top); });
+      gets.innerHTML = p.g.map((g) => `<li>${g}</li>`).join('');
       au.classList.remove('swap'); void au.offsetWidth; au.classList.add('swap');
+      au.style.setProperty('--dur', DUR + 'ms');
+      au.classList.toggle('auto', auto);
+      clearTimeout(timer);
+      if (auto) timer = setTimeout(() => { if (auto) show((cur + 1) % tabs.length); }, DUR);
     };
-    cards.forEach((c, i) => {
-      c.addEventListener('click', () => show(i));
-      c.addEventListener('keydown', (e) => {
+    const stop = () => { auto = false; au.classList.remove('auto'); clearTimeout(timer); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); show(i); });
+      t.addEventListener('keydown', (e) => {
         const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (d) { e.preventDefault(); const j = (i + d + cards.length) % cards.length; show(j); cards[j].focus(); }
+        if (d) { e.preventDefault(); stop(); const j = (i + d + tabs.length) % tabs.length; show(j); tabs[j].focus(); }
       });
     });
+    au.addEventListener('focusin', stop);
+    // Só troca sozinho enquanto a seção está na tela
+    new IntersectionObserver(([e]) => {
+      if (!auto) return;
+      if (e.isIntersecting) show(cur); else { clearTimeout(timer); au.classList.remove('auto'); }
+    }, { threshold: 0.35 }).observe(au);
     show(0);
   }
 
