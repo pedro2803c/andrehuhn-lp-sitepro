@@ -98,28 +98,78 @@
     update();
   }
 
-  /* 5. Gargalos selecionáveis */
+  /* 5. Diagnóstico gamificado: cards com ícone, velocímetro e plano dinâmico */
   const pains = $$('.v-pain');
   if (pains.length) {
-    const lvl = $('#px-pain-level'), fill = $('#px-pain-fill'), n = $('#px-pain-n'), cta = $('#v-pain-cta');
-    const msgs = [
-      [0, 'Selecione os desafios', '', '#2BD17E'],
-      [1, 'Baixo risco: ajustes pontuais', '#0B1424', '#2BD17E'],
-      [3, 'Atenção: gargalos travando vendas', '#B26B00', '#FFB020'],
-      [6, 'Crítico: receita indo para a concorrência', '#D62839', '#FF5468'],
+    const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const data = [
+      [I('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>'), 'Clientes procuram e não te acham', 'SEO e Google Meu Negócio'],
+      [I('<path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13l2-7h10l2 7v5H5z"/>'), 'Funil vazio no fim do mês', 'Campanhas de Google Ads'],
+      [I('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'), 'Perde credibilidade no primeiro clique', 'Site profissional que converte'],
+      [I('<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>'), 'O concorrente fica com a venda', 'Posicionamento acima da concorrência'],
+      [I('<path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0"/>'), 'Marca invisível onde o cliente está', 'Presença digital integrada'],
+      [I('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'), 'Ações soltas, sem direção', 'Consultoria estratégica'],
+      [I('<path d="M5 18l-1 3 3.5-1.5A9 9 0 1 0 5 18z"/><path d="M9 11h6M9 14h4"/>'), 'O lead esfria esperando resposta', 'Automação de atendimento'],
+      [I('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>'), 'Investimento feito no escuro', 'Rastreamento da origem dos leads'],
+      [I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/>'), 'Dinheiro sai e a venda não vem', 'Gestão de tráfego por resultado'],
+      [I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), 'Decisões no achismo', 'Dashboard de indicadores'],
     ];
+    pains.forEach((p, i) => {
+      const d = data[i]; if (!d) return;
+      p.insertAdjacentHTML('afterbegin', `<span class="dg-ico" aria-hidden="true">${d[0]}</span>`);
+      $('.v-pain-t', p).insertAdjacentHTML('afterend', `<span class="dg-imp">${d[1]}</span>`);
+      p.classList.add('dg-card');
+    });
+    $('#v-pains').classList.add('dg-grid');
+    const lvl = $('#px-pain-level'), n = $('#px-pain-n'), cta = $('#v-pain-cta');
+    const arc = $('#dg-arc'), needle = $('#dg-needle'), score = $('#dg-score'), chip = $('#dg-chip');
+    const plan = $('#dg-plan'), planList = $('#dg-plan-list');
+    const msgs = [
+      [0, 'Comece marcando os cards', 'Aguardando sinais', 'idle'],
+      [1, 'Baixo risco: ajustes pontuais destravam', 'Leve', 'ok'],
+      [3, 'Atenção: gargalos já travam suas vendas', 'Moderado', 'warn'],
+      [6, 'Crítico: receita indo para a concorrência', 'Crítico', 'bad'],
+    ];
+    let shown = 0, raf;
+    const animateTo = (target) => {
+      cancelAnimationFrame(raf);
+      const from = shown, t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3);
+        shown = Math.round(from + (target - from) * e);
+        score.textContent = shown;
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
     const render = () => {
-      const k = pains.filter((p) => p.getAttribute('aria-pressed') === 'true').length;
+      const on = pains.filter((p) => p.getAttribute('aria-pressed') === 'true');
+      const k = on.length, pct = Math.round((k / pains.length) * 100);
       const m = msgs.reduce((a, c) => (k >= c[0] ? c : a), msgs[0]);
-      n.textContent = k;
-      lvl.textContent = m[1];
-      lvl.style.color = m[2];
-      fill.style.width = (k / pains.length) * 100 + '%';
-      fill.style.background = m[3];
+      n.textContent = k; lvl.textContent = m[1]; chip.textContent = m[2];
+      chip.dataset.s = m[3]; lvl.dataset.s = m[3];
+      arc.style.strokeDashoffset = 100 - pct;
+      needle.style.transform = `rotate(${-90 + pct * 1.8}deg)`;
+      animateTo(pct);
+      const extra = k - 3;
+      planList.innerHTML = on.slice(0, 3).map((p) => `<li>${data[pains.indexOf(p)][2]}</li>`).join('')
+        + (extra > 0 ? `<li class="more">+ ${extra} frente${extra > 1 ? 's' : ''} no diagnóstico completo</li>` : '');
+      plan.hidden = !k;
       cta.classList.toggle('on', k > 0);
+      cta.textContent = k ? `Receber plano para ${k} gargalo${k > 1 ? 's' : ''} →` : 'Receber meu diagnóstico →';
     };
     pains.forEach((p) => {
-      const toggle = () => { p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true'); render(); };
+      const toggle = () => {
+        const v = p.getAttribute('aria-pressed') !== 'true';
+        p.setAttribute('aria-pressed', v);
+        if (v) {
+          p.classList.remove('dg-pop'); void p.offsetWidth; p.classList.add('dg-pop');
+          const f = document.createElement('span');
+          f.className = 'dg-float'; f.textContent = '+10'; f.setAttribute('aria-hidden', 'true');
+          p.appendChild(f); setTimeout(() => f.remove(), 900);
+        }
+        render();
+      };
       p.addEventListener('click', toggle);
       p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     });

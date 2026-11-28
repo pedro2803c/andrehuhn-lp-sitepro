@@ -161,13 +161,28 @@
         <div class="v-split-aside">
           <p class="v-index">01 — Diagnóstico</p>
           <h2 class="v-h2">Onde sua empresa está <em>perdendo vendas</em> hoje?</h2>
-          <p class="v-sub">Marque o que acontece na sua operação. O índice mostra o tamanho do gargalo.</p>
-          <div class="v-meter" aria-live="polite">
-            <div class="v-meter-top"><span class="px-sim-tag">Índice de gargalos</span><span class="px-pain-count"><b id="px-pain-n">0</b>/10</span></div>
-            <strong id="px-pain-level">Selecione os desafios</strong>
-            <div class="px-pain-bar"><i id="px-pain-fill"></i></div>
+          <p class="v-sub">Toque nos sinais que você reconhece. Em 30 segundos você vê o tamanho do gargalo e por onde começar.</p>
+          <div class="dg-panel" aria-live="polite">
+            <div class="dg-gauge">
+              <svg viewBox="0 0 220 124" aria-hidden="true">
+                <defs><linearGradient id="dg-grad" x1="0" x2="1"><stop offset="0" stop-color="#2BD17E"/><stop offset=".5" stop-color="#FFB020"/><stop offset="1" stop-color="#FF5468"/></linearGradient></defs>
+                <path class="dg-track" d="M20 110 A90 90 0 0 1 200 110" pathLength="100"/>
+                <path class="dg-arc" id="dg-arc" d="M20 110 A90 90 0 0 1 200 110" pathLength="100"/>
+                <g class="dg-needle" id="dg-needle"><line x1="110" y1="110" x2="110" y2="38"/><circle cx="110" cy="110" r="7"/></g>
+              </svg>
+              <div class="dg-score"><b id="dg-score">0</b><span>/100</span></div>
+            </div>
+            <div class="dg-meta">
+              <span class="dg-chip" id="dg-chip">Aguardando sinais</span>
+              <span class="dg-count"><b id="px-pain-n">0</b>/10 mapeados</span>
+            </div>
+            <strong id="px-pain-level">Comece marcando os cards</strong>
+            <div class="dg-plan" id="dg-plan" hidden>
+              <span class="px-sim-tag">Seu plano começa por</span>
+              <ul id="dg-plan-list"></ul>
+            </div>
           </div>
-          <a href="diagnostico.html" class="v-btn v-btn-dark" id="v-pain-cta">Resolver esses gargalos →</a>
+          <a href="diagnostico.html" class="v-btn v-btn-dark" id="v-pain-cta">Receber meu diagnóstico →</a>
         </div>
         <ol class="v-pains" id="v-pains">
           <li class="v-pain" tabindex="0" role="button" aria-pressed="false"><span class="v-pain-n">01</span><span class="v-pain-t">Não aparece no Google</span><span class="v-pain-box" aria-hidden="true"></span></li>
