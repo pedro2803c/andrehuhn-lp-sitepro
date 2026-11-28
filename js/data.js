@@ -229,248 +229,51 @@ window.SITEPRO_DATA = {
   portfolio: [
       {
           "id": "01",
-          "name": "VS Elétrica",
-          "url": "https://vseletrica.com.br/",
-          "cat": "servicos",
-          "catLabel": "Serviços Elétricos"
-      },
-      {
-          "id": "02",
-          "name": "William Ricci",
-          "url": "",
-          "cat": "profissional",
-          "catLabel": "Locação de App Temporada"
-      },
-      {
-          "id": "03",
-          "name": "Val Dedetizadora e Desentupidora",
-          "url": "https://valddtdst.com.br/",
-          "cat": "servicos",
-          "catLabel": "Dedetização e Desentupimento"
-      },
-      {
-          "id": "04",
-          "name": "Camargo Designer Pro",
-          "url": "https://camargodesignerpro.com.br/",
-          "cat": "profissional",
-          "catLabel": "Design Gráfico e Web"
-      },
-      {
-          "id": "05",
-          "name": "Silva Leão Contabilidade",
-          "url": "https://silvaleaocontabilidade.com.br/",
-          "cat": "contabilidade",
-          "catLabel": "Contabilidade e Consultoria"
-      },
-      {
-          "id": "06",
-          "name": "ProSeg Dedetizadora",
-          "url": "https://prosegdedetizadora.com.br/",
-          "cat": "servicos",
-          "catLabel": "Controle de Pragas"
-      },
-      {
-          "id": "07",
-          "name": "Marcos Andaimes",
-          "url": "https://marcosandaimes.com.br/",
-          "cat": "servicos",
-          "catLabel": "Locação de Equipamentos"
-      },
-      {
-          "id": "08",
           "name": "Chaveiro Marajó",
           "url": "https://chaveiromarajo.com.br/",
           "cat": "servicos",
-          "catLabel": "Chaveiro 24h"
+          "catLabel": "Chaveiro 24h",
+          "desc": "Site de emergência com atendimento imediato, foco em ligação e WhatsApp para quem precisa de um chaveiro agora."
       },
       {
-          "id": "09",
-          "name": "Indústria do Som",
-          "url": "https://industriadosom.com.br/",
+          "id": "02",
+          "name": "ProSeg Dedetizadora",
+          "url": "https://prosegdedetizadora.com.br/",
           "cat": "servicos",
-          "catLabel": "Produtora de Áudio e Rádio Indoor"
+          "catLabel": "Controle de Pragas",
+          "desc": "Apresentação clara dos serviços de dedetização e desentupimento, pensada para gerar orçamentos rápidos."
       },
       {
-          "id": "10",
-          "name": "IBC Instituto Beleza e Curso",
-          "url": "",
-          "cat": "saude",
-          "catLabel": "Beleza e Estética"
-      },
-      {
-          "id": "13",
-          "name": "Abreu Oliveira Advocacia",
-          "url": "https://abreuoliveira.adv.br/",
-          "cat": "profissional",
-          "catLabel": "Advocacia e Assessoria Jurídica"
-      },
-      {
-          "id": "15",
-          "name": "Boos Mulheres de Sucesso",
-          "url": "https://boosmulheresdesucesso.com.br/",
-          "cat": "outros",
-          "catLabel": "Networking e Empreendedorismo"
-      },
-      {
-          "id": "16",
-          "name": "Tatiana Moraes",
-          "url": "",
-          "cat": "profissional",
-          "catLabel": "Consultoria e Coaching"
-      },
-      {
-          "id": "17",
-          "name": "AR Estúdio Brasília",
-          "url": "https://arestudiobsb.com.br/",
-          "cat": "servicos",
-          "catLabel": "Produtora de Vídeo"
-      },
-      {
-          "id": "18",
-          "name": "Work One Editora",
-          "url": "https://editoraworkone.com.br/",
-          "cat": "outros",
-          "catLabel": "Editora e Publicações"
-      },
-      {
-          "id": "19",
-          "name": "Cinthia Melo Nutri",
-          "url": "https://cinthiamelonutri.com.br/",
-          "cat": "saude",
-          "catLabel": "Nutri-Infantil"
-      },
-      {
-          "id": "20",
-          "name": "NeoBase Lab",
-          "url": "",
-          "cat": "saude",
-          "catLabel": "Análises Clínicas e Exames"
-      },
-      {
-          "id": "21",
-          "name": "DLR Auditores Independentes",
-          "url": "https://dlraudit.com.br/",
-          "cat": "profissional",
-          "catLabel": "Auditoria e Gestão Fiscal"
-      },
-      {
-          "id": "22",
-          "name": "Lavínia Imóveis",
-          "url": "https://laviniaimoveis.com.br/",
-          "cat": "servicos",
-          "catLabel": "Imobiliária e Negócios"
-      },
-      {
-          "id": "23",
+          "id": "03",
           "name": "Arruda Máquinas e Caminhões",
           "url": "https://arrudamaquinasecaminhoes.com.br/",
           "cat": "servicos",
-          "catLabel": "Locação e Venda de Máquinas"
+          "catLabel": "Máquinas Pesadas",
+          "desc": "Vitrine de caminhões e máquinas pesadas à venda, com estoque organizado e contato direto com o comercial."
       },
       {
-          "id": "24",
-          "name": "Donel Imóveis",
-          "url": "https://donelimoveis.com.br/",
-          "cat": "servicos",
-          "catLabel": "Compra, Venda e Locação"
-      },
-      {
-          "id": "25",
-          "name": "Central do Gesso Artesanatos",
-          "url": "https://centraldogessoartesanatos.com.br/",
-          "cat": "outros",
-          "catLabel": "Artesanato em Gesso"
-      },
-      {
-          "id": "26",
-          "name": "Hannover Comercial",
-          "url": "https://hannovercomercial.com.br/",
-          "cat": "outros",
-          "catLabel": "Comércio e Distribuição"
-      },
-      {
-          "id": "27",
-          "name": "Duart",
-          "url": "",
-          "cat": "outros",
-          "catLabel": "Artes Visuais e Exposições"
-      },
-      {
-          "id": "28",
-          "name": "Duart",
-          "url": "",
-          "cat": "outros",
-          "catLabel": "Galeria de Arte e Molduras"
-      },
-      {
-          "id": "29",
-          "name": "Elétrica D+D",
-          "url": "https://eletricadmaisd.com.br/",
-          "cat": "servicos",
-          "catLabel": "Instalações e Manutenção"
-      },
-      {
-          "id": "30",
-          "name": "JS Serviços Contábeis",
-          "url": "https://jsservicoscont.com.br/",
-          "cat": "contabilidade",
-          "catLabel": "Contabilidade e DP"
-      },
-      {
-          "id": "31",
-          "name": "PG Piscinas",
-          "url": "https://pgpiscinas.com.br/",
-          "cat": "servicos",
-          "catLabel": "Instalação e Manutenção de Piscinas"
-      },
-      {
-          "id": "32",
-          "name": "Agência Mídia Voa",
-          "url": "https://midiavoa.com.br/",
-          "cat": "outros",
-          "catLabel": "Assessoria e Mídia"
-      },
-      {
-          "id": "33",
-          "name": "Hidroflora Desentupidora",
-          "url": "https://hidrofloradesentupidora.com.br/",
-          "cat": "servicos",
-          "catLabel": "Desentupimento e Hidrojateamento"
-      },
-      {
-          "id": "34",
-          "name": "SL Certificação Digital",
-          "url": "https://slcertificacaodigital.com.br/",
-          "cat": "outros",
-          "catLabel": "Emissão de E-CPF e E-CNPJ"
-      },
-      {
-          "id": "35",
-          "name": "NeuroAprender Brasil",
-          "url": "https://neuroaprenderbrasil.com.br/",
-          "cat": "outros",
-          "catLabel": "Clínica Multidisciplinar e Contraturno"
-      },
-      {
-          "id": "36",
-          "name": "Monitora Segurança",
-          "url": "https://monitoraseguranca.com/",
-          "cat": "servicos",
-          "catLabel": "Monitoramento e Alarmes 24h"
-      },
-      {
-          "id": "37",
+          "id": "04",
           "name": "Transportes Manchur",
           "url": "https://transportesmanchur.com.br/",
           "cat": "servicos",
-          "catLabel": "Logística e Fretes Pesados"
+          "catLabel": "Logística e Fretes",
+          "desc": "Site institucional para transportadora, transmitindo eficiência, segurança e estrutura para fretes pesados."
       },
       {
-          "id": "38",
-          "name": "Brasil Serviços Gerais",
-          "url": "https://brasilservicosgerais.com.br/",
+          "id": "05",
+          "name": "Indústria do Som",
+          "url": "https://industriadosom.com.br/",
           "cat": "servicos",
-          "catLabel": "Facilities, Limpeza e Portaria"
+          "catLabel": "Rádio Indoor",
+          "desc": "Experiência sonora e visual para produtora de rádio indoor e marketing sensorial, com foco em captação de empresas."
+      },
+      {
+          "id": "06",
+          "name": "Camargo Designer",
+          "url": "https://camargodesignerpro.com.br/",
+          "cat": "profissional",
+          "catLabel": "Design e Estúdio",
+          "desc": "Portfólio de estúdio criativo com apresentação moderna de trabalhos, serviços e identidade visual."
       }
   ],
 

@@ -62,26 +62,24 @@
       : data.portfolio.filter((p) => p.cat === activePortfolioFilter);
     const visible = showAllPortfolio ? filtered : filtered.slice(0, 9);
 
+    const ini = (n) => n.split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     portfolioGrid.innerHTML = visible.map((p, idx) => `
-      <article class="model-card">
-        <div>
-          <div class="model-top">
-            <span class="model-num">${p.id || String(idx + 1).padStart(2, '0')}</span>
-            <span class="model-cat">${p.catLabel}</span>
-          </div>
-          <h3>${p.name}</h3>
-          <p>Projeto estratégico personalizado desenvolvido para fortalecer presença digital e geração de oportunidades.</p>
+      <article class="pf-card" data-pf="${p.id}">
+        <div class="pf-shot">
+          <div class="pf-chips"><span class="pf-chip pf-n">${p.id || String(idx + 1).padStart(2, '0')}</span><span class="pf-chip pf-cat">${p.catLabel}</span></div>
+          <span class="pf-chip pf-dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4zM2 17h20v2H2z"/></svg>Desktop + mobile</span>
+          <div class="pf-desk" aria-hidden="true"><div class="pf-bar"><i></i><i></i><i></i><span>${host(p.url)}</span></div><div class="pf-vp pf-vp-d"><iframe data-src="${p.url}" tabindex="-1" title="${p.name} no computador" loading="lazy"></iframe></div></div>
+          <div class="pf-phone" aria-hidden="true"><div class="pf-vp pf-vp-m"><iframe data-src="${p.url}" tabindex="-1" title="${p.name} no celular" loading="lazy"></iframe></div></div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Visitar projeto ↗</a>` : ''}
-          <button type="button" class="btn btn-lime btn-sm" data-open-modal="modal-novos-clientes">Quero um assim</button>
+        <div class="pf-body">
+          <div class="pf-head"><span class="pf-logo" aria-hidden="true">${ini(p.name)}</span><div><h3>${p.name}</h3><small>${host(p.url)}</small></div></div>
+          <p>${p.desc || ''}</p>
+          <button type="button" class="pf-view" data-pf-view="${p.id}">Visualizar site <span aria-hidden="true">↗</span></button>
         </div>
       </article>
     `).join('');
-
-    portfolioGrid.querySelectorAll('[data-open-modal]').forEach((t) => {
-      t.addEventListener('click', () => openModal(t.dataset.openModal));
-    });
+    document.dispatchEvent(new CustomEvent('pf:render'));
 
     if (showMoreBtn) {
       showMoreBtn.style.display = filtered.length > 9 && !showAllPortfolio ? 'inline-flex' : 'none';

@@ -827,3 +827,53 @@
     prev = ids;
   });
 })();
+
+/* Cases: prévia ao vivo (computador + celular) e visualizador */
+(function () {
+  const grid = document.getElementById('portfolio-grid');
+  if (!grid) return;
+  const D = (window.SITEPRO_DATA || {}).portfolio || [];
+  const scale = () => grid.querySelectorAll('.pf-vp').forEach((vp) => {
+    const base = vp.classList.contains('pf-vp-m') ? 390 : 1280;
+    vp.style.setProperty('--s', (vp.clientWidth / base).toFixed(4));
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('iframe[data-src]').forEach((f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); f.addEventListener('load', () => f.closest('.pf-vp').classList.add('ok'), { once: true }); });
+    io.unobserve(e.target);
+  }), { rootMargin: '300px' });
+  const hook = () => { scale(); grid.querySelectorAll('.pf-card').forEach((c) => io.observe(c)); };
+  new ResizeObserver(scale).observe(grid);
+  document.addEventListener('pf:render', hook);
+  new MutationObserver(hook).observe(grid, { childList: true });
+  hook();
+
+  // Visualizador
+  const v = document.createElement('div');
+  v.className = 'pfv'; v.hidden = true;
+  v.innerHTML = '<div class="pfv-bg"></div><div class="pfv-box" role="dialog" aria-modal="true" aria-label="Visualizar site"><div class="pfv-top"><span class="pf-logo pfv-logo"></span><div class="pfv-t"><b></b><small></small></div><div class="pfv-sw" role="group" aria-label="Dispositivo"><button type="button" data-d="d" aria-pressed="true">Computador</button><button type="button" data-d="m" aria-pressed="false">Celular</button></div><a class="pfv-go" target="_blank" rel="noopener">Abrir site ↗</a><button type="button" class="pfv-x" aria-label="Fechar">×</button></div><div class="pfv-stage"><div class="pfv-frame"><iframe title="Prévia do site"></iframe></div></div></div>';
+  document.body.appendChild(v);
+  const fr = v.querySelector('iframe'), frame = v.querySelector('.pfv-frame');
+  let back;
+  const setD = (d) => { frame.classList.toggle('m', d === 'm'); v.querySelectorAll('.pfv-sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === d)); };
+  const close = () => { v.classList.remove('open'); setTimeout(() => { v.hidden = true; fr.src = 'about:blank'; }, 250); document.documentElement.style.overflow = ''; if (back) back.focus(); };
+  grid.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pf-view]'); if (!b) return;
+    const p = D.find((x) => x.id === b.dataset.pfView); if (!p) return;
+    back = b;
+    const card = b.closest('.pf-card');
+    v.querySelector('.pfv-logo').textContent = card.querySelector('.pf-logo').textContent;
+    v.querySelector('.pfv-t b').textContent = p.name;
+    v.querySelector('.pfv-t small').textContent = p.catLabel;
+    v.querySelector('.pfv-go').href = p.url;
+    setD(innerWidth < 700 ? 'm' : 'd');
+    fr.src = p.url;
+    v.hidden = false; requestAnimationFrame(() => v.classList.add('open'));
+    document.documentElement.style.overflow = 'hidden';
+    v.querySelector('.pfv-x').focus();
+  });
+  v.querySelectorAll('.pfv-sw button').forEach((b) => b.addEventListener('click', () => setD(b.dataset.d)));
+  v.querySelector('.pfv-bg').addEventListener('click', close);
+  v.querySelector('.pfv-x').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !v.hidden) close(); });
+})();
