@@ -474,16 +474,30 @@
   const bar = document.createElement('div');
   bar.className = 'sp-bar';
   bar.setAttribute('aria-live', 'polite');
+  const FI = {
+    presenca: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z',
+    crescimento: 'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',
+    seo: 'M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+    automacao: 'M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z',
+    inteligencia: 'M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z',
+  };
+  const keys = Object.keys(fronts);
+  const C = 2 * Math.PI * 18, seg = C / keys.length;
   bar.innerHTML = `
-    <div class="sp-info">
-      <span class="sp-count"><b>0</b> no seu plano</span>
-      <div class="sp-fronts">${Object.entries(fronts).map(([k, n]) => `<span data-f="${k}">${n}</span>`).join('')}</div>
+    <div class="sp-ring" aria-hidden="true">
+      <svg viewBox="0 0 44 44"><circle class="sp-ring-bg" cx="22" cy="22" r="18"/>${keys.map((k, i) => `<circle class="sp-arc" data-f="${k}" cx="22" cy="22" r="18" stroke-dasharray="${(seg - 3).toFixed(2)} ${(C - seg + 3).toFixed(2)}" stroke-dashoffset="${(-i * seg).toFixed(2)}"/>`).join('')}</svg>
+      <b class="sp-num">0</b>
     </div>
-    <div class="sp-chips"></div>
+    <div class="sp-info">
+      <span class="sp-count">no seu plano · <em class="sp-cov">0 de 5 frentes</em></span>
+      <div class="sp-fronts">${keys.map((k) => `<span data-f="${k}" title="${fronts[k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${FI[k]}"/></svg><small>${fronts[k]}</small></span>`).join('')}</div>
+    </div>
+    <div class="sp-chips" hidden></div>
     <div class="sp-actions">
       <button type="button" class="sp-clear">Limpar</button>
-      <a class="v-btn v-btn-primary sp-send" target="_blank" rel="noopener">Receber proposta do plano →</a>
+      <a class="v-btn v-btn-primary sp-send" target="_blank" rel="noopener">Receber proposta →</a>
     </div>`;
+  new IntersectionObserver(([e]) => bar.classList.toggle('vis', e.isIntersecting), { rootMargin: '-15% 0px -15% 0px' }).observe(grid.closest('section'));
   grid.after(bar);
   const hint = document.createElement('p');
   hint.className = 'sp-hint';
@@ -493,9 +507,13 @@
   const update = () => {
     const ids = [...picked];
     bar.classList.toggle('on', ids.length > 0);
-    bar.querySelector('.sp-count b').textContent = ids.length;
+    const num = bar.querySelector('.sp-num');
+    if (num.textContent !== String(ids.length)) { num.textContent = ids.length; num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump'); }
     const cov = new Set(ids.map((id) => byId[id] && byId[id].category));
-    bar.querySelectorAll('.sp-fronts span').forEach((s) => s.classList.toggle('hit', cov.has(s.dataset.f)));
+    bar.querySelectorAll('.sp-fronts span, .sp-arc').forEach((s) => s.classList.toggle('hit', cov.has(s.dataset.f)));
+    const nf = keys.filter((k) => cov.has(k)).length;
+    bar.querySelector('.sp-cov').textContent = nf === keys.length ? 'ecossistema completo' : `${nf} de ${keys.length} frentes`;
+    bar.classList.toggle('full', nf === keys.length);
     bar.querySelector('.sp-chips').innerHTML = ids.map((id) => `<button type="button" data-rm="${id}">${byId[id].title}<i aria-hidden="true">×</i></button>`).join('');
     const msg = `Olá! Montei meu plano no site e quero uma proposta:\n${ids.map((id) => '• ' + byId[id].title).join('\n')}`;
     bar.querySelector('.sp-send').href = 'https://wa.me/5511930411722?text=' + encodeURIComponent(msg);
