@@ -31,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/bundle.min.css?v=20261127">
+  <link rel="stylesheet" href="css/bundle.min.css?v=20261127b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -260,9 +260,7 @@
       <div class="v-wrap v-hero-grid">
         <div class="v-hero-copy">
           <p class="v-kicker hx-badge"><span class="hx-badge-tag"><span class="px-live"></span>Desde 2016</span>Consultoria de crescimento digital</p>
-          <h1 class="px-type v-h1" aria-label="Estratégia digital para você crescer com método">
-            <span class="px-t" data-t="Estratégia digital para "></span><span class="px-you"><span class="px-t" data-t="você"></span><span class="px-pointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.4L8.6 20z"/></svg><span>Você</span></span></span><br class="hx-br"><span class="px-t hx-hl" data-t="crescer com método"></span><span class="px-caret" aria-hidden="true"></span>
-          </h1>
+          <h1 class="v-h1">Estratégia digital para <span class="px-you">você<span class="px-pointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.4L8.6 20z"/></svg><span>Você</span></span></span><br class="hx-br"><span class="hx-hl">crescer com método</span></h1>
           <p class="v-lead">Site, tráfego, CRM e automação funcionando como <strong>um só sistema comercial</strong>, para sua empresa vender de forma previsível.</p>
           <div class="v-ctas">
             <a href="diagnostico.html" class="v-btn v-btn-primary px-magnetic">Fazer diagnóstico gratuito <span aria-hidden="true">→</span></a>
@@ -698,7 +696,7 @@
             <li>sac@andrehuhn.com.br</li>
             <li>Av. Paulista, 1636 — Sala 1105, Conj. 5</li>
             <li>Bela Vista — São Paulo/SP — CEP 01310-200</li>
-            <li><a href="diagnostico.html" style="color:var(--lime); font-weight:700;">Diagnóstico Gratuito →</a></li>
+            <li><a href="diagnostico.html" style="color:#5CD0FF; font-weight:700;">Diagnóstico Gratuito →</a></li>
           </ul>
         </div>
       </div>
@@ -874,12 +872,12 @@
   </div>
 
   <script defer src="js/data.js?v=20261127"></script>
-  <script src="js/premium.js" defer></script>
-  <script src="js/motion.js" defer></script>
+  <script src="js/premium.js?v=20261127" defer></script>
+  <script src="js/motion.js?v=20261127" defer></script>
   <script defer src="js/app.js?v=20261127"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="js/scene3d.js"></script>
+  <script>(function(){var l=false;function load3d(){if(l)return;l=true;var s=document.createElement("script");s.type="module";s.src="js/scene3d.js?v=20261127";document.body.appendChild(s);}var t=document.getElementById("sistema")||document.getElementById("servicos");if("IntersectionObserver" in window&&t){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load3d();}},{rootMargin:"300px"});io.observe(t);}else{window.addEventListener("load",load3d);}})();</script>
 </body>
 </html>
