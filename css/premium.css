@@ -855,3 +855,4 @@ html { scroll-padding-top: 84px; }
   #portfolio .v-head-row { grid-template-columns: auto 1fr; }
   #portfolio .v-h2 { max-width: none; white-space: nowrap; }
 }
+#sobre { overflow-x: clip; }
