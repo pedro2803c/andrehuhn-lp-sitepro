@@ -647,3 +647,36 @@
     edges.forEach((ed) => ed.classList.toggle('both', set.has(ed.dataset.a) && set.has(ed.dataset.b)));
   });
 })();
+
+/* Soluções compactas: mostra por etapas com barra de exploração */
+(function () {
+  const grid = document.getElementById('solutions-grid');
+  if (!grid) return;
+  const STEP = 6;
+  let shown = STEP;
+  const bar = document.createElement('div');
+  bar.className = 'sol-more';
+  bar.innerHTML = '<div class="sol-more-info"><span class="sol-more-txt"></span><span class="sol-more-track"><i></i></span></div><button type="button" class="sol-more-btn"></button>';
+  grid.after(bar);
+  const txt = bar.querySelector('.sol-more-txt'), fill = bar.querySelector('i'), btn = bar.querySelector('button');
+  function apply() {
+    const cards = [...grid.querySelectorAll('.solution-card')];
+    const total = cards.length;
+    if (total <= STEP) { bar.hidden = true; cards.forEach((c) => c.classList.remove('sol-hid')); return; }
+    bar.hidden = false;
+    const n = Math.min(shown, total);
+    cards.forEach((c, i) => c.classList.toggle('sol-hid', i >= n));
+    txt.innerHTML = n >= total ? '<b>Você explorou todas as ' + total + ' soluções</b>' : 'Você explorou <b>' + n + ' de ' + total + '</b> soluções';
+    fill.style.width = (n / total * 100) + '%';
+    btn.textContent = n >= total ? 'Mostrar menos' : 'Revelar mais ' + Math.min(STEP, total - n) + ' +';
+    bar.classList.toggle('done', n >= total);
+  }
+  btn.addEventListener('click', () => {
+    const total = grid.querySelectorAll('.solution-card').length;
+    if (shown >= total) { shown = STEP; apply(); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const first = shown; shown += STEP; apply();
+    [...grid.querySelectorAll('.solution-card')].slice(first, shown).forEach((c, i) => { c.classList.remove('sol-pop'); void c.offsetWidth; c.style.animationDelay = (i * 60) + 'ms'; c.classList.add('sol-pop'); });
+  });
+  new MutationObserver((m) => { if (m.some((r) => r.addedNodes.length && [...r.addedNodes].some((x) => x.classList && x.classList.contains('solution-card')))) { shown = STEP; apply(); } }).observe(grid, { childList: true });
+  apply();
+})();
