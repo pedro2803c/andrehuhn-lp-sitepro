@@ -18,7 +18,8 @@ function init() {
   };
   const HEX = { a: 0x1a73e8, b: 0x0fa5c9, c: 0x16a36a };
   const names = {};
-  map.querySelectorAll('.eco-n').forEach((n) => { names[n.dataset.id] = n.textContent.trim(); });
+  const icons = {};
+  map.querySelectorAll('.eco-n').forEach((n) => { names[n.dataset.id] = n.textContent.trim(); const p = n.querySelector('.eco-ic path'); if (p) icons[n.dataset.id] = p.getAttribute('d'); });
 
   const wrap = document.createElement('div');
   wrap.className = 'tw-wrap';
@@ -64,7 +65,7 @@ function init() {
   world.add(ring);
 
   const H = 1.2;
-  function labelTex(text, w, h, color) {
+  function labelTex(text, w, h, color, iconD, iconOnly) {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const g = c.getContext('2d');
@@ -73,12 +74,26 @@ function init() {
     const gr = g.createLinearGradient(0, 0, 0, h);
     gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.18)');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#fff';
-    let fs = Math.round(h * 0.42);
-    g.font = '700 ' + fs + 'px Inter, system-ui, sans-serif';
-    while (g.measureText(text).width > w * 0.86 && fs > 10) { fs -= 2; g.font = '700 ' + fs + 'px Inter, system-ui, sans-serif'; }
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(text, w / 2, h / 2 + 2);
+    const icon = (cx, cy, r) => {
+      g.fillStyle = 'rgba(255,255,255,.95)';
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+      if (!iconD) return;
+      const s = (r * 1.25) / 24;
+      g.save(); g.translate(cx - 12 * s, cy - 12 * s); g.scale(s, s);
+      g.fillStyle = col; g.fill(new Path2D(iconD)); g.restore();
+    };
+    if (iconOnly) { icon(w / 2, h / 2, h * 0.34); }
+    else {
+      const r = h * 0.28, ix = h * 0.2 + r;
+      icon(ix, h / 2, r);
+      g.fillStyle = '#fff';
+      const avail = w - (ix + r) - h * 0.2;
+      let fs = Math.round(h * 0.36);
+      g.font = '700 ' + fs + 'px Inter, system-ui, sans-serif';
+      while (g.measureText(text).width > avail && fs > 10) { fs -= 2; g.font = '700 ' + fs + 'px Inter, system-ui, sans-serif'; }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(text, ix + r + avail / 2 + h * 0.06, h / 2 + 2);
+    }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
@@ -87,8 +102,8 @@ function init() {
   function makeBrick(id) {
     const color = HEX[COL[id]] || HEX.a;
     const plain = new THREE.MeshStandardMaterial({ color, roughness: 0.32, metalness: 0.05 });
-    const long = new THREE.MeshStandardMaterial({ map: labelTex(names[id] || '', 512, 154, color), roughness: 0.32 });
-    const short = new THREE.MeshStandardMaterial({ map: labelTex(names[id] || '', 256, 154, color), roughness: 0.32 });
+    const long = new THREE.MeshStandardMaterial({ map: labelTex(names[id] || '', 512, 154, color, icons[id]), roughness: 0.32 });
+    const short = new THREE.MeshStandardMaterial({ map: labelTex('', 256, 154, color, icons[id], true), roughness: 0.32 });
     // ordem das faces: +x, -x, +y, -y, +z, -z
     const body = new THREE.Mesh(new THREE.BoxGeometry(4, H, 2), [short, short, plain, plain, long, long]);
     const g = new THREE.Group();
