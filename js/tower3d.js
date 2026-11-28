@@ -130,7 +130,7 @@ function init() {
     stack.forEach((s, i) => {
       const y = H / 2 + i * H;
       if (Math.abs(s.to - y) > 1e-3) { s.from = s.obj.position.y; s.to = y; s.t0 = performance.now(); s.dur = 450; }
-      s.obj.rotation.y = (i % 2) * Math.PI / 2;
+      s.obj.rotation.y = 0;
     });
   }
 
@@ -153,7 +153,7 @@ function init() {
       const i = stack.length;
       const to = H / 2 + i * H;
       obj.position.y = to + 9;
-      obj.rotation.y = (i % 2) * Math.PI / 2;
+      obj.rotation.y = 0;
       tower.add(obj);
       stack.push({ id, obj, from: to + 9, to, t0: now + n * 220, dur: reduce ? 1 : 750, fresh: true });
       n++;
