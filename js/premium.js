@@ -842,3 +842,60 @@
   });
   map.addEventListener('pointerleave', () => svg.querySelectorAll('.eco-pt.hot').forEach((c) => c.classList.remove('hot')));
 })();
+
+/* Mapa do ecossistema: blocos de encaixe 3D + base de montagem */
+(function () {
+  const eco = document.querySelector('.eco');
+  const map = eco && eco.querySelector('.eco-map');
+  if (!map) return;
+  eco.classList.add('eco-brick');
+  const COL = {
+    'google-ads': 'a', 'meta-ads': 'a', 'seo-estrategico': 'a', 'gestao-redes-sociais': 'a',
+    'sites-institucionais': 'b', 'landing-pages': 'b',
+    'crm-comercial': 'c', 'automacao-e-ia': 'c', 'business-intelligence': 'c'
+  };
+  const nodes = {};
+  map.querySelectorAll('.eco-n').forEach((n) => {
+    nodes[n.dataset.id] = n;
+    n.classList.add('bk', 'bk-' + (COL[n.dataset.id] || 'a'));
+    const s = document.createElement('i');
+    s.className = 'bk-studs'; s.setAttribute('aria-hidden', 'true');
+    n.appendChild(s);
+  });
+  // Base de montagem
+  const base = document.createElement('div');
+  base.className = 'bk-base';
+  base.innerHTML = '<div class="bk-base-head"><b>Sua estrutura</b><span class="bk-base-n">0 peças encaixadas</span></div><div class="bk-plate" aria-live="polite"><span class="bk-empty">Clique numa peça do mapa para encaixá-la aqui</span></div>';
+  map.parentNode.insertBefore(base, map.nextSibling);
+  const plate = base.querySelector('.bk-plate'), cnt = base.querySelector('.bk-base-n'), empty = base.querySelector('.bk-empty');
+  const order = { a: 0, b: 1, c: 2 };
+  let prev = [];
+  document.addEventListener('sp:change', (e) => {
+    const ids = e.detail.filter((id) => nodes[id]);
+    ids.sort((x, y) => order[COL[x]] - order[COL[y]]);
+    const added = ids.filter((id) => !prev.includes(id));
+    plate.querySelectorAll('.bk-piece').forEach((p) => { if (!ids.includes(p.dataset.id)) { p.classList.add('out'); setTimeout(() => p.remove(), 300); } });
+    ids.forEach((id) => {
+      let p = plate.querySelector('.bk-piece[data-id="' + id + '"]:not(.out)');
+      if (!p) {
+        p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'bk-piece bk bk-' + COL[id];
+        p.dataset.id = id;
+        const ic = nodes[id].querySelector('.eco-ic');
+        p.innerHTML = (ic ? ic.outerHTML : '') + '<span>' + nodes[id].textContent.trim() + '</span><i class="bk-studs" aria-hidden="true"></i>';
+        p.setAttribute('aria-label', 'Remover ' + nodes[id].textContent.trim());
+        p.addEventListener('click', () => window.SP && SP.toggle(id));
+      }
+      plate.appendChild(p);
+    });
+    added.forEach((id, i) => { const p = plate.querySelector('.bk-piece[data-id="' + id + '"]'); if (p) { p.style.animationDelay = (i * 80) + 'ms'; p.classList.add('drop'); } });
+    empty.hidden = ids.length > 0;
+    cnt.textContent = ids.length + (ids.length === 1 ? ' peça encaixada' : ' peças encaixadas');
+    const cols = new Set(ids.map((id) => COL[id]));
+    base.classList.toggle('full', cols.size === 3);
+    if (base.classList.contains('full')) cnt.textContent += ' · estrutura completa!';
+    if (added.length) { base.classList.remove('snap'); void base.offsetWidth; base.classList.add('snap'); }
+    prev = ids;
+  });
+})();
