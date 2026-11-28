@@ -925,3 +925,4 @@ button.wa-float { border: 0; padding: 0; cursor: pointer; }
 @keyframes px-ping-op { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
 .px-rot-w.fx-blur { letter-spacing: normal; animation: px-rot-soft .45s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes px-rot-soft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pf-vp .pf-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
