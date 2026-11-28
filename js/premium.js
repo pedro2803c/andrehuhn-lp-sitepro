@@ -321,7 +321,7 @@
   };
   const svg = (id) => {
     const d = I[id];
-    return d ? `<span class="v-ic v-ic-${d[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d[1]}</svg></span>` : '';
+    return d ? `<span class="v-ic3d" aria-hidden="true"><i class="v-ic-floor"></i><span class="v-ic v-ic-${d[0]}"><i class="v-ic-gloss"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d[1]}</svg></span></span>` : '';
   };
   let io;
   if (!reduce && 'IntersectionObserver' in window) {
@@ -343,5 +343,18 @@
     });
   };
   decorate();
+  // Objeto 3D: inclina na direção do cursor
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    grid.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.solution-card'); if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--tx', (((e.clientX - r.left) / r.width - 0.5) * 36).toFixed(1) + 'deg');
+      card.style.setProperty('--ty', (((e.clientY - r.top) / r.height - 0.5) * -30).toFixed(1) + 'deg');
+    });
+    grid.addEventListener('pointerout', (e) => {
+      const card = e.target.closest('.solution-card');
+      if (card && !card.contains(e.relatedTarget)) { card.style.removeProperty('--tx'); card.style.removeProperty('--ty'); }
+    });
+  }
   new MutationObserver(decorate).observe(grid, { childList: true });
 })();
