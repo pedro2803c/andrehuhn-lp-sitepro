@@ -20,16 +20,12 @@
     requestAnimationFrame(step);
   };
 
-  /* 1. Header: transparente no topo, sólido no scroll, some ao descer e volta ao subir */
+  /* 1. Header: transparente no topo e fixo discreto (sólido) ao rolar */
   const header = $('.v-header');
-  let lastY = scrollY;
   const onHeader = () => {
     const y = scrollY;
     header.classList.toggle('is-solid', y > 40);
-    const menuOpen = $('#mobile-nav')?.style.display === 'flex';
-    header.classList.toggle('is-hidden', !menuOpen && y > 600 && y > lastY + 4);
-    if (y < lastY - 4 || y < 600) header.classList.remove('is-hidden');
-    lastY = y;
+    header.classList.remove('is-hidden');
   };
   if (header) { addEventListener('scroll', onHeader, { passive: true }); onHeader(); }
 
@@ -356,15 +352,16 @@
     const words = $$('.px-rot-w');
     if (!words.length || reduce) return;
     words[0].classList.remove('on');
-    // Palavras giratórias, cada uma com uma animação diferente
+    // Palavras giratórias com sobreposição curta na transição (sem linha vazia)
     for (let i = 0; words.length; i = (i + 1) % words.length) {
       const w = words[i], fx = 'fx-' + w.dataset.fx;
+      w.classList.remove('out');
       w.classList.add('on', fx);
-      if (w.dataset.fx === 'type') { w.textContent = ''; w.classList.add('typing'); await type(w, 90); w.classList.remove('typing'); }
+      if (w.dataset.fx === 'type') { w.textContent = ''; w.classList.add('typing'); await type(w, 75); w.classList.remove('typing'); }
       await wait(2300);
       w.classList.add('out');
-      await wait(520);
-      w.classList.remove('on', 'out', fx);
+      setTimeout(() => w.classList.remove('on', 'out', fx), 460);
+      await wait(120);
     }
   };
   (async () => { await intro(); await headline(); })();
