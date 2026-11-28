@@ -497,7 +497,7 @@
       <button type="button" class="sp-clear">Limpar</button>
       <a class="v-btn v-btn-primary sp-send" target="_blank" rel="noopener">Receber proposta →</a>
     </div>`;
-  new IntersectionObserver(([e]) => bar.classList.toggle('vis', e.isIntersecting), { rootMargin: '-15% 0px -15% 0px' }).observe(grid.closest('section'));
+  new IntersectionObserver(([e]) => bar.classList.toggle('vis', e.isIntersecting), { rootMargin: '-35% 0px -10% 0px' }).observe(grid);
   grid.after(bar);
   const hint = document.createElement('p');
   hint.className = 'sp-hint';
