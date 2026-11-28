@@ -353,23 +353,19 @@
     setTimeout(() => box.remove(), 700);
   };
   const headline = async () => {
-    const h = $('.px-type');
-    if (!h) return;
-    const parts = $$('.px-t', h), you = $('.px-you', h), ptr = $('.px-pointer', h), caret = $('.px-caret', h);
-    if (reduce) { parts.forEach((p) => (p.textContent = p.dataset.t)); you.classList.add('sel'); caret.remove(); return; }
-    await type(parts[0], 30);
-    await type(parts[1], 85);
-    await type(parts[2], 30);
-    await wait(250);
-    ptr.classList.add('in');
-    await wait(1000);
-    ptr.classList.add('click');
-    you.classList.add('sel');
-    await wait(160);
-    ptr.classList.remove('click');
-    await wait(2200);
-    caret.style.display = 'none';
-    ptr.style.opacity = '0';
+    const words = $$('.px-rot-w');
+    if (!words.length || reduce) return;
+    words[0].classList.remove('on');
+    // Palavras giratórias, cada uma com uma animação diferente
+    for (let i = 0; words.length; i = (i + 1) % words.length) {
+      const w = words[i], fx = 'fx-' + w.dataset.fx;
+      w.classList.add('on', fx);
+      if (w.dataset.fx === 'type') { w.textContent = ''; w.classList.add('typing'); await type(w, 90); w.classList.remove('typing'); }
+      await wait(2300);
+      w.classList.add('out');
+      await wait(520);
+      w.classList.remove('on', 'out', fx);
+    }
   };
   (async () => { await intro(); await headline(); })();
 })();

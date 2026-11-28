@@ -830,3 +830,22 @@ html { scroll-padding-top: 84px; }
   #sobre .v-timeline b { font-size: 1.25rem; }
   #sobre .v-timeline span { font-size: .92rem; }
 }
+
+/* Hero: palavras giratórias (Site / Gestão de tráfego pago / CRM) */
+.px-rot { display: flex; align-items: center; gap: .45em; margin: .2em 0 .9em; font-size: clamp(1.35rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.2; color: #fff; }
+.px-rot-plus { color: var(--v-cyan); }
+.px-rot-box { position: relative; display: inline-block; min-height: 1.25em; flex: 1; overflow: hidden; perspective: 600px; }
+.px-rot-w { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; color: var(--v-cyan); }
+.px-rot-w.on { opacity: 1; }
+.px-rot-w.typing::after { content: ""; display: inline-block; width: .06em; height: .85em; margin-left: .05em; vertical-align: -.06em; background: currentColor; animation: px-blink .8s steps(1) infinite; }
+.px-rot-w.fx-slide { animation: px-rot-slide .6s cubic-bezier(.2,.8,.2,1) both; }
+.px-rot-w.fx-blur { animation: px-rot-blur .7s cubic-bezier(.2,.8,.2,1) both; letter-spacing: .08em; }
+.px-rot-w.fx-type.out { animation: px-rot-fade .5s ease both; }
+.px-rot-w.fx-slide.out { animation: px-rot-slide-out .5s ease-in both; }
+.px-rot-w.fx-blur.out { animation: px-rot-flip-out .5s ease-in both; }
+@keyframes px-rot-slide { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes px-rot-slide-out { to { transform: translateY(-110%); opacity: 0; } }
+@keyframes px-rot-blur { from { filter: blur(12px); transform: scale(1.4); opacity: 0; letter-spacing: .5em; } to { filter: none; transform: none; opacity: 1; } }
+@keyframes px-rot-flip-out { to { transform: rotateX(90deg); opacity: 0; } }
+@keyframes px-rot-fade { to { opacity: 0; transform: translateX(.4em); } }
+@media (prefers-reduced-motion: reduce) { .px-rot-w { animation: none !important; } }
