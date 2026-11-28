@@ -891,3 +891,18 @@ button.wa-float { border: 0; padding: 0; cursor: pointer; }
 .wa-choice-btn.is-primary strong { color: #fff; }
 .wa-choice-btn.is-primary span { color: #B8C7DE; }
 .wa-choice-btn.is-primary:hover { background: #0B2550; }
+
+/* ===== Hero: diagramação equilibrada (2 linhas + pill rotativa) ===== */
+.hx-badge { margin-bottom: 22px; }
+.v-hero .v-h1 { font-size: clamp(2.1rem, 2.85vw, 2.78rem); line-height: 1.1; letter-spacing: -.035em; min-height: 0; }
+.hx-hl { background: linear-gradient(95deg, #8BE2FF 0%, #33C5FF 55%, #169DFF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.px-rot { display: inline-flex; align-items: center; gap: 10px; margin: 20px 0 22px; padding: 8px 16px 8px 10px; min-width: min(320px, 100%); border-radius: 10px; background: rgba(51, 197, 255, .07); border: 1px solid rgba(51, 197, 255, .24); font-size: clamp(.98rem, 1.25vw, 1.12rem); font-weight: 700; line-height: 1.25; color: #fff; }
+.px-rot-plus { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: rgba(51, 197, 255, .16); color: var(--v-cyan); font-size: 1rem; line-height: 1; flex: none; }
+.px-rot-box { min-height: 1.3em; }
+.v-hero .v-lead { margin: 0 0 28px; max-width: 46ch; }
+.v-trust.hx-proof { margin-top: 30px; padding-top: 20px; }
+@media (max-width: 760px) {
+  .hx-br { display: none; }
+  .v-hero .v-h1 { font-size: clamp(2.15rem, 9.5vw, 2.8rem); line-height: 1.08; }
+  .px-rot { display: flex; width: 100%; min-width: 0; margin: 16px 0 18px; }
+}
