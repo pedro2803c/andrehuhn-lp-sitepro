@@ -976,3 +976,5 @@ button.wa-float { border: 0; padding: 0; cursor: pointer; }
 .hx-pill.is-on i { background: var(--v-cyan); color: #05132B; }
 .hx-pill span { display: inline-block; transition: opacity .18s, transform .18s; }
 .hx-pill span.hx-swap { opacity: 0; transform: translateY(-4px); }
+
+.v-hero-grid > .v-hero-copy { align-self: start; }
