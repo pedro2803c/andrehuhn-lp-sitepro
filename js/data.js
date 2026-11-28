@@ -237,7 +237,7 @@ window.SITEPRO_DATA = {
       {
           "id": "02",
           "name": "William Ricci",
-          "url": "https://williamricci.com.br/",
+          "url": "",
           "cat": "profissional",
           "catLabel": "Locação de App Temporada"
       },
@@ -293,7 +293,7 @@ window.SITEPRO_DATA = {
       {
           "id": "10",
           "name": "IBC Instituto Beleza e Curso",
-          "url": "https://ibc.andrehuhn.com.br/",
+          "url": "",
           "cat": "saude",
           "catLabel": "Beleza e Estética"
       },
@@ -314,7 +314,7 @@ window.SITEPRO_DATA = {
       {
           "id": "16",
           "name": "Tatiana Moraes",
-          "url": "https://tatianamoraes.com.br/",
+          "url": "",
           "cat": "profissional",
           "catLabel": "Consultoria e Coaching"
       },
@@ -342,7 +342,7 @@ window.SITEPRO_DATA = {
       {
           "id": "20",
           "name": "NeoBase Lab",
-          "url": "https://neobaselab.com.br/",
+          "url": "",
           "cat": "saude",
           "catLabel": "Análises Clínicas e Exames"
       },
@@ -391,14 +391,14 @@ window.SITEPRO_DATA = {
       {
           "id": "27",
           "name": "Duart",
-          "url": "https://duartsartista.com.br/",
+          "url": "",
           "cat": "outros",
           "catLabel": "Artes Visuais e Exposições"
       },
       {
           "id": "28",
           "name": "Duart",
-          "url": "https://duartsgallery.com.br/",
+          "url": "",
           "cat": "outros",
           "catLabel": "Galeria de Arte e Molduras"
       },

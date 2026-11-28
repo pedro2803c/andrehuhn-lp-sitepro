@@ -1,0 +1,43 @@
+# André Huhn — Soluções Digitais
+
+> Consultoria estratégica de crescimento digital para pequenas e médias empresas (PMEs), profissionais liberais, prestadores de serviços e negócios locais em todo o Brasil. Atuação desde 2016, com sede na Av. Paulista, São Paulo/SP.
+
+## Sobre a Empresa
+- **Nome:** André Huhn — Soluções Digitais
+- **Responsável:** André Huhn (Consultor Estratégico de Crescimento Digital)
+- **Fundação:** 2016
+- **Atuação:** Todo o Brasil (presencial e remoto; sede em São Paulo/SP)
+- **Endereço:** Av. Paulista, 1636 — Sala 1105, Conjunto 5 — Bela Vista — São Paulo/SP — CEP 01310-200
+- **Horário de atendimento:** Segunda a sexta-feira, das 10h às 19h (BRT)
+- **WhatsApp Comercial (Novos Clientes):** +55 (11) 93041-1722
+- **WhatsApp Suporte (Clientes Ativos):** +55 (11) 91405-9536
+- **E-mail:** sac@andrehuhn.com.br
+
+## Páginas Principais
+- [Página Inicial](https://andrehuhn-lp-sitepro.vercel.app/): Visão geral da consultoria, metodologia em 4 etapas, 18 soluções, portfólio, depoimentos, FAQ e contato.
+- [Diagnóstico Empresarial Inteligente](https://andrehuhn-lp-sitepro.vercel.app/diagnostico.html): Autoavaliação gratuita em 7 etapas que calcula a maturidade digital da empresa (pontuação de 0 a 40).
+
+## Metodologia em 4 Etapas
+1. **Diagnóstico e Descoberta:** Mapeamento da presença digital, canais de aquisição e gargalos comerciais.
+2. **Planejamento Estratégico:** Definição de prioridades, canais e metas com base no potencial de retorno.
+3. **Implementação:** Execução integrada de site, tráfego pago, SEO, CRM e automações respeitando o momento do negócio.
+4. **Monitoramento e Evolução:** Acompanhamento de indicadores e otimização contínua.
+
+## Serviços Oferecidos
+- **Presença Digital:** Sites Institucionais, Landing Pages, Loja Virtual (E-commerce).
+- **Crescimento Digital:** Google Ads, Meta Ads (Instagram e Facebook), Gestão de Redes Sociais.
+- **SEO e Google:** SEO Estratégico, Google Meu Negócio (SEO Local).
+- **Automação e Inteligência Comercial:** Automação e IA, CRM Comercial, Business Intelligence (BI).
+- **Soluções Completas:** Sistemas Empresariais, Copywriting, Branding, Produção de Vídeos, Impressão Digital, Proteção e Registro de Marca.
+
+## Público Atendido
+- Pequenas e Médias Empresas (foco em escala e eficiência)
+- Profissionais Liberais (médicos, advogados, contadores, engenheiros)
+- Prestadores de Serviços (geração previsível de leads)
+- Negócios Locais (visibilidade regional no Google Maps)
+
+## Documentação Legal e Privacidade
+- [Política de Privacidade](https://andrehuhn-lp-sitepro.vercel.app/politica-de-privacidade/)
+- [Termos de Uso](https://andrehuhn-lp-sitepro.vercel.app/termos-de-uso/)
+- [Política de Cookies](https://andrehuhn-lp-sitepro.vercel.app/politica-de-cookies/)
+- [Lei Geral de Proteção de Dados (LGPD)](https://andrehuhn-lp-sitepro.vercel.app/lgpd/)

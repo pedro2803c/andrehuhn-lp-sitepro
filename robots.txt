@@ -1,6 +1,16 @@
 User-agent: *
 Allow: /
+Disallow: /obrigado.html
 Disallow: /enviar-diagnostico.php
 Disallow: /enviar-solucao.php
 
-Sitemap: https://andrehuhn.com.br/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://andrehuhn-lp-sitepro.vercel.app/sitemap.xml

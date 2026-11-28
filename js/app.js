@@ -123,22 +123,34 @@
     `).join('');
   }
 
-  /* ─── 4. Acordeão do FAQ ─── */
+  /* ─── 4. Acordeão do FAQ (com aria-expanded) ─── */
   document.querySelectorAll('.faq-q').forEach((btn) => {
+    const item = btn.closest('.faq-item');
+    btn.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
     btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach((el) => el.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+      document.querySelectorAll('.faq-item.open').forEach((el) => {
+        el.classList.remove('open');
+        const q = el.querySelector('.faq-q');
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 
-  /* ─── 5. Controle Genérico de Modais ─── */
+  /* ─── 5. Controle Genérico de Modais (com foco acessível) ─── */
+  let lastFocusedEl = null;
   function openModal(id) {
     const el = document.getElementById(id);
     if (!el) return;
+    lastFocusedEl = document.activeElement;
     el.classList.add('open');
     document.body.style.overflow = 'hidden';
+    const focusTarget = el.querySelector('input:not([type="hidden"]), select, textarea, .modal-close');
+    if (focusTarget) setTimeout(() => focusTarget.focus(), 40);
   }
 
   function closeModal(el) {
@@ -146,6 +158,9 @@
     el.classList.remove('open');
     if (!document.querySelector('.modal-backdrop.open')) {
       document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
     }
   }
 
@@ -184,44 +199,123 @@
     openModal('modal-solucao');
   }
 
-  /* ─── 7. Formulários ─── */
-  function bindForm(formId, feedbackId, msgBuilder) {
+  /* ─── 7. Formulários (máscara BR, validação, anti-duplicação e handoff WhatsApp) ─── */
+  function maskPhoneBR(val) {
+    const d = String(val || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d;
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  }
+
+  document.querySelectorAll('input[name="whatsapp"]').forEach((inp) => {
+    inp.setAttribute('inputmode', 'tel');
+    inp.setAttribute('autocomplete', 'tel');
+    inp.addEventListener('input', () => {
+      inp.value = maskPhoneBR(inp.value);
+      inp.setCustomValidity('');
+    });
+  });
+
+  function bindForm(formId, feedbackId, waNumber, waTextBuilder, msgBuilder) {
     const form = document.getElementById(formId);
     const fb = document.getElementById(feedbackId);
     if (!form || !fb) return;
+
+    // Honeypot anti-spam oculto
+    const hp = document.createElement('input');
+    hp.type = 'text';
+    hp.name = '_hp_website';
+    hp.tabIndex = -1;
+    hp.autocomplete = 'off';
+    hp.setAttribute('aria-hidden', 'true');
+    hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0;';
+    form.appendChild(hp);
+
+    let submitting = false;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (submitting) return;
+      if (hp.value) return; // bloqueio anti-spam
+
+      const whatsInput = form.querySelector('input[name="whatsapp"]');
+      if (whatsInput) {
+        const digits = whatsInput.value.replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 11) {
+          whatsInput.setCustomValidity('Informe um WhatsApp válido com DDD (10 ou 11 dígitos).');
+          whatsInput.reportValidity();
+          return;
+        }
+        whatsInput.setCustomValidity('');
+      }
+
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
+
+      submitting = true;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Abrindo WhatsApp...';
+      }
+
       const fd = new FormData(form);
-      fb.textContent = msgBuilder(fd);
+      const waText = encodeURIComponent(waTextBuilder(fd));
+      const waUrl = `https://wa.me/${waNumber}?text=${waText}`;
+
+      fb.innerHTML = `${msgBuilder(fd)} <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:800; margin-left:6px;">Abrir WhatsApp agora ↗</a>`;
       fb.classList.add('show');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       form.reset();
+
+      setTimeout(() => {
+        submitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }, 2000);
     });
   }
 
-  bindForm('form-solucao', 'sol-form-feedback', (fd) =>
-    `Solicitação enviada para ${fd.get('nome')} (${fd.get('solucao')}). Nossa equipe comercial entrará em contato pelo WhatsApp informado.`
+  bindForm(
+    'form-solucao',
+    'sol-form-feedback',
+    '5511930411722',
+    (fd) => `Olá! Vim pelo site e tenho interesse em ${fd.get('solucao')}.\nNome: ${fd.get('nome')}\nCargo: ${fd.get('cargo')}\nEmpresa: ${fd.get('empresa')}\nWhatsApp: ${fd.get('whatsapp')}\nE-mail: ${fd.get('email')}\nPrazo: ${fd.get('prazo')}`,
+    (fd) => `Solicitação preparada para ${fd.get('nome')} (${fd.get('solucao')}).`
   );
-  bindForm('form-novos-clientes', 'novos-form-feedback', (fd) =>
-    `Obrigado, ${fd.get('nome')}! Recebemos suas informações para atendimento consultivo pelo WhatsApp Comercial (11) 93041-1722.`
+  bindForm(
+    'form-novos-clientes',
+    'novos-form-feedback',
+    '5511930411722',
+    (fd) => `Olá! Vim pelo site e gostaria de atendimento consultivo.\nNome: ${fd.get('nome')}\nEmpresa: ${fd.get('empresa')}\nSolução: ${fd.get('solucao')}\nWhatsApp: ${fd.get('whatsapp')}\nE-mail: ${fd.get('email')}${fd.get('descricao') ? `\nDetalhes: ${fd.get('descricao')}` : ''}`,
+    (fd) => `Obrigado, ${fd.get('nome')}! Sua mensagem comercial está pronta.`
   );
-  bindForm('form-clientes-ativos', 'ativos-form-feedback', (fd) =>
-    `Solicitação de suporte registrada para ${fd.get('nome')}. Encaminhada ao canal exclusivo de Clientes Ativos (11) 91405-9536.`
+  bindForm(
+    'form-clientes-ativos',
+    'ativos-form-feedback',
+    '5511914059536',
+    (fd) => `Olá! Sou cliente ativo e preciso de suporte.\nNome: ${fd.get('nome')}\nWhatsApp: ${fd.get('whatsapp')}\nAssunto: ${fd.get('assunto')}\nSolução: ${fd.get('solucao')}\nDescrição: ${fd.get('descricao')}`,
+    (fd) => `Chamado de suporte preparado para ${fd.get('nome')}.`
   );
 
   /* ─── 8. Menu Mobile & Cookies ─── */
   const menuBtn = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   if (menuBtn && mobileNav) {
+    const setMenuOpen = (isOpen) => {
+      mobileNav.style.display = isOpen ? 'flex' : 'none';
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    };
     menuBtn.addEventListener('click', () => {
-      const open = mobileNav.style.display === 'flex';
-      mobileNav.style.display = open ? 'none' : 'flex';
+      setMenuOpen(mobileNav.style.display !== 'flex');
     });
     mobileNav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => { mobileNav.style.display = 'none'; });
+      a.addEventListener('click', () => setMenuOpen(false));
     });
   }
 

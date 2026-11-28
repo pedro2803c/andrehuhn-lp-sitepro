@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>André Huhn — Soluções Digitais para Empresas que Querem Crescer</title>
   <meta name="description" content="Mais de 1.000 projetos entregues em 9+ anos. Criação de sites, SEO, Google Ads, automação, CRM e consultoria digital para PMEs. Diagnóstico empresarial gratuito.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://andrehuhn-lp-sitepro.vercel.app/">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="André Huhn — Soluções Digitais para Empresas que Querem Crescer">
   <meta property="og:description" content="Consultoria digital estratégica. Mais de 1.000 projetos entregues. Sites, SEO, Google Ads, automação e inteligência comercial.">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="André Huhn — Soluções Digitais para Empresas que Querem Crescer">
+  <meta name="twitter:description" content="Consultoria digital estratégica para PMEs. Sites, SEO, Google Ads, automação, CRM e Diagnóstico Empresarial gratuito.">
   <meta name="twitter:image" content="https://andrehuhn-lp-sitepro.vercel.app/assets/og-image.jpg">
   <meta property="og:url" content="https://andrehuhn-lp-sitepro.vercel.app/">
   <meta property="og:site_name" content="André Huhn">
@@ -34,25 +38,176 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "André Huhn — Soluções Digitais",
-    "url": "https://andrehuhn.com.br/",
-    "telephone": "+55-11-93041-1722",
-    "email": "sac@andrehuhn.com.br",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Av. Paulista, 1636 - Sala 1105 - Conjunto 5",
-      "addressLocality": "São Paulo",
-      "addressRegion": "SP",
-      "postalCode": "01310-200",
-      "addressCountry": "BR"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-      "opens": "10:00",
-      "closes": "19:00"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://andrehuhn-lp-sitepro.vercel.app/#organization",
+        "name": "André Huhn — Soluções Digitais",
+        "alternateName": "André Huhn",
+        "url": "https://andrehuhn-lp-sitepro.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://andrehuhn-lp-sitepro.vercel.app/assets/icon-512.png"
+        },
+        "foundingDate": "2016",
+        "founder": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#founder" },
+        "sameAs": [
+          "https://www.instagram.com/andrecostahuhn/",
+          "https://www.linkedin.com/in/andré-huhn-633882213/",
+          "https://www.facebook.com/profile.php?id=61564517954893"
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+55-11-93041-1722",
+            "contactType": "sales",
+            "email": "sac@andrehuhn.com.br",
+            "areaServed": "BR",
+            "availableLanguage": ["Portuguese"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+55-11-91405-9536",
+            "contactType": "customer support",
+            "areaServed": "BR",
+            "availableLanguage": ["Portuguese"]
+          }
+        ]
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://andrehuhn-lp-sitepro.vercel.app/#localbusiness",
+        "name": "André Huhn — Soluções Digitais",
+        "url": "https://andrehuhn-lp-sitepro.vercel.app/",
+        "image": "https://andrehuhn-lp-sitepro.vercel.app/assets/og-image.jpg",
+        "telephone": "+55-11-93041-1722",
+        "email": "sac@andrehuhn.com.br",
+        "parentOrganization": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#organization" },
+        "areaServed": { "@type": "Country", "name": "Brasil" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Paulista, 1636 - Sala 1105 - Conjunto 5",
+          "addressLocality": "São Paulo",
+          "addressRegion": "SP",
+          "postalCode": "01310-200",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.5404,
+          "longitude": -46.6569
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Soluções Digitais",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sites Institucionais" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing Pages" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Loja Virtual (E-commerce)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO Estratégico" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Google Meu Negócio" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Google Ads" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Meta Ads" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestão de Redes Sociais" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação e IA" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM Comercial" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Intelligence" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas Empresariais" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Copywriting" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Produção de Vídeos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Impressão Digital" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Proteção e Registro de Marca" } }
+          ]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://andrehuhn-lp-sitepro.vercel.app/#founder",
+        "name": "André Huhn",
+        "jobTitle": "Consultor Estratégico de Crescimento Digital",
+        "image": "https://andrehuhn-lp-sitepro.vercel.app/assets/andre-huhn.jpg",
+        "worksFor": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#organization" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://andrehuhn-lp-sitepro.vercel.app/#website",
+        "url": "https://andrehuhn-lp-sitepro.vercel.app/",
+        "name": "André Huhn — Soluções Digitais",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://andrehuhn-lp-sitepro.vercel.app/#webpage",
+        "url": "https://andrehuhn-lp-sitepro.vercel.app/",
+        "name": "André Huhn — Soluções Digitais para Empresas que Querem Crescer",
+        "isPartOf": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#website" },
+        "about": { "@id": "https://andrehuhn-lp-sitepro.vercel.app/#organization" },
+        "dateModified": "2026-11-27",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://andrehuhn-lp-sitepro.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quanto custa criar um site institucional profissional?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O investimento varia conforme a complexidade do projeto, número de páginas e funcionalidades desejadas. Oferecemos um Diagnóstico Empresarial Inteligente gratuito para entender suas necessidades e apresentar a melhor solução com o investimento adequado para seu negócio. Nossos projetos são personalizados — não trabalhamos com templates genéricos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto tempo leva para desenvolver um site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O prazo médio é de 15 a 30 dias úteis, dependendo da complexidade. Sites mais simples podem ficar prontos em 10 dias, enquanto projetos mais robustos como lojas virtuais ou sistemas personalizados podem levar até 45 dias. Cada projeto segue um cronograma acordado com o cliente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O site é responsivo e funciona em celulares?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim, absolutamente. Todos os nossos projetos são desenvolvidos com a metodologia mobile-first, garantindo experiência impecável em smartphones, tablets e desktops. Mais de 70% do tráfego web no Brasil vem de dispositivos móveis."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês cuidam da hospedagem e manutenção?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Oferecemos pacotes completos que incluem hospedagem de alta performance, certificado SSL gratuito, e-mails profissionais, backups automáticos e suporte técnico para que você foque no seu negócio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso atualizar o conteúdo do site depois?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Dependendo da plataforma utilizada, você terá acesso a um painel administrativo intuitivo para fazer alterações de texto, imagens e conteúdo. Além disso, nossa equipe está sempre disponível para suporte e atualizações mais complexas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que é SEO e por que minha empresa precisa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SEO (Search Engine Optimization) é o conjunto de estratégias para posicionar seu site nas primeiras posições do Google. Mais de 90% das experiências online começam em buscadores — sem SEO, seus clientes encontram seus concorrentes primeiro."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -138,10 +293,10 @@
             <div class="px-gauge-val"><strong id="px-score">0</strong><span>/100</span></div>
           </div>
           <div class="px-sliders">
-            <label>Presença digital <output>40</output><input type="range" min="0" max="100" value="40" data-w="0.25"></label>
-            <label>Geração de leads <output>30</output><input type="range" min="0" max="100" value="30" data-w="0.3"></label>
-            <label>Conversão comercial <output>45</output><input type="range" min="0" max="100" value="45" data-w="0.25"></label>
-            <label>Automação e dados <output>20</output><input type="range" min="0" max="100" value="20" data-w="0.2"></label>
+            <label>Presença digital <output>40</output><input type="range" min="0" max="100" value="40" data-w="0.25" aria-label="Nota de presença digital"></label>
+            <label>Geração de leads <output>30</output><input type="range" min="0" max="100" value="30" data-w="0.3" aria-label="Nota de geração de leads"></label>
+            <label>Conversão comercial <output>45</output><input type="range" min="0" max="100" value="45" data-w="0.25" aria-label="Nota de conversão comercial"></label>
+            <label>Automação e dados <output>20</output><input type="range" min="0" max="100" value="20" data-w="0.2" aria-label="Nota de automação e dados"></label>
           </div>
           <div class="px-sim-foot">
             <div><span>Espaço para crescer</span><strong id="px-pot">+0%</strong></div>
@@ -408,7 +563,7 @@
     <section class="v-sec v-dark" id="sobre">
       <div class="v-wrap v-about">
         <figure class="v-portrait ab-portrait">
-          <div class="ab-photo"><img src="assets/andre-huhn.jpg" alt="André Huhn, consultor estratégico de crescimento" loading="lazy"></div>
+          <div class="ab-photo"><picture><source srcset="assets/andre-huhn.webp" type="image/webp"><img src="assets/andre-huhn.jpg" width="900" height="985" loading="lazy" alt="André Huhn, consultor estratégico de crescimento" loading="lazy"></picture></div>
           <figcaption><strong>André Huhn</strong><span>Fundador · consultor estratégico</span></figcaption>
           <div class="ab-badge ab-b1" aria-hidden="true"><b>9+</b><span>anos de<br>mercado</span></div>
           <div class="ab-badge ab-b2" aria-hidden="true"><b>1.000+</b><span>projetos<br>entregues</span></div>
@@ -503,7 +658,7 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a href="#hero" class="brand-logo" style="margin-bottom:14px;">
-            <img src="assets/logo_preto.svg" alt="Logo" style="height:34px; filter:brightness(0) invert(1);">
+            <img src="assets/logo_preto.svg" alt="" width="34" height="34" style="height:34px; width:34px; filter:brightness(0) invert(1);">
             <span class="brand-wordmark">ANDRÉ HUHN</span>
           </a>
           <p style="color:var(--mut-inv); font-size:0.88rem; margin:0;">

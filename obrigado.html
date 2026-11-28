@@ -3,19 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diagnóstico Concluído</title>
+  <title>Diagnóstico Concluído — André Huhn</title>
+  <meta name="description" content="Resultado do Diagnóstico Empresarial Inteligente com sua pontuação de maturidade digital e próximos passos.">
+  <link rel="canonical" href="https://andrehuhn-lp-sitepro.vercel.app/obrigado.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diagnóstico Concluído — André Huhn">
+  <meta property="og:description" content="Resultado do Diagnóstico Empresarial Inteligente com sua pontuação de maturidade digital e próximos passos.">
+  <meta property="og:url" content="https://andrehuhn-lp-sitepro.vercel.app/obrigado.html">
+  <meta property="og:image" content="https://andrehuhn-lp-sitepro.vercel.app/assets/og-image.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="André Huhn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diagnóstico Concluído — André Huhn">
+  <meta name="twitter:description" content="Resultado do Diagnóstico Empresarial Inteligente com sua pontuação de maturidade digital e próximos passos.">
+  <meta name="twitter:image" content="https://andrehuhn-lp-sitepro.vercel.app/assets/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://andrehuhn-lp-sitepro.vercel.app/obrigado.html#webpage",
+      "url": "https://andrehuhn-lp-sitepro.vercel.app/obrigado.html",
+      "name": "Diagnóstico Concluído — André Huhn",
+      "description": "Resultado do Diagnóstico Empresarial Inteligente com sua pontuação de maturidade digital e próximos passos.",
+      "inLanguage": "pt-BR",
+      "dateModified": "2026-11-27"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://andrehuhn-lp-sitepro.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagnóstico Concluído",
+          "item": "https://andrehuhn-lp-sitepro.vercel.app/obrigado.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-logo" aria-label="Voltar ao site">
-        <img src="assets/logo_preto.svg" alt="Logo">
+        <img src="assets/logo_preto.svg" alt="" width="28" height="28">
         <span class="brand-wordmark">ANDRÉ HUHN</span>
       </a>
       <a href="index.html" class="btn btn-outline btn-sm">← Voltar ao site</a>
@@ -46,7 +95,7 @@
       </div>
 
       <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-        <a href="https://wa.me/5511930411722" target="_blank" rel="noopener noreferrer" class="btn btn-lime">Falar Agora pelo WhatsApp →</a>
+        <a id="wa-result-btn" href="https://wa.me/5511930411722" target="_blank" rel="noopener noreferrer" class="btn btn-lime">Falar Agora pelo WhatsApp →</a>
         <a href="index.html#servicos" class="btn btn-outline">Nossas Soluções</a>
         <a href="index.html#portfolio" class="btn btn-outline">Portfólio de Projetos</a>
       </div>
@@ -74,6 +123,8 @@
       document.getElementById('res-score').textContent = `${s}/40`;
       document.getElementById('res-level').textContent = level;
       document.getElementById('res-text').textContent = text;
+      const waBtn = document.getElementById('wa-result-btn');
+      if (waBtn) { const msg = encodeURIComponent(`Olá! Acabei de concluir o Diagnóstico Empresarial Inteligente.\nEmpresa: ${data.empresa}\nPontuação: ${s}/40 (${level})`); waBtn.href = `https://wa.me/5511930411722?text=${msg}`; }
     })();
   </script>
 </body>

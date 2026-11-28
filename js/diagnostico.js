@@ -65,9 +65,39 @@
     }
   });
 
+  // Máscara brasileira de WhatsApp
+  const whatsField = form.querySelector('input[name="whatsapp"]');
+  if (whatsField) {
+    whatsField.setAttribute('inputmode', 'tel');
+    whatsField.addEventListener('input', () => {
+      const d = whatsField.value.replace(/\D/g, '').slice(0, 11);
+      if (d.length <= 2) whatsField.value = d;
+      else if (d.length <= 6) whatsField.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      else if (d.length <= 10) whatsField.value = `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      else whatsField.value = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+      whatsField.setCustomValidity('');
+    });
+  }
+
+  let submitted = false;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (submitted) return;
+    if (whatsField) {
+      const digits = whatsField.value.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 11) {
+        whatsField.setCustomValidity('Informe um WhatsApp válido com DDD (10 ou 11 dígitos).');
+        whatsField.reportValidity();
+        return;
+      }
+      whatsField.setCustomValidity('');
+    }
     if (!validateCurrent()) return;
+    submitted = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Calculando resultado...';
+    }
 
     const fd = new FormData(form);
     let score = 0;
