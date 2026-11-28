@@ -878,3 +878,16 @@ html { scroll-padding-top: 84px; }
   .v-final-grid { grid-template-columns: 1fr; }
   .v-final-card { padding: 22px 18px; }
 }
+
+/* ===== Popup de triagem WhatsApp (Você já é cliente?) ===== */
+button.wa-float { border: 0; padding: 0; cursor: pointer; }
+.wa-choice-box { max-width: 480px; }
+.wa-choice-grid { display: grid; gap: 12px; }
+.wa-choice-btn { width: 100%; text-align: left; padding: 18px 20px; border-radius: 12px; border: 1.5px solid rgba(5, 19, 43, .14); background: #F7F9FC; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.wa-choice-btn strong { display: block; font: 700 1.02rem/1.3 var(--v-display, Manrope, sans-serif); color: #05132B; margin-bottom: 4px; }
+.wa-choice-btn span { display: block; font-size: .88rem; line-height: 1.45; color: #5A6577; }
+.wa-choice-btn:hover { border-color: #0077CC; background: #EEF6FF; transform: translateY(-1px); }
+.wa-choice-btn.is-primary { border-color: #0077CC; background: #05132B; }
+.wa-choice-btn.is-primary strong { color: #fff; }
+.wa-choice-btn.is-primary span { color: #B8C7DE; }
+.wa-choice-btn.is-primary:hover { background: #0B2550; }

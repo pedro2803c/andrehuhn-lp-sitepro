@@ -166,6 +166,14 @@
     trigger.addEventListener('click', () => openModal(trigger.dataset.openModal));
   });
 
+  document.querySelectorAll('[data-switch-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const current = trigger.closest('.modal-backdrop');
+      if (current) current.classList.remove('open');
+      openModal(trigger.dataset.switchModal);
+    });
+  });
+
   document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) closeModal(backdrop);
