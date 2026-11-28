@@ -274,6 +274,86 @@ window.SITEPRO_DATA = {
           "cat": "profissional",
           "catLabel": "Design e Estúdio",
           "desc": "Portfólio de estúdio criativo com apresentação moderna de trabalhos, serviços e identidade visual."
+      },
+      {
+          "id": "07",
+          "name": "Martins & Rocha · Advocacia",
+          "url": "https://lp-advogado-ivory.vercel.app/",
+          "cat": "profissional",
+          "catLabel": "Advocacia",
+          "desc": "Site institucional de escritório de advocacia com posicionamento de autoridade, áreas de atuação e captação qualificada."
+      },
+      {
+          "id": "08",
+          "name": "Contabilidade Mais",
+          "url": "https://lp-contabilidade-mais.vercel.app/",
+          "cat": "profissional",
+          "catLabel": "Contabilidade",
+          "desc": "Landing page consultiva para escritório contábil, estruturada para atrair empresas e gerar pedidos de proposta."
+      },
+      {
+          "id": "09",
+          "name": "Crust Pizza Co.",
+          "url": "https://crust-pizza-lp.vercel.app/",
+          "cat": "servicos",
+          "catLabel": "Pizzaria",
+          "desc": "Vitrine gastronômica de pizzaria artesanal com cardápio visual, atmosfera marcante e chamada direta para pedidos."
+      },
+      {
+          "id": "10",
+          "name": "Dentora",
+          "url": "https://dentora-landing-page-nu.vercel.app/",
+          "cat": "profissional",
+          "catLabel": "Odontologia",
+          "desc": "Página de clínica odontológica com foco em confiança, especialidades, estrutura moderna e agendamento de avaliações."
+      },
+      {
+          "id": "11",
+          "name": "NutriSavvy",
+          "url": "https://lp-nutricionista-one.vercel.app/",
+          "cat": "profissional",
+          "catLabel": "Nutrição",
+          "desc": "Landing page para nutricionista com proposta de acompanhamento personalizado, benefícios claros e agendamento rápido."
+      },
+      {
+          "id": "12",
+          "name": "Sabor & Arte",
+          "url": "https://sabor-e-arte-lp.vercel.app/",
+          "cat": "servicos",
+          "catLabel": "Restaurante",
+          "desc": "Site para restaurante com destaque para pratos, experiência da casa, localização e reservas."
+      },
+      {
+          "id": "13",
+          "name": "Sonder House",
+          "url": "https://sonder-house-five.vercel.app/",
+          "cat": "servicos",
+          "catLabel": "Imobiliário",
+          "desc": "Apresentação de alto padrão para empreendimento e mercado imobiliário, com foco em visita e captação de interessados."
+      },
+      {
+          "id": "14",
+          "name": "Steepl Engenharia",
+          "url": "https://steepl-engenharia-lp.vercel.app/",
+          "cat": "servicos",
+          "catLabel": "Engenharia Industrial",
+          "desc": "Site corporativo para engenharia industrial, destacando capacidade técnica, projetos executados e contato comercial B2B."
+      },
+      {
+          "id": "15",
+          "name": "Sushi Today",
+          "url": "https://sushi-today-landing.vercel.app/",
+          "cat": "servicos",
+          "catLabel": "Restaurante Japonês",
+          "desc": "Landing page de culinária japonesa com foco visual nos combinados, delivery ágil e conversão pelo celular."
+      },
+      {
+          "id": "16",
+          "name": "Vellura · Psicologia e Bem-estar",
+          "url": "https://vellura-landing.vercel.app/",
+          "cat": "profissional",
+          "catLabel": "Saúde e Psicologia",
+          "desc": "Site acolhedor e minimalista para psicologia e bem-estar, desenhado para transmitir segurança e facilitar o primeiro contato."
       }
   ],
 
