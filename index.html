@@ -199,6 +199,58 @@
       </div>
     </section>
 
+    <!-- O SISTEMA: narrativa 3D guiada pela rolagem -->
+    <section class="s3" id="sistema" aria-labelledby="s3-title">
+      <div class="s3-sticky">
+        <div class="v-wrap s3-grid">
+          <div class="s3-copy">
+            <p class="v-index">O sistema</p>
+            <h2 class="s3-title" id="s3-title">Quatro frentes, <em>um só motor de vendas</em></h2>
+            <ol class="s3-steps" id="s3-steps">
+              <li class="s3-step is-on" data-i="0">
+                <span class="s3-n">01</span>
+                <h3>Um bloco único</h3>
+                <p>Site, tráfego, CRM e automação costumam trabalhar isolados. Aqui eles são desenhados como uma peça só.</p>
+              </li>
+              <li class="s3-step" data-i="1">
+                <span class="s3-n">02</span>
+                <h3>Cada camada com uma função</h3>
+                <ul class="s3-layers" aria-label="Camadas do sistema">
+                  <li data-l="3"><i style="--c:#F4F3EF"></i>Site: onde o cliente decide</li>
+                  <li data-l="2"><i style="--c:#33C5FF"></i>Tráfego: quem chega até você</li>
+                  <li data-l="1"><i style="--c:#0077CC"></i>CRM: nenhum lead esquecido</li>
+                  <li data-l="0"><i style="--c:#1B3A6B"></i>Automação: resposta na hora</li>
+                </ul>
+              </li>
+              <li class="s3-step" data-i="2">
+                <span class="s3-n">03</span>
+                <h3>Separamos para diagnosticar</h3>
+                <p>Abrimos o sistema camada por camada e medimos onde a venda trava. Nada de achismo.</p>
+              </li>
+              <li class="s3-step" data-i="3">
+                <span class="s3-n">04</span>
+                <h3>Conectadas, elas aceleram</h3>
+                <p>Os dados de uma camada alimentam a outra: o site abastece o CRM, o CRM orienta o tráfego, a automação fecha o ciclo.</p>
+              </li>
+              <li class="s3-step" data-i="4">
+                <span class="s3-n">05</span>
+                <h3>Resultado: venda previsível</h3>
+                <p>Um sistema montado para a sua operação, que você acompanha por indicadores.</p>
+                <a href="diagnostico.html" class="v-btn v-btn-dark s3-cta">Fazer diagnóstico gratuito →</a>
+              </li>
+            </ol>
+            <div class="s3-progress" aria-hidden="true"><i id="s3-bar"></i></div>
+          </div>
+          <div class="s3-stage" id="s3-stage" aria-hidden="true">
+            <canvas id="s3-canvas"></canvas>
+            <div class="s3-fallback">
+              <span style="--c:#F4F3EF;--i:3"></span><span style="--c:#33C5FF;--i:2"></span><span style="--c:#0077CC;--i:1"></span><span style="--c:#1B3A6B;--i:0"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. NÚMEROS -->
     <section class="v-numbers" id="autoridade" aria-label="Números">
       <div class="v-wrap v-num-grid">
@@ -669,5 +721,9 @@
   <script src="js/premium.js" defer></script>
   <script src="js/motion.js" defer></script>
   <script src="js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="js/scene3d.js"></script>
 </body>
 </html>
