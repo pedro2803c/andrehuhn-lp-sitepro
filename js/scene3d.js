@@ -103,6 +103,63 @@ function init() {
   root.add(ring, ring2);
   disposables.push(rodGeo, rodMat, ringGeo, ringMat);
 
+  // Faíscas: dados subindo e descendo pelas conexões (momento 04)
+  const sparkGeo = new THREE.SphereGeometry(0.06, 10, 10);
+  const sparkMat = new THREE.MeshBasicMaterial({ color: 0xbff0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const sparks = [];
+  rods.forEach((r, k) => {
+    for (let j = 0; j < 2; j++) {
+      const s = new THREE.Mesh(sparkGeo, sparkMat);
+      s.position.x = r.position.x; s.position.z = r.position.z;
+      s.userData = { off: (k * 0.27 + j * 0.5) % 1, dir: (k + j) % 2 ? 1 : -1 };
+      root.add(s);
+      sparks.push(s);
+    }
+  });
+  disposables.push(sparkGeo, sparkMat);
+
+  // Etiquetas ilustradas presas a cada camada (HTML projetado do 3D)
+  const tagDefs = [
+    ['⚡', 'Automação', 'responde o cliente na hora'],
+    ['🗂️', 'CRM', 'nenhum contato esquecido'],
+    ['📣', 'Tráfego pago', 'traz quem procura você'],
+    ['💻', 'Site', 'onde o cliente decide'],
+  ];
+  const tagBox = document.createElement('div');
+  tagBox.className = 's3-tags';
+  const tags = tagDefs.map(([ic, name, txt]) => {
+    const el = document.createElement('div');
+    el.className = 's3-tag';
+    el.innerHTML = `<span class="s3-tag-ic">${ic}</span><span><b>${name}</b><small>${txt}</small></span>`;
+    tagBox.appendChild(el);
+    return el;
+  });
+  const flowTag = document.createElement('div');
+  flowTag.className = 's3-flow';
+  flowTag.textContent = 'dados circulando entre as camadas';
+  tagBox.appendChild(flowTag);
+  stage.appendChild(tagBox);
+  const tmpV = new THREE.Vector3();
+  const placeTags = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w) return;
+    root.updateMatrixWorld();
+    tmpV.set(0, 0, 0).applyMatrix4(root.matrixWorld).project(camera);
+    const cx = (tmpV.x * 0.5 + 0.5) * w;
+    const off = Math.min(w * 0.2, 150) * S.scale + (mobile ? 30 : 60);
+    const left = Math.min(cx + off, w - (mobile ? 150 : 210));
+    slabs.forEach((s, i) => {
+      tmpV.set(0, 0, 0).applyMatrix4(s.g.matrixWorld).project(camera);
+      const lift = Math.max(0, 1 - Math.abs(S.hl - i));
+      const op = Math.min(1, lift * 1.2 + S.explode * 1.6);
+      const el = tags[i];
+      el.style.transform = `translate(${left.toFixed(1)}px, ${((-tmpV.y * 0.5 + 0.5) * h).toFixed(1)}px) translateY(-50%)`;
+      el.style.opacity = op.toFixed(2);
+      el.classList.toggle('hot', lift > 0.5);
+    });
+    flowTag.style.opacity = (S.rods * S.glow).toFixed(2);
+  };
+
   // Sombra de contato suave (textura radial, sem shadow map)
   const sc = document.createElement('canvas');
   sc.width = sc.height = 128;
@@ -153,6 +210,14 @@ function init() {
     const fitZ = Math.max(halfV / tanV, halfH / tanH) + 1.2;
     camera.position.set(mobile ? 0 : 0.4, 1.2, Math.max(S.camZ, fitZ));
     camera.lookAt(mobile ? 0 : 0.4, 0, 0);
+    sparkMat.opacity = S.rods * S.glow;
+    sparks.forEach((s) => {
+      const u = (((t * 0.45 * s.userData.dir + s.userData.off) % 1) + 1) % 1;
+      s.position.y = (u - 0.5) * span * S.rods;
+      s.visible = S.rods * S.glow > 0.02;
+    });
+    camera.updateMatrixWorld();
+    placeTags();
   };
 
   /* ---------- Tamanho ---------- */
