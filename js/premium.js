@@ -717,3 +717,56 @@
   pop.querySelector('.sol-pop-x').addEventListener('click', close);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
 })();
+
+/* Para quem: visual tecnológico (ícones, radar animado) */
+(function () {
+  const au = document.getElementById('au');
+  if (!au) return;
+  document.getElementById('quem-atendemos').classList.add('au-tech');
+  const IC = [
+    'M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z',
+    'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z',
+    'M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z',
+    'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'
+  ];
+  au.querySelectorAll('.au-tab').forEach((t, i) => {
+    const s = document.createElement('span');
+    s.className = 'au-ic'; s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + IC[i] + '"/></svg>';
+    t.appendChild(s);
+  });
+  const side = au.querySelector('.au-side');
+  const R = 74, cx = 110, cy = 110, ang = [-90, 0, 90, 180].map((a) => a * Math.PI / 180);
+  const pt = (v, k) => [cx + Math.cos(ang[k]) * R * v, cy + Math.sin(ang[k]) * R * v];
+  const poly = (v) => ang.map((_, k) => pt(v, k).map((n) => n.toFixed(1)).join(',')).join(' ');
+  const names = ['Visibilidade', 'Leads', 'Autoridade', 'Automação'];
+  const pos = [[110, 16, 'middle'], [218, 96, 'end'], [110, 214, 'middle'], [2, 96, 'start']];
+  const radar = document.createElement('div');
+  radar.className = 'au-radar';
+  radar.innerHTML = '<svg viewBox="0 0 220 224" aria-hidden="true"><defs><radialGradient id="auG"><stop offset="0" stop-color="#33c5ff" stop-opacity=".55"/><stop offset="1" stop-color="#1a73e8" stop-opacity=".15"/></radialGradient></defs>' +
+    [1, .75, .5, .25].map((v) => '<polygon class="au-grid" points="' + poly(v) + '"/>').join('') +
+    ang.map((_, k) => { const [x, y] = pt(1, k); return '<line class="au-axis" x1="110" y1="110" x2="' + x + '" y2="' + y + '"/>'; }).join('') +
+    '<circle class="au-scan" cx="110" cy="110" r="74"/>' +
+    '<polygon class="au-shape" fill="url(#auG)" points="' + poly(0) + '"/>' +
+    ang.map(() => '<circle class="au-dot" r="4" cx="110" cy="110"/>').join('') +
+    names.map((n, k) => '<text class="au-lbl" x="' + pos[k][0] + '" y="' + pos[k][1] + '" text-anchor="' + pos[k][2] + '">' + n + '</text>').join('') +
+    '</svg>';
+  side.insertBefore(radar, side.firstChild);
+  const shape = radar.querySelector('.au-shape'), dots = radar.querySelectorAll('.au-dot');
+  let curV = [0, 0, 0, 0], raf;
+  function draw() {
+    const tgt = [...au.querySelectorAll('.au-stat b')].map((b) => (+b.textContent || 0) / 100);
+    const from = curV.slice(), t0 = performance.now();
+    cancelAnimationFrame(raf);
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3);
+      curV = from.map((f, k) => f + (tgt[k] - f) * e);
+      shape.setAttribute('points', ang.map((_, k) => pt(curV[k], k).join(',')).join(' '));
+      dots.forEach((d, k) => { const [x, y] = pt(curV[k], k); d.setAttribute('cx', x); d.setAttribute('cy', y); });
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  new MutationObserver(draw).observe(au.querySelector('#au-gets'), { childList: true });
+  draw();
+})();
