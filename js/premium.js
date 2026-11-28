@@ -652,7 +652,7 @@
 (function () {
   const grid = document.getElementById('solutions-grid');
   if (!grid) return;
-  const STEP = 6;
+  const STEP = 8;
   let shown = STEP;
   const bar = document.createElement('div');
   bar.className = 'sol-more';
@@ -679,4 +679,41 @@
   });
   new MutationObserver((m) => { if (m.some((r) => r.addedNodes.length && [...r.addedNodes].some((x) => x.classList && x.classList.contains('solution-card')))) { shown = STEP; apply(); } }).observe(grid, { childList: true });
   apply();
+})();
+
+/* Soluções: mini-tiles que abrem em pop-up */
+(function () {
+  const grid = document.getElementById('solutions-grid');
+  if (!grid) return;
+  grid.classList.add('sol-tiles');
+  const pop = document.createElement('div');
+  pop.className = 'sol-pop-wrap';
+  pop.hidden = true;
+  pop.innerHTML = '<div class="sol-pop-bg"></div><div class="sol-pop-box" role="dialog" aria-modal="true"><button type="button" class="sol-pop-x" aria-label="Fechar">×</button><div class="sol-pop-body"></div></div>';
+  document.body.appendChild(pop);
+  const body = pop.querySelector('.sol-pop-body');
+  let src = null;
+  function close() { pop.classList.remove('open'); setTimeout(() => { pop.hidden = true; body.innerHTML = ''; }, 250); if (src) src.focus(); }
+  function open(card) {
+    src = card;
+    const cl = card.cloneNode(true);
+    cl.classList.remove('sol-hid', 'sol-pop', 'v-enter');
+    cl.classList.add('in-pop');
+    body.innerHTML = '';
+    body.appendChild(cl);
+    const ob = [...card.querySelectorAll('button')], cb = [...cl.querySelectorAll('button')];
+    cb.forEach((b, i) => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (ob[i]) ob[i].click(); if (b.dataset.openSolution) { close(); return; } setTimeout(() => { b.className = ob[i].className; b.innerHTML = ob[i].innerHTML; }, 30); }));
+    pop.hidden = false; requestAnimationFrame(() => pop.classList.add('open'));
+    pop.querySelector('.sol-pop-x').focus();
+  }
+  grid.addEventListener('click', (e) => {
+    if (e.target.closest('a,button')) return;
+    const c = e.target.closest('.solution-card'); if (c) open(c);
+  });
+  grid.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('solution-card')) { e.preventDefault(); open(e.target); } });
+  new MutationObserver(() => grid.querySelectorAll('.solution-card:not([tabindex])').forEach((c) => { c.tabIndex = 0; c.setAttribute('role', 'button'); })).observe(grid, { childList: true });
+  grid.querySelectorAll('.solution-card').forEach((c) => { c.tabIndex = 0; c.setAttribute('role', 'button'); });
+  pop.querySelector('.sol-pop-bg').addEventListener('click', close);
+  pop.querySelector('.sol-pop-x').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
 })();
