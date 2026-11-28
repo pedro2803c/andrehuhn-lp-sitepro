@@ -50,18 +50,6 @@
   }), { threshold: 0.35 });
   heads.forEach((h) => hio.observe(h));
 
-  /* 5. Revelação de imagem ------------------------------------ */
-  const portrait = $('.v-portrait');
-  if (portrait) {
-    portrait.classList.remove('v-rv', 'in');
-    portrait.classList.add('mo-reveal');
-    const pio = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { portrait.classList.add('mo-in'); pio.disconnect(); }
-    }), { threshold: 0.2 });
-    // Observa o contêiner: o próprio retrato começa recortado (área visível zero)
-    pio.observe(portrait.parentElement);
-  }
-
   /* 6. Dashboard nos números ---------------------------------- */
   const xl = $('.v-num-xl');
   if (xl) {
@@ -105,7 +93,6 @@
   const hero = $('.v-hero'), heroCopy = $('.v-hero-copy'), heroSim = sim;
   const panels = $$('.v-dark, .v-final');
   panels.forEach((p) => p.classList.add('mo-panel'));
-  const img = portrait && $('img', portrait);
   let ticking = false;
   const frame = () => {
     ticking = false;
@@ -125,11 +112,6 @@
       const p = clamp((vh - r.top) / (vh * 0.7));
       s.style.setProperty('--mo-p', p.toFixed(4));
     });
-    // Parallax leve na foto
-    if (img) {
-      const r = portrait.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) img.style.setProperty('--py', `${((r.top + r.height / 2 - vh / 2) * -0.06).toFixed(1)}px`);
-    }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });

@@ -33,13 +33,7 @@
 /* 4. Transição entre seções: o painel escuro nasce recolhido e se abre */
 .mo .mo-panel { clip-path: inset(0 calc((1 - var(--mo-p, 1)) * 4vw) round calc((1 - var(--mo-p, 1)) * 40px)); will-change: clip-path; }
 
-/* 5. Revelação de imagem */
-.mo .mo-reveal { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.77, 0, .18, 1); }
-.mo .mo-reveal img { transform: translate3d(0, var(--py, 0px), 0) scale(1.25); transition: transform 1.8s cubic-bezier(.19, 1, .22, 1); }
-.mo .mo-reveal.mo-in { clip-path: inset(0 0 0 0); }
-.mo .mo-reveal.mo-in img { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); }
-.mo .mo-reveal figcaption { opacity: 0; transform: translateY(12px); transition: .8s 1s cubic-bezier(.19, 1, .22, 1); }
-.mo .mo-reveal.mo-in figcaption { opacity: 1; transform: none; }
+/* 5. Foto do André: fixa, sem movimento */
 
 /* 6. Dashboard nos números */
 .mo-dash { margin: 8px 0 0; width: 100%; max-width: 420px; }

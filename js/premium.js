@@ -56,7 +56,7 @@
   }
 
   /* 2. Reveal no scroll */
-  const rv = $$('.v-index, .v-h2, .v-head-row .v-sub, .v-num, .v-aud-row, .v-pain, .v-portrait, .v-timeline li, .v-channels article, .px-roi, .v-videos figure');
+  const rv = $$('.v-index, .v-h2, .v-head-row .v-sub, .v-num, .v-aud-row, .v-pain, .v-timeline li, .v-channels article, .px-roi, .v-videos figure');
   if (!reduce && 'IntersectionObserver' in window) {
     rv.forEach((el) => el.classList.add('v-rv'));
     const io = new IntersectionObserver((es) => es.forEach((e) => {
