@@ -404,17 +404,22 @@
     }), { threshold: 0.4 });
   }
   const decorate = () => {
-    grid.querySelectorAll('.solution-card:not([data-ic])').forEach((card, i) => {
+    const cards = [...grid.querySelectorAll('.solution-card:not([data-ic])')];
+    cards.forEach((card, i) => {
       card.dataset.ic = '1';
       card.insertAdjacentHTML('afterbegin', `${svg(card.dataset.sol)}<span class="v-sol-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`);
+    });
+    const measures = [];
+    cards.forEach((card, i) => {
       const ic = card.querySelector('.v-ic');
       if (!ic) return;
       ic.querySelectorAll('path, circle, rect').forEach((p) => {
-        try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1); } catch (e) { /* sem medida */ }
+        try { measures.push([p, Math.ceil(p.getTotalLength()) + 1]); } catch (e) { /* sem medida */ }
       });
       ic.style.setProperty('--d', `${(i % 3) * 120}ms`);
       if (io) io.observe(ic); else ic.classList.add('drawn');
     });
+    measures.forEach(([p, len]) => p.style.setProperty('--len', len));
   };
   decorate();
   // Objeto 3D: inclina na direção do cursor
@@ -830,10 +835,16 @@
   const grid = document.getElementById('portfolio-grid');
   if (!grid) return;
   const D = (window.SITEPRO_DATA || {}).portfolio || [];
-  const scale = () => grid.querySelectorAll('.pf-vp').forEach((vp) => {
-    const base = vp.classList.contains('pf-vp-m') ? 390 : 1280;
-    vp.style.setProperty('--s', (vp.clientWidth / base).toFixed(4));
-  });
+  let scaleRaf = 0;
+  const scale = () => {
+    if (scaleRaf) return;
+    scaleRaf = requestAnimationFrame(() => {
+      scaleRaf = 0;
+      const vps = [...grid.querySelectorAll('.pf-vp')];
+      const vals = vps.map((vp) => (vp.clientWidth / (vp.classList.contains('pf-vp-m') ? 390 : 1280)).toFixed(4));
+      vps.forEach((vp, idx) => vp.style.setProperty('--s', vals[idx]));
+    });
+  };
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.querySelectorAll('iframe[data-src]').forEach((f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); f.addEventListener('load', () => f.closest('.pf-vp').classList.add('ok'), { once: true }); });
@@ -848,7 +859,7 @@
   // Visualizador
   const v = document.createElement('div');
   v.className = 'pfv'; v.hidden = true;
-  v.innerHTML = '<div class="pfv-bg"></div><div class="pfv-box" role="dialog" aria-modal="true" aria-label="Visualizar site"><div class="pfv-top"><span class="pf-logo pfv-logo"></span><div class="pfv-t"><b></b><small></small></div><div class="pfv-sw" role="group" aria-label="Dispositivo"><button type="button" data-d="d" aria-pressed="true">Computador</button><button type="button" data-d="m" aria-pressed="false">Celular</button></div><a class="pfv-go" target="_blank" rel="noopener">Abrir site ↗</a><button type="button" class="pfv-x" aria-label="Fechar">×</button></div><div class="pfv-stage"><div class="pfv-frame"><iframe title="Prévia do site"></iframe></div></div></div>';
+  v.innerHTML = '<div class="pfv-bg"></div><div class="pfv-box" role="dialog" aria-modal="true" aria-label="Visualizar site"><div class="pfv-top"><span class="pf-logo pfv-logo"></span><div class="pfv-t"><b></b><small></small></div><div class="pfv-sw" role="group" aria-label="Dispositivo"><button type="button" data-d="d" aria-pressed="true">Computador</button><button type="button" data-d="m" aria-pressed="false">Celular</button></div><a class="pfv-go" href="#portfolio" target="_blank" rel="noopener">Abrir site ↗</a><button type="button" class="pfv-x" aria-label="Fechar">×</button></div><div class="pfv-stage"><div class="pfv-frame"><iframe title="Prévia do site"></iframe></div></div></div>';
   document.body.appendChild(v);
   const fr = v.querySelector('iframe'), frame = v.querySelector('.pfv-frame');
   let back;
