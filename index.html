@@ -33,7 +33,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/bundle.min.css?v=20261129p">
+  <link rel="stylesheet" href="css/bundle.min.css?v=20261129q">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -543,8 +543,8 @@
         </div>
         <div class="depo-carousel" id="depoimentos-grid"></div>
         <div class="v-videos">
-          <figure><div class="v-video"><iframe src="https://www.youtube.com/embed/HWajiuvWeXw" title="Depoimento Cinthia Melo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Cinthia Melo · cliente</figcaption></figure>
-          <figure><div class="v-video"><iframe src="https://www.youtube.com/embed/TOCJ3Y4Sl4Q" title="Depoimento Valéria Lavínia" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Valéria Lavínia · cliente</figcaption></figure>
+          <figure><div class="v-video"><button type="button" class="yt-facade" data-yt="HWajiuvWeXw" aria-label="Assistir depoimento Cinthia Melo"><img src="https://i.ytimg.com/vi/HWajiuvWeXw/hqdefault.jpg" alt="Depoimento Cinthia Melo" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div><figcaption>Cinthia Melo · cliente</figcaption></figure>
+          <figure><div class="v-video"><button type="button" class="yt-facade" data-yt="TOCJ3Y4Sl4Q" aria-label="Assistir depoimento Valéria Lavínia"><img src="https://i.ytimg.com/vi/TOCJ3Y4Sl4Q/hqdefault.jpg" alt="Depoimento Valéria Lavínia" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div><figcaption>Valéria Lavínia · cliente</figcaption></figure>
         </div>
       </div>
     </section>
@@ -553,7 +553,7 @@
     <section class="v-sec v-dark" id="sobre">
       <div class="v-wrap v-about">
         <figure class="v-portrait ab-portrait">
-          <div class="ab-photo"><picture><source srcset="assets/andre-huhn.webp" type="image/webp"><img src="assets/andre-huhn.jpg" width="900" height="985" loading="lazy" alt="André Huhn, consultor estratégico de crescimento" loading="lazy"></picture></div>
+          <div class="ab-photo"><picture><source srcset="assets/andre-huhn.webp" type="image/webp"><img src="assets/andre-huhn.jpg" width="640" height="700" loading="lazy" decoding="async" alt="André Huhn, consultor estratégico de crescimento"></picture></div>
           <figcaption><strong>André Huhn</strong><span>Fundador · consultor estratégico</span></figcaption>
           <div class="ab-badge ab-b1" aria-hidden="true"><b>10+</b><span>anos de<br>mercado</span></div>
           <div class="ab-badge ab-b2" aria-hidden="true"><b>1.000+</b><span>projetos<br>entregues</span></div>
@@ -915,15 +915,9 @@
     </div>
   </div>
 
-  <script defer src="js/data.js?v=20261129d"></script>
-  <script src="js/premium.js?v=20261129f" defer></script>
-  <script src="js/motion.js?v=20261127" defer></script>
-  <script defer src="js/app.js?v=20261129c"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script defer src="js/bundle.min.js?v=20261129a"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="js/tower3d.js?v=20261129d"></script>
-  <script>(function(){var l=false;function load3d(){if(l)return;l=true;var s=document.createElement("script");s.type="module";s.src="js/scene3d.js?v=20261128d";document.body.appendChild(s);}var t=document.getElementById("sistema")||document.getElementById("servicos");if("IntersectionObserver" in window&&t){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load3d();}},{rootMargin:"300px"});io.observe(t);}else{window.addEventListener("load",load3d);}})();</script>
+  <script>(function(){function addS(u,t,cb){var s=document.createElement("script");if(t)s.type=t;s.src=u;if(cb)s.onload=cb;document.body.appendChild(s);}function obs(id,fn){var el=document.getElementById(id);if(!el)return;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fn();}},{rootMargin:"400px"});io.observe(el);}else{window.addEventListener("load",fn);}}var s3=false,tw=false;obs("sistema",function(){if(s3)return;s3=true;addS("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",null,function(){addS("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",null,function(){addS("js/scene3d.js?v=20261128d","module");});});});obs("servicos",function(){if(tw)return;tw=true;addS("js/tower3d.js?v=20261129d","module");});})();</script>
   <button type="button" class="wa-float" data-open-modal="modal-wa-choice" aria-label="Abrir opções de atendimento"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></button>
 </body>
 </html>

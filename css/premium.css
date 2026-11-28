@@ -906,3 +906,12 @@ button.wa-float { border: 0; padding: 0; cursor: pointer; }
   .v-hero .v-h1 { font-size: clamp(2.15rem, 9.5vw, 2.8rem); line-height: 1.08; }
   .px-rot { display: flex; width: 100%; min-width: 0; margin: 16px 0 18px; }
 }
+
+/* ===== Performance: content-visibility + YouTube facade ===== */
+#metodo, #quem-atendemos, #portfolio, #depoimentos, #sobre, #faq, #contato { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+.yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #05132B; cursor: pointer; overflow: hidden; display: grid; place-items: center; }
+.yt-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .88; transition: transform .4s var(--v-ease), opacity .3s; }
+.yt-facade:hover img { transform: scale(1.03); opacity: 1; }
+.yt-play { position: relative; z-index: 1; width: 68px; height: 48px; border-radius: 12px; background: rgba(5, 19, 43, .86); border: 1px solid rgba(51, 197, 255, .5); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); transition: transform .25s, background .25s; }
+.yt-facade:hover .yt-play { transform: scale(1.08); background: #0077CC; }
+.yt-play::before { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
