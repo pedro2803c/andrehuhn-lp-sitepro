@@ -33,7 +33,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/bundle.min.css?v=20261129u">
+  <link rel="stylesheet" href="css/bundle.min.css?v=20261129v">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -728,10 +728,11 @@
       <div class="footer-bottom">
         <span>© 2026 André Huhn — Soluções Digitais. Todos os direitos reservados.</span>
         <div class="footer-legal-links">
-          <a href="politica-de-privacidade/">Política de Privacidade</a>
-          <a href="termos-de-uso/">Termos de Uso</a>
-          <a href="politica-de-cookies/">Política de Cookies</a>
-          <a href="lgpd/">LGPD</a>
+          <button type="button" class="footer-legal-btn" data-open-modal="modal-privacy">Política de Privacidade</button>
+          <button type="button" class="footer-legal-btn" data-open-modal="modal-terms">Termos de Uso</button>
+          <button type="button" class="footer-legal-btn" data-open-modal="modal-cookies">Política de Cookies</button>
+          <button type="button" class="footer-legal-btn" data-open-modal="modal-lgpd">LGPD</button>
+          <button type="button" class="footer-legal-btn" data-open-modal="modal-manage-privacy">Gerenciar Privacidade</button>
         </div>
       </div>
     </div>
@@ -905,17 +906,43 @@
       <p style="color:var(--mut); font-size:0.92rem;">Você pode solicitar acesso, correção ou exclusão dos seus dados pessoais a qualquer momento através do e-mail sac@andrehuhn.com.br.</p>
     </div>
   </div>
+  <div class="modal-backdrop" id="modal-manage-privacy" role="dialog" aria-modal="true" aria-labelledby="priv-manage-title">
+    <div class="modal-box" style="max-width:520px;">
+      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <span class="eyebrow">Privacidade</span>
+      <h3 id="priv-manage-title" style="margin-bottom:8px;">Gerenciar Privacidade</h3>
+      <p style="color:var(--mut); font-size:0.9rem; margin:0 0 18px;">Escolha quais categorias de cookies deseja autorizar durante a navegação.</p>
+      <div class="priv-list">
+        <label class="priv-row">
+          <div><strong>Cookies essenciais</strong><span>Necessários para funcionamento básico e segurança do site.</span></div>
+          <input type="checkbox" checked disabled aria-label="Cookies essenciais sempre ativos">
+        </label>
+        <label class="priv-row">
+          <div><strong>Analíticos e desempenho</strong><span>Ajudam a entender visitas e melhorar a velocidade e experiência.</span></div>
+          <input type="checkbox" id="priv-analytics" checked>
+        </label>
+        <label class="priv-row">
+          <div><strong>Marketing e personalização</strong><span>Utilizados para mensurar campanhas e exibir conteúdos relevantes.</span></div>
+          <input type="checkbox" id="priv-marketing">
+        </label>
+      </div>
+      <div class="priv-actions">
+        <button type="button" class="btn btn-dark" id="priv-save">Salvar preferências</button>
+        <button type="button" class="btn btn-lime" id="priv-accept-all">Aceitar todos</button>
+      </div>
+    </div>
+  </div>
 
   <!-- BANNER DE COOKIES -->
   <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Aviso de cookies">
     <p>Utilizamos cookies para melhorar sua experiência e analisar o tráfego conforme nossa Política de Privacidade e LGPD.</p>
     <div style="display:flex; gap:8px; flex-shrink:0;">
-      <button type="button" class="btn btn-outline-inv btn-sm" data-open-modal="modal-cookies">Preferências</button>
+      <button type="button" class="btn btn-outline-inv btn-sm" data-open-modal="modal-manage-privacy">Preferências</button>
       <button type="button" class="btn btn-lime btn-sm" id="cookie-accept">Aceitar</button>
     </div>
   </div>
 
-  <script defer src="js/bundle.min.js?v=20261129e"></script>
+  <script defer src="js/bundle.min.js?v=20261129f"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script>(function(){function addS(u,t,cb){var s=document.createElement("script");if(t)s.type=t;s.src=u;if(cb)s.onload=cb;document.body.appendChild(s);}function obs(id,fn){var el=document.getElementById(id);if(!el)return;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fn();}},{rootMargin:"400px"});io.observe(el);}else{window.addEventListener("load",fn);}}var s3=false,tw=false;obs("sistema",function(){if(s3)return;s3=true;addS("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",null,function(){addS("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",null,function(){addS("js/scene3d.js?v=20261128d","module");});});});obs("servicos",function(){if(tw)return;tw=true;addS("js/tower3d.js?v=20261129d","module");});})();</script>
   <button type="button" class="wa-float" data-open-modal="modal-wa-choice" aria-label="Abrir opções de atendimento"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></button>

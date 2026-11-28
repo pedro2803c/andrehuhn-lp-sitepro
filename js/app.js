@@ -174,6 +174,29 @@
     });
   });
 
+  const privModal = document.getElementById('modal-manage-privacy');
+  if (privModal) {
+    const cbA = document.getElementById('priv-analytics');
+    const cbM = document.getElementById('priv-marketing');
+    try {
+      const saved = JSON.parse(localStorage.getItem('sitepro_privacy_prefs') || 'null');
+      if (saved) { if (cbA) cbA.checked = !!saved.analytics; if (cbM) cbM.checked = !!saved.marketing; }
+    } catch (e) {}
+    const savePrefs = (analytics, marketing) => {
+      if (cbA) cbA.checked = analytics;
+      if (cbM) cbM.checked = marketing;
+      try {
+        localStorage.setItem('sitepro_privacy_prefs', JSON.stringify({ essential: true, analytics, marketing }));
+        localStorage.setItem('sitepro_cookie_consent', 'accepted');
+      } catch (e) {}
+      const banner = document.getElementById('cookie-banner');
+      if (banner) banner.classList.remove('show');
+      closeModal(privModal);
+    };
+    document.getElementById('priv-save')?.addEventListener('click', () => savePrefs(!!cbA?.checked, !!cbM?.checked));
+    document.getElementById('priv-accept-all')?.addEventListener('click', () => savePrefs(true, true));
+  }
+
   document.querySelectorAll('.yt-facade[data-yt]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.yt;

@@ -934,3 +934,12 @@ button.wa-float { border: 0; padding: 0; cursor: pointer; }
   .v-marquee-set.v-logos { gap: 34px; padding-right: 34px; }
   .v-marquee-set.v-logos img { height: 40px; }
 }
+
+.footer-legal-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; transition: color .2s; }
+.footer-legal-btn:hover { color: #fff; text-decoration: underline; }
+.priv-list { display: grid; gap: 10px; margin-bottom: 20px; }
+.priv-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border-radius: 10px; background: #F7F9FC; border: 1px solid rgba(5, 19, 43, .1); cursor: pointer; }
+.priv-row strong { display: block; font-size: .92rem; color: #05132B; margin-bottom: 2px; }
+.priv-row span { display: block; font-size: .82rem; color: #5A6577; line-height: 1.4; }
+.priv-row input { width: 18px; height: 18px; accent-color: #0077CC; flex: none; }
+.priv-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
