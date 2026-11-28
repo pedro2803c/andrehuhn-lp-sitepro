@@ -53,17 +53,20 @@
   /* 6. Dashboard nos números ---------------------------------- */
   const xl = $('.v-num-xl');
   if (xl) {
+    // Colunas de blocos de montar: cada ano empilha mais peças
+    const years = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+    const stack = [1, 1, 2, 2, 3, 4, 4, 5, 6, 8, 10];
+    const cols = years.map((y, c) => {
+      const n = stack[c];
+      const bricks = Array.from({ length: n }, (_, r) =>
+        `<i class="mo-b" style="--d:${c * 85 + r * 55}ms;--t:${(c / (years.length - 1)).toFixed(3)}"></i>`).join('');
+      return `<div class="mo-col${c === years.length - 1 ? ' is-now' : ''}" title="${y}"><span class="mo-tip">${y}</span>${bricks}</div>`;
+    }).join('');
     xl.insertAdjacentHTML('beforeend', `
-      <figure class="mo-dash" aria-hidden="true">
-        <svg viewBox="0 0 320 90" preserveAspectRatio="none">
-          <defs><linearGradient id="mo-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0077CC" stop-opacity=".25"/><stop offset="1" stop-color="#0077CC" stop-opacity="0"/></linearGradient></defs>
-          <path class="mo-area" d="M0 82 L30 78 L60 74 L90 70 L120 62 L150 60 L180 50 L210 44 L240 34 L270 24 L300 14 L320 8 L320 90 L0 90Z" fill="url(#mo-g)"/>
-          <path class="mo-line" d="M0 82 L30 78 L60 74 L90 70 L120 62 L150 60 L180 50 L210 44 L240 34 L270 24 L300 14 L320 8" fill="none" stroke="#0077CC" stroke-width="2" vector-effect="non-scaling-stroke"/>
-        </svg>
+      <figure class="mo-dash mo-bricks" aria-hidden="true">
+        <div class="mo-cols">${cols}</div>
         <figcaption><span>2016</span><span>Projetos acumulados</span><span>2026</span></figcaption>
       </figure>`);
-    const line = $('.mo-line', xl);
-    try { line.style.setProperty('--l', Math.ceil(line.getTotalLength())); } catch (e) { /* ok */ }
     const dio = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { xl.classList.add('mo-in'); dio.disconnect(); }
     }), { threshold: 0.4 });

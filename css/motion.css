@@ -65,3 +65,31 @@
 .mo-cursor.hover svg { transform: scale(1.15); }
 .mo-cursor.hover span { background: #33C5FF; color: #05132B; transform: scale(1.08); }
 .mo-cursor.down svg { transform: scale(.85); }
+
+/* Números: colunas de blocos de montar */
+.mo-bricks { max-width: 440px; }
+.mo-cols { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; align-items: end; height: 150px; padding-top: 22px; }
+.mo-col { position: relative; display: flex; flex-direction: column-reverse; gap: 2px; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.mo-col:hover { transform: translateY(-4px); }
+.mo-b { position: relative; display: block; height: 11px; border-radius: 3px;
+  background: color-mix(in srgb, #33C5FF calc(var(--t) * 100%), #0B3D7A);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .22); }
+/* pinos só na peça do topo */
+.mo-b:last-child::before, .mo-b:last-child::after { content: ""; position: absolute; top: -4px; width: 32%; height: 4px; border-radius: 2px 2px 0 0; background: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
+.mo-b:last-child::before { left: 10%; }
+.mo-b:last-child::after { right: 10%; }
+.mo-col.is-now .mo-b { background: #0077CC; }
+.mo-col.is-now .mo-b:last-child { background: #33C5FF; }
+.mo-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); font: 600 .66rem var(--v-display); color: var(--v-mut); opacity: 0; transition: opacity .25s; white-space: nowrap; }
+.mo-col:hover .mo-tip, .mo-col.is-now .mo-tip { opacity: 1; }
+.mo-col.is-now .mo-tip { color: var(--v-blue); }
+/* peças caem e se encaixam quando a seção aparece */
+.mo .mo-b { opacity: 0; transform: translateY(-46px); }
+.mo .v-num-xl.mo-in .mo-b { opacity: 1; transform: none; transition: transform .55s var(--d) cubic-bezier(.34, 1.45, .64, 1), opacity .2s var(--d); }
+@media (prefers-reduced-motion: reduce) {
+  .mo .mo-b { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) {
+  .mo-cols { height: 130px; gap: 4px; }
+  .mo-b { height: 9px; }
+}
