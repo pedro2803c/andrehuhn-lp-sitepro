@@ -850,3 +850,8 @@ html { scroll-padding-top: 84px; }
 @keyframes px-rot-flip-out { to { transform: rotateX(90deg); opacity: 0; } }
 @keyframes px-rot-fade { to { opacity: 0; transform: translateX(.4em); } }
 @media (prefers-reduced-motion: reduce) { .px-rot-w { animation: none !important; } }
+
+@media (min-width: 961px) {
+  #portfolio .v-head-row { grid-template-columns: auto 1fr; }
+  #portfolio .v-h2 { max-width: none; white-space: nowrap; }
+}
