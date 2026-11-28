@@ -118,47 +118,78 @@ function init() {
   });
   disposables.push(sparkGeo, sparkMat);
 
-  // Etiquetas ilustradas presas a cada camada (HTML projetado do 3D)
-  const tagDefs = [
-    ['⚡', 'Automação', 'responde o cliente na hora'],
-    ['🗂️', 'CRM', 'nenhum contato esquecido'],
-    ['📣', 'Tráfego pago', 'traz quem procura você'],
-    ['💻', 'Site', 'onde o cliente decide'],
-  ];
-  const tagBox = document.createElement('div');
-  tagBox.className = 's3-tags';
-  const tags = tagDefs.map(([ic, name, txt]) => {
-    const el = document.createElement('div');
-    el.className = 's3-tag';
-    el.innerHTML = `<span class="s3-tag-ic">${ic}</span><span><b>${name}</b><small>${txt}</small></span>`;
-    tagBox.appendChild(el);
-    return el;
-  });
-  const flowTag = document.createElement('div');
-  flowTag.className = 's3-flow';
-  flowTag.textContent = 'dados circulando entre as camadas';
-  tagBox.appendChild(flowTag);
-  stage.appendChild(tagBox);
-  const tmpV = new THREE.Vector3();
-  const placeTags = () => {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w) return;
-    root.updateMatrixWorld();
-    tmpV.set(0, 0, 0).applyMatrix4(root.matrixWorld).project(camera);
-    const cx = (tmpV.x * 0.5 + 0.5) * w;
-    const off = Math.min(w * 0.2, 150) * S.scale + (mobile ? 30 : 60);
-    const left = Math.min(cx + off, w - (mobile ? 150 : 210));
-    slabs.forEach((s, i) => {
-      tmpV.set(0, 0, 0).applyMatrix4(s.g.matrixWorld).project(camera);
-      const lift = Math.max(0, 1 - Math.abs(S.hl - i));
-      const op = Math.min(1, lift * 1.2 + S.explode * 1.6);
-      const el = tags[i];
-      el.style.transform = `translate(${left.toFixed(1)}px, ${((-tmpV.y * 0.5 + 0.5) * h).toFixed(1)}px) translateY(-50%)`;
-      el.style.opacity = op.toFixed(2);
-      el.classList.toggle('hot', lift > 0.5);
-    });
-    flowTag.style.opacity = (S.rods * S.glow).toFixed(2);
+  // Ícones Material (Google) + nome pintados nas quatro faces de cada camada
+  const ICONS = {
+    bolt: 'M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z',
+    people: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+    campaign: 'M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z',
+    language: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z',
   };
+  const faceDefs = [
+    ['bolt', 'AUTOMAÇÃO', '#BFEBFF'],
+    ['people', 'CRM', '#FFFFFF'],
+    ['campaign', 'TRÁFEGO PAGO', '#05132B'],
+    ['language', 'SITE', '#0077CC'],
+  ];
+  const faceGeo = new THREE.PlaneGeometry(W * 0.86, H * 0.78);
+  const topGeo = new THREE.PlaneGeometry(W * 0.5, W * 0.5);
+  disposables.push(faceGeo, topGeo);
+  const faceTexs = faceDefs.map(([icon, label, color], i) => {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 160;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const draw = () => {
+      const x = c.getContext('2d');
+      x.clearRect(0, 0, c.width, c.height);
+      x.fillStyle = color;
+      x.font = '800 70px Manrope, Inter, system-ui, sans-serif';
+      x.textBaseline = 'middle';
+      const tw = Math.min(x.measureText(label).width, 700);
+      const sx0 = (c.width - (116 + 28 + tw)) / 2;
+      x.save();
+      x.translate(sx0, 22);
+      x.scale(116 / 24, 116 / 24);
+      x.fill(new Path2D(ICONS[icon]));
+      x.restore();
+      x.fillText(label, sx0 + 144, 84, 700);
+      tex.needsUpdate = true;
+    };
+    draw();
+    if (document.fonts) document.fonts.ready.then(draw);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+    disposables.push(tex, mat);
+    for (let k = 0; k < 4; k++) {
+      const p = new THREE.Mesh(faceGeo, mat);
+      const a = (k * Math.PI) / 2;
+      p.rotation.y = a;
+      p.position.set(Math.sin(a) * (W / 2 + 0.006), 0, Math.cos(a) * (W / 2 + 0.006));
+      slabs[i].g.add(p);
+    }
+    // Ícone grande no topo da camada (visível quando o bloco se abre)
+    const tc = document.createElement('canvas');
+    tc.width = tc.height = 256;
+    const tx = tc.getContext('2d');
+    tx.fillStyle = color;
+    tx.globalAlpha = 0.9;
+    tx.translate(28, 28);
+    tx.scale(200 / 24, 200 / 24);
+    tx.fill(new Path2D(ICONS[icon]));
+    const ttex = new THREE.CanvasTexture(tc);
+    ttex.colorSpace = THREE.SRGBColorSpace;
+    ttex.anisotropy = 4;
+    const tmat = new THREE.MeshBasicMaterial({ map: ttex, transparent: true, depthWrite: false });
+    const top = new THREE.Mesh(topGeo, tmat);
+    top.rotation.x = -Math.PI / 2;
+    top.position.y = H / 2 + 0.006;
+    slabs[i].g.add(top);
+    disposables.push(ttex, tmat);
+    return mat;
+  });
+  // Esconde a faixa decorativa antiga: o ícone ocupa o lugar dela
+  slabs.forEach((s) => (s.g.children[1].visible = false));
+  void faceTexs;
 
   // Sombra de contato suave (textura radial, sem shadow map)
   const sc = document.createElement('canvas');
@@ -216,8 +247,6 @@ function init() {
       s.position.y = (u - 0.5) * span * S.rods;
       s.visible = S.rods * S.glow > 0.02;
     });
-    camera.updateMatrixWorld();
-    placeTags();
   };
 
   /* ---------- Tamanho ---------- */
