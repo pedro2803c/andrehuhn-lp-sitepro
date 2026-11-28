@@ -505,7 +505,9 @@
       const b = c.querySelector('.sp-add');
       if (b) { b.setAttribute('aria-pressed', on); b.innerHTML = on ? '✓ No plano' : '＋ Adicionar'; }
     });
+    document.dispatchEvent(new CustomEvent('sp:change', { detail: ids }));
   };
+  window.SP = { toggle: (id) => { if (!byId[id]) return; picked.has(id) ? picked.delete(id) : picked.add(id); update(); }, has: (id) => picked.has(id) };
   const decorate = () => {
     grid.querySelectorAll('.solution-card:not([data-sp])').forEach((c) => {
       c.dataset.sp = '1';
@@ -532,4 +534,86 @@
   });
   new MutationObserver(decorate).observe(grid, { childList: true });
   decorate();
+})();
+
+/* Soluções: mapa do ecossistema — mostra como cada solução alimenta as outras */
+(() => {
+  const grid = document.getElementById('solutions-grid');
+  if (!grid || !window.SP) return;
+  const N = {
+    'google-ads': [12, 14, 'Google Ads', 'Aparece para quem já está procurando o que você vende.'],
+    'meta-ads': [12, 38, 'Meta Ads', 'Gera demanda no Instagram e no Facebook com o público certo.'],
+    'seo-estrategico': [12, 62, 'SEO', 'Traz visitas do Google sem pagar por clique.'],
+    'gestao-redes-sociais': [12, 86, 'Redes sociais', 'Mantém a marca presente e gera confiança antes da compra.'],
+    'sites-institucionais': [50, 32, 'Site', 'Mostra autoridade e transforma visita em contato.'],
+    'landing-pages': [50, 68, 'Landing page', 'Página focada em uma oferta, feita para converter campanhas.'],
+    'crm-comercial': [88, 18, 'CRM', 'Organiza cada contato até virar venda. Nenhum lead esquecido.'],
+    'automacao-e-ia': [88, 50, 'Automação e IA', 'Responde na hora e faz o follow-up sem depender de ninguém.'],
+    'business-intelligence': [88, 82, 'BI', 'Mostra o que dá resultado e orienta onde investir mais.'],
+  };
+  const E = [];
+  ['google-ads', 'meta-ads', 'seo-estrategico', 'gestao-redes-sociais'].forEach((a) => { E.push([a, 'sites-institucionais'], [a, 'landing-pages']); });
+  E.push(['sites-institucionais', 'crm-comercial'], ['landing-pages', 'crm-comercial'], ['crm-comercial', 'automacao-e-ia'], ['crm-comercial', 'business-intelligence'], ['automacao-e-ia', 'business-intelligence']);
+  // No celular o mapa fica na vertical: Atrair em cima, Vender e medir embaixo
+  const M = {
+    'google-ads': [27, 6], 'meta-ads': [73, 6], 'seo-estrategico': [27, 19], 'gestao-redes-sociais': [73, 19],
+    'sites-institucionais': [27, 50], 'landing-pages': [73, 50],
+    'crm-comercial': [50, 74], 'automacao-e-ia': [24, 94], 'business-intelligence': [76, 94],
+  };
+  const mq = matchMedia('(max-width: 760px)');
+  const P = (id) => (mq.matches ? M[id] : N[id]);
+  const path = ([a, b]) => {
+    const [x1, y1] = P(a), [x2, y2] = P(b);
+    if (mq.matches) { const m = (y1 + y2) / 2; return `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; }
+    const m = (x1 + x2) / 2;
+    return `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
+  };
+  const box = document.createElement('div');
+  box.className = 'eco';
+  box.innerHTML = `
+    <div class="eco-cols" aria-hidden="true"><span>Atrair</span><span>Converter</span><span>Vender e medir</span></div><div class="eco-rows" aria-hidden="true"><span style="top:0%">Atrair</span><span style="top:38%">Converter</span><span style="top:63%">Vender e medir</span></div>
+    <div class="eco-map">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        ${E.map((e) => `<path class="eco-e" data-a="${e[0]}" data-b="${e[1]}" d="${path(e)}"/>`).join('')}
+      </svg>
+      ${Object.entries(N).map(([id, [x, y, name]]) => `<button type="button" class="eco-n" data-id="${id}" style="left:${x}%;top:${y}%" aria-pressed="false"><i aria-hidden="true"></i>${name}</button>`).join('')}
+    </div>
+    <div class="eco-info" aria-live="polite"><b>Passe o mouse ou toque numa solução</b><span>para ver como ela se conecta ao resto. Clique para adicionar ao seu plano.</span></div>`;
+  const hint = grid.parentElement.querySelector('.sp-hint');
+  (hint || grid).before(box);
+  const edges = [...box.querySelectorAll('.eco-e')];
+  const nodes = [...box.querySelectorAll('.eco-n')];
+  const layout = () => {
+    edges.forEach((e) => e.setAttribute('d', path([e.dataset.a, e.dataset.b])));
+    nodes.forEach((n) => { const [x, y] = P(n.dataset.id); n.style.left = x + '%'; n.style.top = y + '%'; });
+  };
+  layout();
+  mq.addEventListener('change', layout);
+  const info = box.querySelector('.eco-info');
+  const name = (id) => N[id][2];
+  const focus = (id) => {
+    box.classList.toggle('has-focus', !!id);
+    const linked = new Set([id]);
+    edges.forEach((e) => {
+      const hot = e.dataset.a === id || e.dataset.b === id;
+      e.classList.toggle('hot', hot);
+      if (hot) { linked.add(e.dataset.a); linked.add(e.dataset.b); }
+    });
+    nodes.forEach((n) => n.classList.toggle('lit', linked.has(n.dataset.id)));
+    if (!id) return;
+    const out = edges.filter((e) => e.dataset.a === id).map((e) => name(e.dataset.b));
+    const inn = edges.filter((e) => e.dataset.b === id).map((e) => name(e.dataset.a));
+    info.innerHTML = `<b>${name(id)}</b><span>${N[id][3]}${out.length ? ` <em>Alimenta: ${out.join(', ')}.</em>` : ''}${inn.length && !out.length ? ` <em>Recebe de: ${inn.join(', ')}.</em>` : ''}</span>`;
+  };
+  nodes.forEach((n) => {
+    n.addEventListener('mouseenter', () => focus(n.dataset.id));
+    n.addEventListener('focus', () => focus(n.dataset.id));
+    n.addEventListener('click', () => { focus(n.dataset.id); window.SP.toggle(n.dataset.id); n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); });
+  });
+  box.querySelector('.eco-map').addEventListener('mouseleave', () => focus(null));
+  document.addEventListener('sp:change', (e) => {
+    const set = new Set(e.detail);
+    nodes.forEach((n) => { const on = set.has(n.dataset.id); n.classList.toggle('on', on); n.setAttribute('aria-pressed', on); });
+    edges.forEach((ed) => ed.classList.toggle('both', set.has(ed.dataset.a) && set.has(ed.dataset.b)));
+  });
 })();
