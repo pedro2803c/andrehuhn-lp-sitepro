@@ -217,9 +217,40 @@
   }
 
   /* 9. Acordeão "Para quem": um aberto por vez */
-  $$('.v-aud-row').forEach((d) => d.addEventListener('toggle', () => {
-    if (d.open) $$('.v-aud-row').forEach((o) => { if (o !== d) o.open = false; });
-  }));
+  /* Para quem: seleção de perfil com atributos e entregas */
+  const au = $('#au');
+  if (au) {
+    const names = ['Visibilidade', 'Leads', 'Autoridade', 'Automação'];
+    const P = [
+      { d: 'Infraestrutura digital, automações integradas entre marketing e vendas e dashboards para decidir com dados.', s: [70, 80, 60, 95], g: ['Automação entre marketing e vendas', 'Dashboards de indicadores', 'Infraestrutura digital escalável'], c: 'Montar plano para minha empresa →' },
+      { d: 'Posicionamento premium para médicos, advogados, contadores e engenheiros, com captação constante e sites de conversão.', s: [75, 70, 95, 55], g: ['Site de autoridade que converte', 'Posicionamento premium no Google', 'Captação constante de clientes'], c: 'Montar plano para meu escritório →' },
+      { d: 'Funis de vendas integrados aos principais canais de anúncios, alimentando o comercial com leads todos os dias.', s: [65, 95, 60, 80], g: ['Funil de vendas com anúncios', 'Leads diários para o comercial', 'Atendimento automatizado no WhatsApp'], c: 'Montar plano para meus serviços →' },
+      { d: 'Google Maps, atração local qualificada e posicionamento para liderar as buscas na sua região.', s: [95, 75, 65, 50], g: ['Google Meu Negócio otimizado', 'Topo das buscas na sua região', 'Mais avaliações e reputação local'], c: 'Montar plano para meu negócio →' },
+    ];
+    const cards = $$('.au-card', au), orb = $('#au-orb'), stats = $('#au-stats'), gets = $('#au-gets');
+    stats.innerHTML = names.map((n) => `<div class="au-stat"><span>${n}</span><b><i></i></b><em>0</em></div>`).join('');
+    const bars = $$('.au-stat', stats);
+    const show = (k) => {
+      const p = P[k], c = cards[k];
+      cards.forEach((x, i) => { x.setAttribute('aria-selected', i === k); x.tabIndex = i === k ? 0 : -1; });
+      $('#au-tag').textContent = `Perfil ${'ABCD'[k]}`;
+      $('#au-title').textContent = $('strong', c).textContent;
+      $('#au-desc').textContent = p.d;
+      orb.innerHTML = $('.au-ico', c).innerHTML;
+      $('#au-cta').textContent = p.c;
+      bars.forEach((b, i) => { $('i', b).style.width = p.s[i] + '%'; $('em', b).textContent = p.s[i]; b.classList.toggle('top', p.s[i] === Math.max(...p.s)); });
+      gets.innerHTML = p.g.map((g, i) => `<li style="animation-delay:${i * 90}ms">${g}</li>`).join('');
+      au.classList.remove('swap'); void au.offsetWidth; au.classList.add('swap');
+    };
+    cards.forEach((c, i) => {
+      c.addEventListener('click', () => show(i));
+      c.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); const j = (i + d + cards.length) % cards.length; show(j); cards[j].focus(); }
+      });
+    });
+    show(0);
+  }
 
   /* 10. Abertura + título digitado */
   const type = async (el, speed) => {
