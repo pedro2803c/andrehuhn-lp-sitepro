@@ -782,3 +782,51 @@ html { scroll-padding-top: 84px; }
 /* Título reserva as duas linhas desde o início: nada abaixo pula durante a digitação */
 .v-hero .v-h1 { min-height: calc(2 * .98em + .06em); }
 @media (max-width: 760px) { .v-hero .v-h1 { min-height: calc(4 * .98em + .06em); } }
+
+/* ===== Quem conduz: retrato em estúdio ===== */
+.ab-portrait { isolation: isolate; padding: 0 0 0 0; }
+/* painel deslocado atrás da foto */
+.ab-portrait::before { content: ""; position: absolute; z-index: -2; inset: 8% -7% -6% 9%; border-radius: 24px; background: linear-gradient(150deg, #0077CC, #33C5FF 70%); opacity: .9; }
+/* arco fino e grade de pontos para profundidade */
+.ab-portrait::after { content: ""; position: absolute; z-index: -1; width: 170px; height: 170px; right: -14%; top: -7%; border-radius: 50%; border: 1.5px solid rgba(51, 197, 255, .55); -webkit-mask-image: linear-gradient(200deg, #000 40%, transparent 75%); mask-image: linear-gradient(200deg, #000 40%, transparent 75%); }
+/* fundo branco da foto vira estúdio azul: multiply sobre um degradê próprio */
+.ab-photo { position: relative; isolation: isolate; border-radius: 20px; overflow: hidden; background: radial-gradient(70% 55% at 50% 30%, #FFFFFF 0%, #E6F4FF 42%, #A6DBFF 78%, #5FB8F0 100%); }
+.ab-photo img { border-radius: 0; filter: none; mix-blend-mode: multiply; }
+.ab-portrait figcaption { border-radius: 0 0 20px 20px; padding: 70px 24px 22px; background: linear-gradient(transparent, rgba(5, 19, 43, .94) 70%); }
+.ab-portrait figcaption strong { font-size: 1.25rem; }
+.ab-badge { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(7, 24, 52, .72); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6); color: #fff; }
+.ab-badge b { font: 800 1.45rem/1 var(--v-display); letter-spacing: -.03em; color: var(--v-cyan); }
+.ab-badge span { font-size: .72rem; line-height: 1.25; color: #C9D6EA; }
+.ab-badge i { display: block; font-style: normal; color: #FFB020; font-size: .7rem; letter-spacing: 1px; }
+.ab-b1 { top: 9%; left: -9%; }
+.ab-b2 { top: 42%; right: -11%; }
+.ab-b3 { bottom: 22%; left: -7%; }
+@media (max-width: 960px) {
+  .ab-portrait { margin: 0 auto 20px; }
+  .ab-b1 { left: -4%; } .ab-b2 { right: -4%; } .ab-b3 { left: -3%; }
+}
+@media (max-width: 520px) {
+  .ab-portrait::before { inset: 6% -3% -4% 6%; }
+  .ab-badge { padding: 9px 12px; gap: 8px; }
+  .ab-badge b { font-size: 1.15rem; }
+  .ab-b1 { left: -2%; } .ab-b2 { right: -2%; } .ab-b3 { left: -2%; }
+}
+
+/* ===== Quem conduz: linha do tempo com hierarquia ===== */
+#sobre .v-sub { color: #C3D0E4; }
+#sobre .v-timeline { position: relative; display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 44px; border-top: 0; padding-left: 30px; }
+#sobre .v-timeline::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(var(--v-line-inv), rgba(51, 197, 255, .9)); }
+#sobre .v-timeline li { position: relative; display: grid; grid-template-columns: 96px 1fr; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--v-line-inv); }
+#sobre .v-timeline li:last-child { border-bottom: 0; }
+#sobre .v-timeline li::before { content: ""; position: absolute; left: -30px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--v-ink); border: 2px solid rgba(255, 255, 255, .35); }
+#sobre .v-timeline b { font: 800 1.5rem/1 var(--v-display); font-style: normal; letter-spacing: -.03em; color: #fff; }
+#sobre .v-timeline span { font-size: .98rem; line-height: 1.5; color: #B4C3DA; }
+#sobre .v-timeline li:last-child b { color: var(--v-cyan); }
+#sobre .v-timeline li:last-child span { color: #fff; font-weight: 500; }
+#sobre .v-timeline li:last-child::before { background: var(--v-cyan); border-color: var(--v-cyan); box-shadow: 0 0 0 6px rgba(51, 197, 255, .18), 0 0 18px rgba(51, 197, 255, .7); }
+#sobre .v-timeline li:last-child b::after { content: "Hoje"; display: block; margin-top: 8px; font: 700 .62rem var(--v-display); letter-spacing: .12em; text-transform: uppercase; color: var(--v-ink); background: var(--v-cyan); width: max-content; padding: 4px 8px; border-radius: 99px; }
+@media (max-width: 520px) {
+  #sobre .v-timeline li { grid-template-columns: 70px 1fr; gap: 14px; }
+  #sobre .v-timeline b { font-size: 1.25rem; }
+  #sobre .v-timeline span { font-size: .92rem; }
+}
