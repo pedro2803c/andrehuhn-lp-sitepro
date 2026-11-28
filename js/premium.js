@@ -461,3 +461,75 @@
   addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+/* Soluções: "monte o seu plano" — escolha soluções, veja as frentes cobertas e envie pelo WhatsApp */
+(() => {
+  const grid = document.getElementById('solutions-grid');
+  const data = (window.SITEPRO_DATA && window.SITEPRO_DATA.solutions) || [];
+  if (!grid || !data.length) return;
+  const byId = Object.fromEntries(data.map((s) => [s.id, s]));
+  const fronts = { presenca: 'Presença', crescimento: 'Crescimento', seo: 'SEO', automacao: 'Automação', inteligencia: 'Inteligência' };
+  const picked = new Set();
+
+  const bar = document.createElement('div');
+  bar.className = 'sp-bar';
+  bar.setAttribute('aria-live', 'polite');
+  bar.innerHTML = `
+    <div class="sp-info">
+      <span class="sp-count"><b>0</b> no seu plano</span>
+      <div class="sp-fronts">${Object.entries(fronts).map(([k, n]) => `<span data-f="${k}">${n}</span>`).join('')}</div>
+    </div>
+    <div class="sp-chips"></div>
+    <div class="sp-actions">
+      <button type="button" class="sp-clear">Limpar</button>
+      <a class="v-btn v-btn-primary sp-send" target="_blank" rel="noopener">Receber proposta do plano →</a>
+    </div>`;
+  grid.after(bar);
+  const hint = document.createElement('p');
+  hint.className = 'sp-hint';
+  hint.innerHTML = '<b>Monte o seu plano:</b> toque em <span>＋ Adicionar</span> nas soluções que fazem sentido para você e veja quais frentes do negócio ficam cobertas.';
+  grid.before(hint);
+
+  const update = () => {
+    const ids = [...picked];
+    bar.classList.toggle('on', ids.length > 0);
+    bar.querySelector('.sp-count b').textContent = ids.length;
+    const cov = new Set(ids.map((id) => byId[id] && byId[id].category));
+    bar.querySelectorAll('.sp-fronts span').forEach((s) => s.classList.toggle('hit', cov.has(s.dataset.f)));
+    bar.querySelector('.sp-chips').innerHTML = ids.map((id) => `<button type="button" data-rm="${id}">${byId[id].title}<i aria-hidden="true">×</i></button>`).join('');
+    const msg = `Olá! Montei meu plano no site e quero uma proposta:\n${ids.map((id) => '• ' + byId[id].title).join('\n')}`;
+    bar.querySelector('.sp-send').href = 'https://wa.me/5511930411722?text=' + encodeURIComponent(msg);
+    grid.querySelectorAll('.solution-card').forEach((c) => {
+      const on = picked.has(c.dataset.sol);
+      c.classList.toggle('sp-in', on);
+      const b = c.querySelector('.sp-add');
+      if (b) { b.setAttribute('aria-pressed', on); b.innerHTML = on ? '✓ No plano' : '＋ Adicionar'; }
+    });
+  };
+  const decorate = () => {
+    grid.querySelectorAll('.solution-card:not([data-sp])').forEach((c) => {
+      c.dataset.sp = '1';
+      if (!byId[c.dataset.sol] || c.classList.contains('featured')) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sp-add';
+      c.appendChild(b);
+    });
+    update();
+  };
+  grid.addEventListener('click', (e) => {
+    const b = e.target.closest('.sp-add');
+    if (!b) return;
+    const id = b.closest('.solution-card').dataset.sol;
+    picked.has(id) ? picked.delete(id) : picked.add(id);
+    update();
+    if (picked.has(id)) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  });
+  bar.addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { picked.delete(rm.dataset.rm); update(); }
+    if (e.target.closest('.sp-clear')) { picked.clear(); update(); }
+  });
+  new MutationObserver(decorate).observe(grid, { childList: true });
+  decorate();
+})();
