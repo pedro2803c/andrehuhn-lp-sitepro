@@ -118,3 +118,35 @@
   addEventListener('resize', onScroll, { passive: true });
   frame();
 })();
+
+/* Cursor "Você": ponteiro azul com etiqueta que acompanha o mouse (só desktop) */
+(() => {
+  if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div');
+  c.className = 'mo-cursor';
+  c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.4L8.6 20z"/></svg><span>Você</span>';
+  document.body.appendChild(c);
+  document.documentElement.classList.add('mo-has-cursor');
+  let shown = false, lastTarget = null;
+  // Posição aplicada direto no evento (sem esperar o próximo quadro) = zero atraso extra.
+  // pointerrawupdate entrega o movimento antes do pointermove quando o navegador suporta.
+  const move = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    c.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    if (!shown) { shown = true; c.classList.add('on'); }
+  };
+  const hasRaw = 'onpointerrawupdate' in window;
+  addEventListener(hasRaw ? 'pointerrawupdate' : 'pointermove', move, { passive: true });
+  // Estado de hover só é recalculado quando o elemento sob o mouse muda
+  addEventListener('pointerover', (e) => {
+    if (e.target === lastTarget) return;
+    lastTarget = e.target;
+    const el = e.target.closest ? e.target : null;
+    c.classList.toggle('hover', !!(el && el.closest('a, button, [role="button"], summary, label, .solution-card, .v-pain')));
+    c.classList.toggle('text', !!(el && el.closest('input, textarea, select, iframe')));
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { c.classList.remove('on'); shown = false; });
+  addEventListener('pointerdown', () => c.classList.add('down'));
+  addEventListener('pointerup', () => c.classList.remove('down'));
+})();
